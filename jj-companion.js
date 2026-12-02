@@ -7,7 +7,7 @@
    Clips (when they land): co-<id>-idle (loop), co-<id>-poke (on click), co-<id>-bye (sent home); outfits use co-alien-<outfit>-*. */
 (function () {
   if (window.jjCompanion) return;
-  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
+  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';
   var KEY = 'jjCompanion', C; try { C = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { C = {}; }
   C.owned = C.owned || {}; if (!C.owned.alien) C.owned.alien = Date.now(); C.worn = C.worn || {}; if (!Array.isArray(C.deco)) C.deco = []; C.seen = C.seen || {}; C.size = C.size || 'm'; C.pvBg = C.pvBg || ''; C.fsBg = C.fsBg || 'jj'; if (!C.comp && !C.compSet) C.comp = 'alien';   /* c31 (Joe, 13 Oct): the blue alien comes along from the very first visit; compSet = the visitor has chosen for themselves (which may be nobody) */ C.comp = C.comp || null;   // fsBg: the backdrop in the full-screen view (default: the Joe's Journey swirl)   // pvBg: the backdrop behind the preview (a Storytime board, or none)   // size: s / m / l — how big the companion is on the page   // the alien is everyone's from the start — it only needs taking along; worn: outfits tried on (the pink dot marks the rest) C.outfit = C.outfit || null; C.seen = C.seen || {}; C.deco = C.deco || []; C.keepCur = !!C.keepCur; C.cursor = C.cursor || null;
   var cursor = 'classic';                                      // resolved in applyCursor(): the kept choice, else the pack that matches the theme

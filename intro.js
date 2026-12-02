@@ -1,4 +1,4 @@
-/* intro.js build i-1127c: the scramble reveal as Web Animations (lag audit, 27 Nov) */
+/* intro.js build i-1202b: the intro texts' start state written directly (no gsap.set per letter) · i-1202a: late scramble timers no longer overwrite finished letters; the picker link goes to /journey · i-1127c: the scramble reveal as Web Animations (lag audit, 27 Nov) */
 // _____________________________________________________________________________________________________________________
 
 /* // Temp Timer for animation timings
@@ -255,7 +255,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Ensure the page always loads at the top — re-assert after the browser's scroll restoration so a
   // Back navigation can't leave us parked at the (now black) end of the scroll.
-  if (window.location.pathname === "/") {
+  if (/^\/(journey\/?)?$/.test(window.location.pathname)) {   // i-1202a: the journey has its own page now
     const resetTop = () => {
       try { history.scrollRestoration = "manual"; } catch (e) {}
       window.scrollTo(0, 0);
@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded", function () {
   );
   const triggers = document.querySelectorAll(".scroll-trigger"); // New trigger elements
 
-  if (window.location.pathname === "/") {
+  if (/^\/(journey\/?)?$/.test(window.location.pathname)) {   // i-1202a: the journey has its own page now
     // Total scroll distance (700vw -> horizontally moved) only for the homepage
     const totalScrollWidth =
       horizontalScrollWrapper.scrollWidth - window.innerWidth;
@@ -324,12 +324,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const chars = splitText.chars;
 
       // Set all split characters to initial state: invisible and scaled down
-      gsap.set(chars, {
-        opacity: 0,
-        scale: 0.1,
-        fontSize: "3.5vw",
-        color: "#FF00F5",
-      });
+      // i-1202b (lag audit): plain style writes, not gsap.set (which read every letter's computed style first: ~120 ms of the page's start on a normal Mac)
+      chars.forEach((c) => { c.style.opacity = "0"; c.style.transform = "scale(0.1)"; c.style.fontSize = "3.5vw"; c.style.color = "#FF00F5"; });
     });
 
     // Trigger animations for each section based on the new scroll-trigger elements
@@ -385,7 +381,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 opacity: 1,
                 duration: 0.4,
                 ease: "power2.inOut",
-                onComplete: () => { window.location.href = `${currentURL}/?choose=choice`; },   // the picker page is retired: the choice lives on the homepage
+                onComplete: () => { window.location.href = '/journey?choose=choice'; },   // i-1202a: always the journey's picker (currentURL is unused now)   // the picker page is retired: the choice lives on the homepage
               });
             };
             ScrollTrigger.create({
@@ -417,7 +413,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Enable scrolling after 10 seconds when clicking .enter-link_wrapper, only on the homepage
-  if (window.location.pathname === "/") {
+  if (/^\/(journey\/?)?$/.test(window.location.pathname)) {   // i-1202a: the journey has its own page now
     const enterLink = document.querySelector(".enter-link_wrapper");
     if (enterLink) {
       enterLink.addEventListener("click", () => {
@@ -468,13 +464,15 @@ function initScrambleTextAnimation(targetElement) {
   chars.forEach((char, index) => {
     const originalChar = char.innerHTML, delay = index * 50;
     char.style.fontSize = "3.5vw";
-    const fin = () => { char.innerHTML = originalChar; char.style.fontFamily = "Joes Journey Headline"; char.style.opacity = "1"; char.style.transform = ""; char.style.color = "white"; };
+    let done = false;   /* i-1202a: on a slow machine the swap timers ran late and wrote symbols over the finished letters ("tow= to oer>"): once done, never again */
+    const fin = () => { done = true; char.innerHTML = originalChar; char.style.fontFamily = "Joes Journey Headline"; char.style.opacity = "1"; char.style.transform = ""; char.style.color = "white"; };
     setTimeout(() => {
       char.style.fontFamily = "Joes Journey Hieroglyphics";
-      let n = 0; const swap = () => { if (n++ >= 10) return; char.textContent = scrambleLettersAndSymbols[Math.floor(Math.random() * scrambleLettersAndSymbols.length)]; setTimeout(swap, 70); }; swap();
+      let n = 0; const swap = () => { if (done || n++ >= 10) return; char.textContent = scrambleLettersAndSymbols[Math.floor(Math.random() * scrambleLettersAndSymbols.length)]; setTimeout(swap, 70); }; swap();
     }, delay);
     if (!char.animate) { setTimeout(fin, delay + 700); return; }
-    const a = char.animate([{ opacity: 0, transform: "scale(0.1)", color: "#FF00F5" }, { opacity: 1, transform: "scale(1)", color: "#ffffff" }], { duration: 700, delay, easing: "cubic-bezier(.17,.84,.44,1)", fill: "both" });
+    char.style.color = "#FF00F5"; setTimeout(() => { if (!done) char.style.color = "#ffffff"; }, delay + 380);   // i-1202b: the colour in two steps, so the letter's animation stays on the graphics chip
+    const a = char.animate([{ opacity: 0, transform: "scale(0.1)" }, { opacity: 1, transform: "scale(1)" }], { duration: 700, delay, easing: "cubic-bezier(.17,.84,.44,1)", fill: "both" });
     a.onfinish = () => { fin(); a.cancel(); };
   });
 }

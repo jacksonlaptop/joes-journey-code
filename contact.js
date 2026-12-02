@@ -4,7 +4,7 @@ function jjQL() { var Q = window.jjQuality; return Q ? Q.level : ((window.jjLite
    same as the site's other scripts — githack refreshes without any purge step)
 
    IN WEBFLOW (Contact page → Page Settings → Before </body> tag) add ONLY:
-     <script src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/contact.js"></script>
+     <script src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/contact.js"></script>
 
    TO UPDATE: edit this file → re-upload contact.js (+ any changed assets) to the
    repo. githack picks up the new commit within ~minutes — no purge needed.
@@ -89,7 +89,7 @@ html.jj-lite .jj-deco.jj-gm{animation:none!important;filter:drop-shadow(0 0 14px
 .jj-head{position:relative;--r:100%;font-family:'Joes Journey Headline',sans-serif;color:#fff;-webkit-text-stroke:1px rgba(0,0,0,.35);paint-order:stroke fill;text-shadow:0 2px 10px rgba(0,0,0,.5);clip-path:inset(0 var(--r) 0 0);}
 .jj-head .jj-char{display:inline-block;will-change:transform,opacity;}
 #jj-dragon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:155px;pointer-events:none;}
-#jj-dragon .jj-dragon-sprite{width:100%;height:100%;background-image:url('https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-sprite.webp');background-repeat:no-repeat;background-size:900% 800%;}
+#jj-dragon .jj-dragon-sprite{width:100%;height:100%;background-image:url('https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/dragon-sprite.webp');background-repeat:no-repeat;background-size:900% 800%;}
 /* hide the Webflow "Back to Contact" button (.next-section-button.back) everywhere EXCEPT inside the credits game (where setupCredits adds .jj-credits-on to <html>) */
 html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-events:none !important;}`;
 
@@ -100,7 +100,7 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
 
   /* Lottie player for the animated storybook (page-turn). Loaded up front so it's
      ready by the time the story scene fades in (~8s). */
-  var BOOK_URL = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/book.json?v=3';  // ?v bumps to dodge stale CDN/browser cache when book.json content changes
+  var BOOK_URL = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/book.json?v=3';  // ?v bumps to dodge stale CDN/browser cache when book.json content changes
   if (!window.lottie) {
     var ls = document.createElement('script');
     ls.src = 'https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js';
@@ -230,8 +230,8 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
   <div id="jj-dark"></div>
   <div id="jj-stars"></div>
   <div id="jj-story"></div>
-  <img id="jj-philosopher" src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/wizard-normal.webp" alt="" data-cursor="hover">
-  <img id="jj-rest-dragon" src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-rest.webp" alt="" data-cursor="hover">
+  <img id="jj-philosopher" src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/wizard-normal.webp" alt="" data-cursor="hover">
+  <img id="jj-rest-dragon" src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/dragon-rest.webp" alt="" data-cursor="hover">
   <div id="jj-contacts"></div>
   <div id="jj-caption"></div>
   <img id="jj-spacebar" src="https://cdn.prod.website-files.com/6a19b8f4191d4fbca532591e/6a32c43b02d23ed8f42fb5a6_Space%20bar.svg" alt="Press Space" data-cursor="hover">
@@ -394,7 +394,7 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
   var ORB = { cx:48, cy:46, rx:33, ry:28 };   // r14: a touch lower and taller (was cy 43, ry 26) so the intro headline runs between the rows, not through the Mail and CV labels
   var ANG = { linkedin:270, credits:342, cv:54, mail:126, phone:198 };   // degrees, evenly spaced
   function ellipsePos(deg){ var r = deg * Math.PI / 180; return { x: ORB.cx + ORB.rx * Math.cos(r), y: ORB.cy + ORB.ry * Math.sin(r) }; }
-  var ICN = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';            // cropped contact icons (no padding, art to the edge)
+  var ICN = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';            // cropped contact icons (no padding, art to the edge)
   var CONTACTS = [
     { key:'phone',    label:'Phone',    dgap:0,   def:ICN+'icon-phone.webp',    fill:ICN+'icon-phone-fill.webp',    detail:'+44 7565 040886',                       act:'copy', copy:'+447565040886' },
     { key:'linkedin', label:'LinkedIn', dgap:0,   def:ICN+'icon-linkedin.webp', fill:ICN+'icon-linkedin-fill.webp', detail:'www.linkedin.com/in/joseph-jackson-ui/', act:'open', href:'https://www.linkedin.com/in/joseph-jackson-ui/' },
@@ -514,7 +514,7 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
   function resumeContacts(){ contactMotion.forEach(function (t) { t.resume(); }); }
 
   /* ---- wizard captions: rapid typed lines bottom-centre; he reacts sad → happy ---- */
-  var WIZB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
+  var WIZB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';
   var WIZ = {                                                               // the jetpack wizard: one pose, three faces (painted from his sheet), so swaps are instant
     normal: WIZB + 'wizard-normal.webp',
     blink:  WIZB + 'wizard-blink.webp',
@@ -634,8 +634,8 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
   function hideWfBack(){ if (creditsRunning) return;                                            // once credits start, setupCredits owns this button — don't let the load-time retries re-hide it
     var b = findWfBack(); if (b) { b.style.setProperty('opacity', '0', 'important'); b.style.setProperty('pointer-events', 'none', 'important'); b.style.transition = 'opacity .6s ease'; } }
   // ---- music: fade the contact song out over 5s, then roll the two 8-bit tracks ----
-  var GM1 = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/game-music-1.mp3';   // 8-bit Console From My Childhood
-  var GM2 = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/game-music-2.mp3';   // The World of 8-bit Games
+  var GM1 = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/game-music-1.mp3';   // 8-bit Console From My Childhood
+  var GM2 = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/game-music-2.mp3';   // The World of 8-bit Games
   function fadeOutSong(ms){
     var s = window._jjSong; if (!s) return;
     if (s.fade && s.volume) { try { s.fade(s.volume(), 0, ms); } catch (e) {} setTimeout(function () { try { s.stop(); } catch (e) {} }, ms + 80); }
@@ -720,8 +720,8 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
     tl.set('#jj-wipe-v', { display:'none' }, coverAt + 2.7);                                   // gone for good — no black-out
   }
   /* ===== "Trogdor" — the credits catch-game (revealed by the downward wipe) ===== */
-  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';   // game assets live at the repo root (uploaded flat, not in a /game/ folder)
-  var GSPRITE = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-sprite.webp';
+  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';   // game assets live at the repo root (uploaded flat, not in a /game/ folder)
+  var GSPRITE = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/dragon-sprite.webp';
   // Homepage "hi I'm Joe" horizontal-scroll background art — reused so the credits scroll matches it.
   var BG_BACK  = 'https://cdn.prod.website-files.com/69c2e676c74b81c8dcbd3651/6a0c90afafa53a631f4ff3ac_Starry%20Board%20-%20Background.svg';
   var BG_FRONT = 'https://cdn.prod.website-files.com/69c2e676c74b81c8dcbd3651/6a0c964e79a06e8151f7f16b_Starry%20Board%20-%20Foreground2.svg';
@@ -1115,9 +1115,9 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
 
   /* the bottom-right dragon reacts: hover → happy, click → angry + sink (face only) then back, idle smile every 5–10s */
   var DR = {
-    normal: 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-rest.webp',
-    happy:  'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-happy.webp',
-    angry:  'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-angry.webp'
+    normal: 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/dragon-rest.webp',
+    happy:  'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/dragon-happy.webp',
+    angry:  'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/dragon-angry.webp'
   };
   function setupDragon(){
     var d = document.getElementById('jj-rest-dragon'); if (!d || !window.gsap || d._wired) return;

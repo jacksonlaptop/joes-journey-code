@@ -1,5 +1,28 @@
 /* BUILD h-1007c (2026-10-07) · the Rive sleeper: each Webflow Rive canvas is paused while it cannot be seen and woken one panel ahead of arriving; c: the waves sleep while they are parked below the screen (landing, Big Bang). See the last block of this file. `/?rivesleep=0` turns it off. */
-window.JJ_HOME_BUILD = 'h-1201c';   // h-1201c: Back from Storytime or a case study lands on the instant /?choose= picker; Back steps through the picker and Work view instead of leaving the site; no Skip pill on /?choose= · h-1201a: the crew: one or two of them, ~3 s, no speech, a ! ? or anger mark pops instead · h-1128k: a skip fades out Webflow\'s black Big Bang panel (.big-bang-sequence), its dark gradient (.radial-blur) and the 3D section; they hid the swirl until ~28 s · h-1128j: after a skip the waves scene\'s black intro is hidden until its own clock ends, so the swirl shows at once · h-1128i: the end of the scroll shows a What next prompt instead of dropping you into the chooser; Back to the story on the chooser; Back from Storytime or a case study returns to the chooser · h-1128h: a skip shows the swirl at once (the intro\'s three.js scene drew black over it until ~34 s); the landing after a Back is no longer black; the <title> tags come sooner · h-1128g: a skip also hides Webflow\'s own Big Bang animation (its white flash kept playing) · h-1128f: the cleaning crew drawn by ChatGPT (15 poses: run, work, bow, blame, idle) · h-1128e: the chooser wizard is capped by width on squarer screens, and Take your pick! starts past him · h-1128d: the Big Bang always ends when the page unlocks (no late white flash after a pause) · h-1128c: the cleaning crew (leftover <title> tags round Hey, I\'m Joe.; hover Clean, click: Mop, Bucket and Dusty scrub them away, bow and run) · h-1128b: the intro's three.js scene is taken out once you scroll (it kept drawing unseen; +6 fps on a weak laptop) · h-1128a: the progress bar is liquid and glossy like Storytime's (bead, splashes) and its loop sleeps between scrolls · h-1127d: the letters' dust and re-forming as Web Animations (no per-letter GSAP reads) · h-1127c: h-1127c: the skip pill counts down, and the landing has one too (Click to begin straight up) · h-1127b: h-1127b: Skip intro (the Big Bang and the speech) · h-1127a: h-1127a: the floating letters on the right half (a 1 to 2 px drift) are left still (lag audit) · h-1107a: the four picture levels (Ultra lite, Lite, Medium, Full power) and the free wins: see 'h-1107a' notes
+window.JJ_HOME_BUILD = 'h-1202d';   // h-1202d: the four scroll backgrounds, Mars and the Big Bang no longer load Rive during the landing (rv-scenes / the planets draw them; the Big Bang starts when Click to begin shows) · h-1202c: finished dust animations let go · h-1202b   // h-1202b (lag audit, 2 Dec): the panel texts' reveal / dust / re-form run from ONE check on cached positions (no per-text ScrollTriggers, no per-frame box reads); the matrix rain stamps glyphs from a sheet ·   // h-1202a (Joe, 2 Dec: Home = Intro + Big Bang & Journey): / is the intro, /journey the Big Bang and the scroll. Both pages run this file. Click to begin on / plays straight on (no reload, so the sound is allowed) and the address becomes /journey; Back from there returns to the intro. /journey opened directly shows Click to begin at once; every picker address is /journey?choose=...
+window.JJ_JOURNEY = (function () { try { if (!/\/journey\/?$/.test(location.pathname) && /[?&]choose=/.test(location.search)) history.replaceState(history.state, '', '/journey' + location.search + location.hash); } catch (e) {} return /\/journey\/?$/.test(location.pathname); })();
+
+/* h-1202d (lag audit, 2 Dec: eight Rive files all loading and starting during the landing title): Webflow's Rive plugin starts every [data-animation-type="rive"]
+   when the page is ready; this file runs before that. The four scroll backgrounds (waves, roads, code rain, rocket: drawn by rv-scenes.js since October) and Mars
+   (drawn by the planets code) never need Rive, and the Big Bang is not needed until Click to begin. Their mark is taken off so Webflow leaves them alone:
+   jjRiveLater(el) starts one exactly as Webflow would (same settings), used for the Big Bang once Click to begin shows (or on the press), and as the fallback
+   for a background if rv-scenes cannot show it. /?rive=1 keeps every Rive, as before. */
+(function () {
+  if (/[?&]rive=1\b/.test(location.search)) return;
+  var RX = /waves|roads|code-|rocke|mars-|bigbang/i;
+  var els = document.querySelectorAll('[data-animation-type="rive"]');
+  for (var i = 0; i < els.length; i++) { var u = els[i].getAttribute('data-rive-url') || ''; if (RX.test(u)) { els[i].removeAttribute('data-animation-type'); els[i].setAttribute('data-jj-rive-later', '1'); } }
+  window.jjRiveLater = function (e) {
+    if (!e || !e.hasAttribute('data-jj-rive-later') || e._jjRiveStarted) return; e._jjRiveStarted = true;
+    var g = function (k) { return e.getAttribute('data-rive-' + k); };
+    try { var P = window.Webflow && Webflow.require && Webflow.require('rive'); if (!P || !P.createInstance) { e._jjRiveStarted = false; return; }
+      e.setAttribute('data-animation-type', 'rive');
+      P.createInstance({ container: e, src: g('url'), stateMachine: g('state-machine') || undefined, artboard: g('artboard') || undefined, autoBind: true, fit: g('fit') || undefined, alignment: g('alignment') || undefined,
+        autoplay: g('autoplay') === 'true', isTouchScrollEnabled: g('is-touch-scroll-enabled') === 'true', automaticallyHandleEvents: g('automatically-handle-events') === 'true' });
+    } catch (x) { e._jjRiveStarted = false; }
+  };
+  window.jjBigBangRive = function () { var b = document.querySelector('.big-bang-animation[data-jj-rive-later]'); if (b) window.jjRiveLater(b); };
+})();//   // h-1201c: Back from Storytime or a case study lands on the instant /?choose= picker; Back steps through the picker and Work view instead of leaving the site; no Skip pill on /?choose= · h-1201a: the crew: one or two of them, ~3 s, no speech, a ! ? or anger mark pops instead · h-1128k: a skip fades out Webflow\'s black Big Bang panel (.big-bang-sequence), its dark gradient (.radial-blur) and the 3D section; they hid the swirl until ~28 s · h-1128j: after a skip the waves scene\'s black intro is hidden until its own clock ends, so the swirl shows at once · h-1128i: the end of the scroll shows a What next prompt instead of dropping you into the chooser; Back to the story on the chooser; Back from Storytime or a case study returns to the chooser · h-1128h: a skip shows the swirl at once (the intro\'s three.js scene drew black over it until ~34 s); the landing after a Back is no longer black; the <title> tags come sooner · h-1128g: a skip also hides Webflow\'s own Big Bang animation (its white flash kept playing) · h-1128f: the cleaning crew drawn by ChatGPT (15 poses: run, work, bow, blame, idle) · h-1128e: the chooser wizard is capped by width on squarer screens, and Take your pick! starts past him · h-1128d: the Big Bang always ends when the page unlocks (no late white flash after a pause) · h-1128c: the cleaning crew (leftover <title> tags round Hey, I\'m Joe.; hover Clean, click: Mop, Bucket and Dusty scrub them away, bow and run) · h-1128b: the intro's three.js scene is taken out once you scroll (it kept drawing unseen; +6 fps on a weak laptop) · h-1128a: the progress bar is liquid and glossy like Storytime's (bead, splashes) and its loop sleeps between scrolls · h-1127d: the letters' dust and re-forming as Web Animations (no per-letter GSAP reads) · h-1127c: h-1127c: the skip pill counts down, and the landing has one too (Click to begin straight up) · h-1127b: h-1127b: Skip intro (the Big Bang and the speech) · h-1127a: h-1127a: the floating letters on the right half (a 1 to 2 px drift) are left still (lag audit) · h-1107a: the four picture levels (Ultra lite, Lite, Medium, Full power) and the free wins: see 'h-1107a' notes
 window.jjQL = window.jjQL || function () { var Q = window.jjQuality; return Q ? Q.level : ((window.jjLite && window.jjLite.on) ? 1 : 3); };   /* the site's picture level, 0 Ultra lite .. 3 Full power (site-footer f-1107a) */
 
 /* jjClipSrc(base[, query]): ONE <source> per clip, the format this browser should use (Safari: the HEVC-alpha .mov; everyone else: the VP9-alpha .webm), so nothing downloads or probes the other */
@@ -19,7 +42,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   var SITTING_ALIEN_SAD   = 'https://cdn.prod.website-files.com/69c2e676c74b81c8dcbd3651/6a1020606c5b65a83f63a171_sassy%20boy%201.svg';
   var SITTING_ALIEN_HAPPY = 'https://cdn.prod.website-files.com/69c2e676c74b81c8dcbd3651/6a102060d6130fe4145e128e_happy%20boy.svg';
   /* the Seedance alien clips (keyed, repo root): the five peeking aliens play their full clip once when they peer in; the sitting alien has four states */
-  var ABASE = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
+  var ABASE = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';
   var PEEK = { TL: 'alien-peek-tl', TM: 'alien-peek-tm', BR: 'alien-peek-br', BL: 'alien-peek-bl', BM: 'alien-peek-bm' };   // TR has no clip yet — it keeps the SVG
   function clipVideo(name, loop) {
     var v = document.createElement('video'); v.muted = true; v.loop = !!loop; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
@@ -673,13 +696,25 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   else window.addEventListener('load', setupSoundButton);
 
   var allPanelChars = [];
+  /* h-1202b (lag audit, 2 Dec): where each panel text sits on the sideways track, measured once (again after a ScrollTrigger refresh or a resize); its box
+     on screen is that plus the track's current offset, so nothing reads the page's layout while it scrolls */
+  var jjGeo = new Map(), jjGeoDirty = true, jjTrack = null;
+  function jjTrackX() { if (!jjTrack) jjTrack = document.querySelector('.horizontal-scroll-wrapper'); return jjTrack && window.gsap ? (gsap.getProperty(jjTrack, 'x') || 0) : 0; }
+  function jjBox(el) {
+    if (jjGeoDirty || !jjGeo.has(el)) { var x0 = jjTrackX(); if (jjGeoDirty) jjGeo.clear(); jjGeoDirty = false;
+      var all = []; allPanelChars.forEach(function (c) { if (c._textParent && all.indexOf(c._textParent) < 0) all.push(c._textParent); }); if (all.indexOf(el) < 0) all.push(el);
+      all.forEach(function (p) { var r = p.getBoundingClientRect(); jjGeo.set(p, { l: r.left - x0, w: r.width, t: r.top, b: r.bottom }); }); }
+    var g = jjGeo.get(el), x = jjTrackX(); return { left: g.l + x, right: g.l + x + g.w, top: g.t, bottom: g.b };
+  }
+  window.addEventListener('resize', function () { jjGeoDirty = true; });
+  (function hookRefresh() { if (window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', function () { jjGeoDirty = true; }); else setTimeout(hookRefresh, 300); })();
   var floatLoopStarted = false;
   function startFloatLoop() {
     if (floatLoopStarted) return;
     floatLoopStarted = true;
     var fN = 0, frozen = false;
     function loop() {
-      if (!bgEnabled) { requestAnimationFrame(loop); return; }
+      if (!bgEnabled || window.JJ_T_NOFLOAT) { requestAnimationFrame(loop); return; }   /* JJ_T_*: lag-test switches (2 Dec audit) */
       /* h-1107a: nothing while the chooser covers the page or the tab is away; Ultra lite holds the letters still (one write to put them back), Lite moves
          them every 3rd frame, Medium every 2nd, Full power every frame; and a line off the screen is not moved at all */
       var lv = window.jjQL();
@@ -698,7 +733,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         if (parentAmps.has(parent)) {
           amp = parentAmps.get(parent);
         } else {
-          var rect = parent.getBoundingClientRect();
+          var rect = jjBox(parent);
           if (rect.right < -80 || rect.left > vw + 80 || rect.bottom < -80 || rect.top > window.innerHeight + 80) { parentAmps.set(parent, -1); continue; }   /* h-1107a: off the screen */
           var center = (rect.left + rect.right) / 2;
           var normPos = center / vw;
@@ -737,10 +772,10 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     var enforce = setInterval(function () {
       if (!cta.classList.contains('jj-cta-revealing')) cta.classList.add('jj-cta-hidden');
     }, 100);
-    var shown = false, landPill = null, reveal = function () { if (shown) return; shown = true; clearInterval(enforce); clearTimeout(revealT); cta.classList.remove('jj-cta-hidden'); cta.classList.add('jj-cta-revealing'); skipPillHide(landPill); };
-    var revealT = setTimeout(reveal, 7000);
+    var shown = false, landPill = null, reveal = function () { if (shown) return; shown = true; if (window.jjBigBangRive) setTimeout(window.jjBigBangRive, 300);   /* h-1202d */ clearInterval(enforce); clearTimeout(revealT); cta.classList.remove('jj-cta-hidden'); cta.classList.add('jj-cta-revealing'); skipPillHide(landPill); };
+    var revealT = setTimeout(reveal, window.JJ_JOURNEY ? 400 : 7000);   /* h-1202a: on /journey the landing's wait is skipped, Click to begin is the door to the Big Bang */
     /* h-1127c (Joe: 'can do a skip intro cta on the landing'): the 7 s before Click to begin can be skipped too */
-    setTimeout(function () { if (!shown && !/[?&]choose=/.test(location.search)) landPill = skipPillMake(Date.now() + 6200, reveal); }, 800);
+    setTimeout(function () { if (!shown && !window.JJ_JOURNEY && !/[?&]choose=/.test(location.search)) landPill = skipPillMake(Date.now() + 6200, reveal); }, 800);
   }
   jjWhenEntrance(setupCta);      // the CTA counts its 7s from the loader lifting, not from page load — otherwise it is already sitting there when the curtain opens
 
@@ -1390,7 +1425,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       c._jjEnd = end; c.style.removeProperty('visibility'); c.style.color = '#FF00F5';
       if (!c.animate) { c.style.opacity = '0'; c.style.visibility = 'hidden'; return; }
       var a = c.animate([{ transform: from }, { transform: end, opacity: 0 }], { duration: jjRand(1000, 1800), delay: order[i] * 25, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards' });
-      c._jjA = a; a.onfinish = function () { if (c._jjA === a) c.style.visibility = 'hidden'; };   /* gone: not drawn at all */
+      c._jjA = a; a.onfinish = function () { if (c._jjA !== a) return; c.style.transform = end; c.style.opacity = '0'; c.style.visibility = 'hidden'; c._jjA = null; a.cancel(); };   /* gone: not drawn at all. h-1202c: its end is written down and the animation let go, so finished ones no longer pile up scene after scene (the lag that grew with every Next scene) */
     });
   }
 
@@ -1405,8 +1440,12 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       c.style.removeProperty('visibility');
       var done = function () { c.style.transform = ''; c.style.opacity = ''; c.style.color = ''; c._disintegrating = false; };
       if (!c.animate) { done(); return; }
-      c.style.transform = ''; c.style.opacity = ''; c.style.color = '';
-      var a = c.animate([{ transform: c._jjEnd || 'none', opacity: 0, color: '#FF00F5' }, { transform: 'none', opacity: 1, color: '#ffffff' }], { duration: jjRand(500, 1000), delay: order[i] * 20, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'backwards' });
+      c.style.transform = ''; c.style.opacity = ''; c.style.color = '#FF00F5';
+      /* h-1202b (lag audit): transform + opacity only, so the re-forming runs on the graphics chip; the colour (pink, then white) is two plain steps, not a
+         colour animation the main thread had to redraw every frame for every letter */
+      var dur = jjRand(500, 1000), dl = order[i] * 20;
+      var a = c.animate([{ transform: c._jjEnd || 'none', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: dur, delay: dl, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'backwards' });
+      setTimeout(function () { if (c._jjA === a) c.style.color = ''; }, dl + dur * .55);
       c._jjA = a; a.onfinish = function () { if (c._jjA !== a) return; c._jjA = null; done(); };
     });
   }
@@ -1472,6 +1511,13 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     var ctx = canvas.getContext('2d');
     var GLYPHS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789'.split('');
     var fontSize = 18, cols = 0, drops = [], W = 0, H = 0, running = false, rafId = null, frame = 0, cells = [];   // 18px → fewer columns; cells: each column's glyphs, reshuffled now and then instead of every frame
+    var atlas = null, AW = 0, AH = 0, GI = {};
+    function makeAtlas() {   /* two rows of every glyph: the bright head (row 0) and the green trail (row 1), drawn once */
+      AW = Math.ceil(fontSize * 1.25); AH = Math.ceil(fontSize * 1.35); atlas = document.createElement('canvas'); atlas.width = AW * GLYPHS.length; atlas.height = AH * 2;
+      var a = atlas.getContext('2d'); a.font = 'bold ' + fontSize + 'px monospace'; a.textBaseline = 'alphabetic';
+      GLYPHS.forEach(function (g, i) { GI[g] = i; a.fillStyle = 'rgb(215,255,215)'; a.fillText(g, i * AW, fontSize); a.fillStyle = 'rgb(0,255,70)'; a.fillText(g, i * AW, AH + fontSize); });
+    }
+    (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { if (!atlas) makeAtlas(); });   /* the sheet is drawn when the page is idle, not as the panel arrives */
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
       canvas.width = W; canvas.height = H;
@@ -1487,7 +1533,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       frame++;
       var mq = window.jjQL(); if (frame % [5, 4, 3, 3][mq]) return; // ~20fps is plenty for rain (h-1107a: 15 in Lite, 12 in Ultra lite)
       ctx.clearRect(0, 0, W, H);
-      ctx.font = 'bold ' + fontSize + 'px monospace';
+      if (!atlas) makeAtlas();
       for (var c = 0; c < cols; c += (mq === 0 ? 2 : 1)) {   /* h-1107a: Ultra lite rains in every other column */
         var x = c * fontSize, head = drops[c];
         if (Math.random() < .08) cells[c][(Math.random() * 10) | 0] = GLYPHS[(Math.random() * GLYPHS.length) | 0];
@@ -1496,8 +1542,9 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
           if (row < 0) break;
           var y = row * fontSize;
           if (y > H + fontSize) continue;
-          ctx.fillStyle = (t === 0) ? 'rgba(215,255,215,0.95)' : 'rgba(0,255,70,' + Math.max(0, 0.85 - t * 0.1) + ')';
-          ctx.fillText(cells[c][t], x, y);
+          var gi = GI[cells[c][t]];   /* h-1202b (lag audit, 2 Dec): each glyph is stamped from a pre-drawn sheet (drawImage), not typed out with fillText every time: same look, a fraction of the cost */
+          ctx.globalAlpha = t === 0 ? .95 : Math.max(0, 0.85 - t * 0.1);
+          ctx.drawImage(atlas, gi * AW, t === 0 ? 0 : AH, AW, AH, x, y - fontSize, AW, AH);
         }
         drops[c] += 0.5 + Math.random() * 0.5;
         if (head * fontSize > H && Math.random() > 0.97) drops[c] = 0;
@@ -1581,40 +1628,25 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         splitPanelText(el, isFirst);
         var chars = el._jjChars;
         if (!chars || !chars.length) return;
-        managed.push(el);
-        if (!isFirst) {
-          ScrollTrigger.create({
-            trigger: el,
-            containerAnimation: horizTween,
-            start: 'left right',
-            onEnter: function () {
-              if (el._jjAlienRevealed) return;
-              el._jjAlienRevealed = true;
-              alienReveal(chars);
-              if (window.jjSay && /my way/i.test(el.textContent)) window.jjSay('my-way', { delay: 450 });   // "I did it my way!" as it decodes
-            }
-          });
-        }
+        managed.push(el); el._jjFirst = isFirst;
       });
-      // Reversible hide/show driven by actual on-screen position, with a
-      // dead-zone (70px out -> hide, 170px in -> show) so it can't re-trigger
-      // while the text is on screen being read.
+      /* h-1202b (lag audit, 2 Dec: the scroll ran at ~20 fps at 4x CPU, ~53 without this system): one ScrollTrigger per text (each measured against the
+         sideways tween every frame) and a loop reading every text's on-screen box every frame (a forced layout each time) are replaced by ONE check: each
+         text's place along the track is measured once (and again after any refresh or resize), and while the track moves its screen position is just that
+         place plus the track's offset. Same reveal ('left right'), same dust-out (<70 px) and re-form (>170 px) as before. */
+      var lastX = null;
       function syncTexts() {
-        if (bgEnabled) {
-          var vw = window.innerWidth;
-          for (var i = 0; i < managed.length; i++) {
-            var mel = managed[i];
-            var r = mel.getBoundingClientRect();
-            if (r.right < 70) {
-              if (!mel._jjDisintegrated) { mel._jjDisintegrated = true; customDisintegrate(mel._jjChars); }
-            } else if (r.right > 170 && r.left < vw) {
-              if (mel._jjDisintegrated) { mel._jjDisintegrated = false; reintegrate(mel._jjChars, mel); }
-            }
-          }
+        if (!bgEnabled || window.JJ_T_NOSYNC || document.hidden) return;
+        var x = jjTrackX(); if (!jjGeoDirty && x === lastX) return; lastX = x;
+        var vw = window.innerWidth;
+        for (var i = 0; i < managed.length; i++) {
+          var mel = managed[i], bx = jjBox(mel), L = bx.left, R = bx.right;
+          if (!mel._jjFirst && !mel._jjAlienRevealed && L <= vw) { mel._jjAlienRevealed = true; alienReveal(mel._jjChars); if (window.jjSay && /my way/i.test(mel.textContent)) window.jjSay('my-way', { delay: 450 }); }   // "I did it my way!" as it decodes
+          if (R < 70) { if (!mel._jjDisintegrated) { mel._jjDisintegrated = true; customDisintegrate(mel._jjChars); } }
+          else if (R > 170 && L < vw) { if (mel._jjDisintegrated) { mel._jjDisintegrated = false; reintegrate(mel._jjChars, mel); } }
         }
-        requestAnimationFrame(syncTexts);
       }
-      requestAnimationFrame(syncTexts);
+      gsap.ticker.add(syncTexts);
       try { setupMatrixScene(horizTween); } catch (e) {}
     }
     tryRun();
@@ -1844,11 +1876,11 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   // self-contained json in the GitHub repo) and three round glimpses of the site's
   // own worlds — village, woods, castle — drift out of it, then everything slips
   // away as "Poetic, indeed." lands. Degrades to nothing if lottie failed to load.
-  var DOORWAY_JSON = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/Flow%202%20(2).json';
+  var DOORWAY_JSON = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/Flow%202%20(2).json';
   var WORLD_GLIMPSES = [
-    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/story-vil-bg.webp',
-    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/story-wood-bg.webp',
-    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/story-cas-bg.webp'
+    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/story-vil-bg.webp',
+    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/story-wood-bg.webp',
+    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/story-cas-bg.webp'
   ];
   /* The doorway beat ("…wondering if they were doorways into another world"). Joe's stone arch — a still for now,
      his Seedance "turning on" clip once it lands — with the tale's village masked into the opening, and his four
@@ -2016,10 +2048,14 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   }
 
   // ===== Progress bar: fills during the speech, then tracks horizontal-scroll progress to the end =====
+  /* h-1202b (lag audit): the track's length is measured once (again on resize / ScrollTrigger refresh), not read from the page every frame (a forced layout each time) */
+  window.jjHswMax = (function () { var v = null; function m() { var h = document.querySelector('.horizontal-scroll-wrapper'); v = h ? Math.max(1, h.scrollWidth - window.innerWidth) : null; }
+    window.addEventListener('resize', function () { v = null; }); (function hk() { if (window.ScrollTrigger) ScrollTrigger.addEventListener('refresh', function () { v = null; }); else setTimeout(hk, 300); })();
+    return function () { if (v == null) m(); return v || 1; }; })();
   function jjScrollProgress() {
     var hsw = document.querySelector('.horizontal-scroll-wrapper');
     if (!hsw) return 0;
-    var max = Math.max(1, hsw.scrollWidth - window.innerWidth);
+    var max = window.jjHswMax();
     return Math.min(1, Math.abs(getTranslateX(hsw)) / max);
   }
 
@@ -2148,7 +2184,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
        The loop no longer runs every frame for ever: it fills over the speech, then wakes only for a moment after each scroll (the scrub settles in that time). */
     var liq = window.jjFx && window.jjFx.liquid ? window.jjFx.liquid(bar, { size: 11 }) : null, lastP = -1, lastDec = -1, ended = false, until = 0, looping = false;
     function setP(p, scrolling) {
-      if (Math.abs(p - lastP) < 0.0004) return; bar.style.width = (p * 100) + '%'; lastP = p; if (liq) liq.move(700);
+      if (Math.abs(p - lastP) < 0.0004) return; bar.style.width = (p * 100) + '%'; lastP = p; if (liq) { var nw = Date.now(); if (nw - (setP.t || 0) > 400) { setP.t = nw; liq.move(900); } }   /* h-1202b: the bead re-armed 2-3x a second (move() measures the bar) */
       if (!scrolling) return; var d = Math.floor(p * 10);
       if (lastDec < 0) lastDec = d; else if (d > lastDec && p < 0.98) { lastDec = d; if (liq) liq.bump(); }
       if (p >= 0.98) { if (!ended) { ended = true; if (liq) liq.bump(true); } if (window.jjScore) { window.jjScore.award('scroll'); window.jjScore.award('scroll-star'); } } // Space theme + journey star
@@ -2174,6 +2210,8 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       var text = (node.textContent || '').trim().toLowerCase();
       if (text === 'click to begin') {
         triggered = true;
+        if (window.jjBigBangRive) window.jjBigBangRive();   /* h-1202d: at the latest (Webflow plays it 3 s after the press) */
+        if (!window.JJ_JOURNEY) { try { history.pushState({ jjJourney: 1 }, '', '/journey'); window.JJ_JOURNEY = true; window.addEventListener('popstate', function () { if (!/\/journey\/?$/.test(location.pathname)) location.reload(); }); } catch (x) {} }   /* h-1202a: the intro is over, this is the journey now */
         if (window.jjScore && !(window.jjAudio && window.jjAudio.muted)) window.jjScore.award('sound-on', { x: e.clientX, y: e.clientY });
         lockScroll();
         runBigBang();
@@ -2279,7 +2317,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     if (!want || /[?&]choose=/.test(location.search) || nav.type !== 'back_forward') return;
     if (want === 'chooser') want = 'choice';
     try { document.documentElement.style.background = '#05070f'; } catch (e) {}
-    location.replace('/?choose=' + (want === 'work' ? 'work' : 'choice'));
+    location.replace('/journey?choose=' + (want === 'work' ? 'work' : 'choice'));
   })();
   function getTranslateX(el) {
     var t = (el && el.style && el.style.transform) || '';
@@ -2359,7 +2397,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       var x     = getTranslateX(hsw);
       var viewH = window.innerHeight;
       var viewW = window.innerWidth;
-      var maxTranslate = Math.max(1, hsw.scrollWidth - viewW);
+      var maxTranslate = window.jjHswMax ? window.jjHswMax() : Math.max(1, hsw.scrollWidth - viewW);   /* h-1202b: cached */
       var progress     = Math.min(1, Math.abs(x) / maxTranslate);
       // Fade the star field out over the last stretch so the scroll doesn't end on stars-on-black.
       var endFade = progress > 0.78 ? Math.max(0, (0.93 - progress) / 0.15) : 1;
@@ -2392,7 +2430,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
    motion stays one fluid movement. The Rive canvas is hidden; the outline art flies; a click pops the FILLED art in (the flight
    carries on) and ticks Planet Hunter (2 parts). ===== */
 (function () {
-  var PGB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';   // JJ_SCORE_BASE: local preview override
+  var PGB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';   // JJ_SCORE_BASE: local preview override
   var ART = { jupiter: { line: PGB + 'score-jupiter-line.webp', fill: PGB + 'score-jupiter.webp', w: 11.5, from: 0.0,  to: 0.98 },
               mars:    { line: PGB + 'score-mars-line.webp',    fill: PGB + 'score-mars.webp',    w: 6.4,  from: 0.03, to: 0.98 } };   // both in from the first scroll, together, for the "Jupiter and Mars" line
   /* [u, left%, top%] along each planet's own path (u 0→1), % of the 16:9 box */
@@ -2474,7 +2512,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
    VISITS: [progress window, side, bottom]. LOOP_END / FLYOFF: when the two-part clip lands (hover loop first, then angrier + exit),
    set LOOP_END to where the loop should wrap and FLYOFF to where the exit starts; the click then plays that instead of the CSS fly-off. ===== */
 (function () {
-  var PGB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';   // JJ_SCORE_BASE: local preview override
+  var PGB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';   // JJ_SCORE_BASE: local preview override
   var VISITS = [ [0.18, 0.30, 'right', '18vh'], [0.48, 0.60, 'right', '42vh'], [0.78, 0.90, 'right', '28vh'] ];   // always from the RIGHT, facing into the page (rule 26) — the middle visit used to come from the left
   var LOOP_END = 6.0, FLYOFF = 6.1, LOOP_RATE = 0.55;   // the shifty loop runs at just over half speed so he lingers; the exit plays at full speed   // hs-alien = shiftygrumpy alien.mp4 re-cut: 0–3s shifty hover, 3–6s the same played backwards (no jump at the wrap), 6.1s → angrier, shoots off up-right, gone by 9.6s
   var st = document.createElement('style');
@@ -2496,7 +2534,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     if (v._flying || v._caught) return;
     var hsw = document.querySelector('.horizontal-scroll-wrapper'); if (!hsw) return;
     var t = (hsw.style && hsw.style.transform) || '', m = t.match(/translate(?:3d|X)?\(\s*(-?[\d.]+)/), x = m ? Math.abs(parseFloat(m[1])) : 0;
-    var max = Math.max(1, hsw.scrollWidth - window.innerWidth), P = Math.min(1, x / max), k = -1;
+    var max = window.jjHswMax ? window.jjHswMax() : Math.max(1, hsw.scrollWidth - window.innerWidth), P = Math.min(1, x / max), k = -1;
     for (var i = 0; i < VISITS.length; i++) if (P >= VISITS[i][0] && P <= VISITS[i][1]) k = i;
     if (k !== cur) { cur = k; if (k < 0) hide(); else show(k); }
   }
@@ -2554,7 +2592,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
    Sounds (silent until the files land at the repo root): choose-boo.mp3 on Work, choose-cheer.mp3 then
    choose-narr-1.mp3 ("oooo I love story time") and choose-narr-2.mp3 ("oh me too") on Story Time. */
 (function () {
-  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
+  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';
   var FONT = "'Joes Journey Headline', 'Quicksand', sans-serif";
   var CS = [{"href": "/case-studies/bbc-mobile", "key": "bbc-mobile", "ar": "548/235", "rot": "-3deg", "css": "left:10%;top:12%;width:34%", "pick": "left:6%;top:36%;width:24%", "sats": [{"f": "cs-bbc-mobile-sat0.webp", "l": -9.9, "t": -52.7, "w": 27.7},
     {"f": "cs-bbc-mobile-sat1.webp", "l": 78.1, "t": -52.0, "w": 14.8},
@@ -2924,7 +2962,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   window.jjChoose = { open: open, close: close, isOpen: function () { return isOpen; } };
   /* /?choose=work — the menu's Work link: the chooser straight away, Work already picked (the picker, in place) */
   var q = /[?&]choose=(work|story|choice|1)\b/.exec(location.search);   // /?choose=choice (or =1): the choice itself, without the horizontal scroll
-  if (q && location.pathname === '/') { var start = function () { try { if (window.lenis && window.lenis.stop) window.lenis.stop(); } catch (e) {} open(/^(work|story)$/.test(q[1]) ? { pick: q[1] } : {}); };
+  if (q && /^\/(journey\/?)?$/.test(location.pathname)) {   /* h-1202a: /journey too */ var start = function () { try { if (window.lenis && window.lenis.stop) window.lenis.stop(); } catch (e) {} open(/^(work|story)$/.test(q[1]) ? { pick: q[1] } : {}); };
     var t0 = performance.now(), waitLd = function () { if (document.getElementById('jjld') && performance.now() - t0 < 40000) { setTimeout(waitLd, 200); return; } setTimeout(start, 300); };   // under the site loader it would have typed half a line before anyone saw it
     if (document.readyState === 'complete') setTimeout(waitLd, 400); else window.addEventListener('load', function () { setTimeout(waitLd, 400); }); }
 })();
@@ -3034,7 +3072,9 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   /* h-1012c: the four looping backgrounds of the horizontal scroll (waves, roads, code rain, rocket) are rebuilt as pictures the browser moves (rv-scenes.js, made from
      the Rive files themselves: see experiments/rive-rebuild). It takes each wrapper over once its pictures are in (el._jjNoRive: that Rive file then stays asleep, above);
      if it does not load, Rive carries on as before. /?rive=1 keeps Rive, to compare. */
-  if (!/[?&]rive=1\b/.test(location.search)) { var rvGo = function () { var sc = document.createElement('script'); sc.src = (window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/') + 'rv-scenes.js?v=1'; sc.async = true; document.head.appendChild(sc); };
+  if (!/[?&]rive=1\b/.test(location.search)) { var rvGo = function () { var sc = document.createElement('script'); sc.src = (window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/') + 'rv-scenes.js?v=1'; sc.async = true;
+      var back = function () { if (window.jjRiveLater) document.querySelectorAll('[data-jj-rive-later]:not(.big-bang-animation):not(.mars)').forEach(window.jjRiveLater); };   /* h-1202d: no rv-scenes, Rive as before */
+      sc.onerror = back; setTimeout(function () { if (!window.jjRv) back(); }, 15000); document.head.appendChild(sc); };
     if (document.readyState === 'complete') setTimeout(rvGo, 1200); else window.addEventListener('load', function () { setTimeout(rvGo, 1200); }); }
 })();
 

@@ -1,5 +1,5 @@
 /* BUILD f-1008a (2026-10-08) · performance round 2: one lenis.raf per frame (it was stepped twice, the wrong way and back); the modal guard's nav rule no longer re-styles the whole page. f-1007a · loading: the site's music is streamed and only created when it is first played (it was an 8.6 MB download and a full decode on every page load); the menu's card art loads when the menu is first reached for; the starfield can fetch three.js itself. */
-window.JJ_FOOTER_BUILD = 'f-1107a';   // f-1107a: picture quality in four levels (Ultra lite, Lite, Medium, Full power), preset on landing, a Picture slider in the moon mixer ·   // f-1025a: window.jjSoundOff (one-press mute for Storytime's transport) ·   // f-1021a: with the menu open, the first-achievement card and the Part Two offer take clicks only while they are SHOWING (.on); hidden, they lay over the whole page and swallowed every click and hover in the menu
+window.JJ_FOOTER_BUILD = 'f-1202c';   // f-1202c: the landing's stars on a plain 2D canvas instead of three.js (/?three=1 for the old) ·   // f-1202b: the loader and the quiet prefetch no longer fetch the five Rive files the homepage now never starts ·   // f-1202a: the sound level no longer starts the audio engine while the page loads (it waits for the first sound) ·   // f-1107a: picture quality in four levels (Ultra lite, Lite, Medium, Full power), preset on landing, a Picture slider in the moon mixer ·   // f-1025a: window.jjSoundOff (one-press mute for Storytime's transport) ·   // f-1021a: with the menu open, the first-achievement card and the Part Two offer take clicks only while they are SHOWING (.on); hidden, they lay over the whole page and swallowed every click and hover in the menu
 /* THE SOUND MOON, FROM THE FIRST PAINT (Joe, 2026-09-30: "the sound button should always be there, and it should still work and expand...
    no matter what, between pages etc"). The same function lives in jj-loader.js (the first of the site's scripts on every page, so the
    moon is drawn in the same frame as the loader) and in site-footer.js (in case a page has no loader). It draws the moon in its resting
@@ -54,6 +54,50 @@ document.addEventListener("DOMContentLoaded", function () {
   /* f-1007a: the starfield only exists on the homepage, but three.min.js (153 KB) was a parser-blocking tag on every page. With the tag
      still there this runs exactly as before; once the tag is removed from the site settings, the homepage fetches three.js here, off the
      parser's path, and no other page pays for it. */
+  /* f-1202c (lag audit, 2 Dec): the landing's moving stars are drawn on a plain 2D canvas, not with three.js (a whole 3D engine and its own graphics context
+     for ~50 dots and stars): the same 50 shapes (30 twinkling dots of 3-10 px, 20 star pictures of 20-50 px from the same four SVGs, none overlapping),
+     the same drift (24 px a second times each one's speed, wrapping round), the same full-depth twinkle, the same sliding Starry Board backdrop, drawn 30
+     times a second as before, nothing while hidden. /?three=1 keeps the three.js version, to compare. */
+  if (!/[?&]three=1\b/.test(location.search) && document.getElementById("threejs-container")) { jjStars2d(); return; }
+  function jjStars2d() {
+    var box = document.getElementById("threejs-container"); box.style.overflow = "hidden";
+    var C = { minR: 3, maxR: 10, gap: 20, count: 50, svgN: 20, minS: 20, maxS: 50, twMin: .2, twMax: 10 };
+    var mk = function (l) { var w = document.createElement("div"); w.classList.add("svg-wrapper"); w.style.cssText = "z-index:-10;object-fit:cover;background-image:url('https://cdn.prod.website-files.com/615edb5c549d52cd108ed268/6718f10874b12a196e30db11_Starry%20Board.svg');background-size:cover;width:646%;height:100%;position:absolute;top:0;pointer-events:none;"; w.style.left = l; box.insertBefore(w, box.firstChild); return w; };
+    var w1 = mk("0%"), w2 = mk("100%");
+    var cv = document.createElement("canvas"); cv.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:block;"; box.appendChild(cv);
+    var g = cv.getContext("2d"), W = 0, H = 0, shapes = [], pics = {}, sx = 0;
+    var URLS = ["https://cdn.prod.website-files.com/615edb5c549d52cd108ed268/67212bf05ed02917043863f9_x-star.svg", "https://cdn.prod.website-files.com/615edb5c549d52cd108ed268/67212bf05ed02917043863f5_whirl-star.svg",
+      "https://cdn.prod.website-files.com/615edb5c549d52cd108ed268/67212bf0d1377a501ae28dc4_star-star.svg", "https://cdn.prod.website-files.com/615edb5c549d52cd108ed268/67212bf072ae1d89db07fec6_target-star.svg"];
+    URLS.forEach(function (u) { var im = new Image(); im.decoding = "async"; im.src = u; pics[u] = im; });
+    function size() { var r = box.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height)); cv.width = W; cv.height = H; }
+    size();
+    var tries = 0, svgN = 0;
+    while (shapes.length < C.count && tries < 500) { tries++;
+      var x = Math.random() * W - W / 2, y = Math.random() * H - H / 2, r = C.minR + Math.random() * (C.maxR - C.minR);
+      if (shapes.some(function (q) { return Math.sqrt((q.x - x) * (q.x - x) + (q.y - y) * (q.y - y)) < r + C.gap; })) continue;
+      var sf = Math.random() * .5 + .5;
+      if (svgN < C.svgN) { svgN++; shapes.push({ x: x, y: y, sf: sf, s: C.minS + Math.random() * (C.maxS - C.minS), pic: pics[URLS[Math.floor(Math.random() * URLS.length)]] }); }
+      else shapes.push({ x: x, y: y, sf: sf, r: r, tw: Math.random() * (C.twMax - C.twMin) + C.twMin, to: Math.random() * Math.PI * 2 });
+    }
+    var n = 0, hid = false, last = performance.now(), t0 = last;
+    function frame(now) {
+      requestAnimationFrame(frame); n++;
+      if (n % 30 === 0) { hid = false; for (var se = box, d = 0; se && se.nodeType === 1 && d < 5; se = se.parentElement, d++) { var cs = getComputedStyle(se); if (cs.visibility === "hidden" || cs.display === "none" || !(parseFloat(cs.opacity) > .01)) { hid = true; break; } } }
+      if (n & 1 || hid || document.hidden) { if (hid || document.hidden) last = now; return; }
+      var dt = Math.min(.1, (now - last) / 1000), el = (now - t0) / 1000; last = now;
+      g.clearRect(0, 0, W, H);
+      for (var i = 0; i < shapes.length; i++) { var q = shapes[i];
+        q.x -= 24 * q.sf * dt; if (q.x < -W / 2) q.x = W / 2; if (q.x > W / 2) q.x = -W / 2;
+        var px = q.x + W / 2, py = H / 2 - q.y;
+        if (q.pic) { if (q.pic.complete && q.pic.naturalWidth) { g.globalAlpha = 1; g.drawImage(q.pic, px - q.s / 2, py - q.s / 2, q.s, q.s); } }
+        else { g.globalAlpha = 1 - (.5 + .5 * Math.sin(el * q.tw + q.to)); if (g.globalAlpha > .01) { g.beginPath(); g.arc(px, py, q.r, 0, 6.2832); g.fillStyle = "#fff"; g.fill(); } } }
+      g.globalAlpha = 1;
+      sx -= .24 * dt * 30 / 30 * 1; if (Math.abs(sx) >= 50) sx = 0;
+      w1.style.transform = "translateX(" + sx + "%)"; w2.style.transform = "translateX(" + (sx + 100) + "%)";
+    }
+    requestAnimationFrame(frame);
+    window.addEventListener("resize", function () { var oW = W, oH = H; size(); shapes.forEach(function (q) { q.x *= W / oW; q.y *= H / oH; }); });
+  }
   if (typeof THREE === "undefined") { if (document.getElementById("threejs-container")) { var th = document.createElement('script'); th.src = 'https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js'; th.async = true; th.onload = jjStars; document.head.appendChild(th); } return; }
   jjStars();
   function jjStars() {
@@ -673,14 +717,11 @@ if (flyRiveEl) { flyRiveEl.style.display = 'block'; flyRiveEl.style.opacity = '1
        on the CTA for ~7s, which is more than enough time. */
     var HEAVY = [
       WF1 + '6a19b8f4191d4fbca532592c_rive-animation.riv',      // the Joe's Journey title
-      WF1 + '6a19b8f4191d4fbca532593b_Waves.riv',               // landing backdrop
+      /* f-1202b: Waves.riv no longer: the waves are drawn by rv-scenes.js and their Rive is only started if that fails (homepage-footer.js h-1202d) */
       WF1 + '6a19b8f4191d4fbca5325935_Bigbang.riv'              // tiny, and it fires the instant the CTA is clicked
     ];
     var LATER = [
-      WF1 + '6a19b8f4191d4fbca5325984_code-loop.riv',
-      WF1 + '6a19b8f4191d4fbca5325938_rocket-2.riv',
-      WF1 + '6a19b8f4191d4fbca5325956_Roads-new.riv',
-      WF1 + '6a19b8f4191d4fbca532595e_mars-2.riv',
+      /* f-1202b: code-loop, rocket-2, Roads-new and mars-2 .riv are no longer fetched: rv-scenes.js and the planets draw them (h-1202d) */
       WF1 + '6a7ce4c53f264355f46a1d4e_wizard-speech.mp3',
       GH + 'bb-wizard.webm',                                   // the Big Bang wizard (was the two philosopher SVGs)
       WF2 + '6a0d815469fc93c75834b57d_Spright%20top%20right.svg',
@@ -764,7 +805,10 @@ if (flyRiveEl) { flyRiveEl.style.display = 'block'; flyRiveEl.style.opacity = '1
   function jjMasterVolume() { return (window.jjAudio && window.jjAudio.volume != null) ? window.jjAudio.volume : 1.0; }
   function jjApplyMute() {
     if (typeof window.Howler === 'undefined') return;
-    try { Howler.volume(jjUserMuted ? 0 : jjMasterVolume()); } catch (e) {}
+    var v = jjUserMuted ? 0 : jjMasterVolume();
+    /* f-1202a (lag audit, 2 Dec): Howler.volume() builds the whole audio engine the first time it is called, and this ran while the page was still loading
+       (~170 ms on a normal Mac, blocking everything). With no engine yet the level is only noted: Howler applies its own _volume when it first starts one */
+    try { if (!Howler.ctx) { Howler._volume = v; return; } Howler.volume(v); } catch (e) {}
   }
   /* f-1012a (Joe, 12 Oct: 'it doesn't have to go directly with the music if it's causing lag: a set loop to show sound is playing, nothing when muted').
      The bars no longer follow the sound. There was a loop here that read the audio every frame and wrote ten heights, a glow and a scale: every write of a height

@@ -19,7 +19,7 @@
         jjTidy.reset()  forgets every clean on this browser */
 (function () {
   if (window.jjTidy) return;
-  var BASE = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
+  var BASE = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';
   var KEY = 'jj-tidy', Q = location.search, RESET = /[?&]tidy=reset/.test(Q), OFF = /[?&]tidy=0/.test(Q), FONT = '"Joes Journey Headline",sans-serif';
   var CREW = function (k, p) { return BASE + 'crew-' + k + '-' + p + '.webp'; }, crewLoaded = false, spots = [];
   function crewLoad() { if (crewLoaded) return; crewLoaded = true; ['mop', 'bucket', 'dusty'].forEach(function (k) { ['run', 'work', 'bow', 'blame', 'idle'].forEach(function (p) { var im = new Image(); im.decoding = 'async'; im.src = CREW(k, p); }); }); }
@@ -243,8 +243,8 @@
   window.jjTidy = { spot: spot, tag: tag, spots: spots, load: crewLoad, reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} } };
 
   function boot() { if (OFF) return; var p = location.pathname.replace(/\/+$/, '') || '/';
-    if (p === '/') tries(home, [800, 2000, 4000, 8000, 16000]);
-    else if (/^\/storytime/.test(p)) { tries(mystory, [1500, 3000, 6000, 12000, 24000]); ['jj:mystory-ready', 'jj:mystory-lift'].forEach(function (n) { window.addEventListener(n, function () { setTimeout(mystory, 800); }); }); }
+    if (p === '/' || p === '/journey') tries(home, [800, 2000, 4000, 8000, 16000]);
+    else if (/^\/(storytime|my-story)/.test(p)) { tries(mystory, [1500, 3000, 6000, 12000, 24000]); ['jj:mystory-ready', 'jj:mystory-lift'].forEach(function (n) { window.addEventListener(n, function () { setTimeout(mystory, 800); }); }); }
     else if (/^\/contact/.test(p)) tries(contact, [1000, 2000, 4000, 8000]);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

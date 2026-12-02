@@ -76,7 +76,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
    ============================================================================ */
 (function () {
   var JJ = (window.JJLoader = window.JJLoader || {});
-  JJ.version = 'L28b · case studies: Art Basel, BBC TV and BBC mobile each get their own scene (by the address /case-studies/...) · L28 · draw: every page load draws its little scene in gold lines (the ground first, then left to right), fills each item black as it closes, brings up the glow, plays its beat for about 3 s and irises open; shapes from jj-loader-shapes.json; ?ld=old for the previous loaders (Joe, 2 Dec) · L27 · shadow: the theatre with a backlit paper screen and jointed shadow puppets on rods, fire as coloured gels (storytime first; Joe, 1 Dec) · L26 · puppet: a cardboard theatre on the black with a code-drawn puppet show of the page coming (storytime / mystory / contact), its title and a line about it, the bar and Loading...; jjWipe: Star Wars iris and side wipes to and from black (Joe, 1 Dec) · L25 · float: the Storytime loader (a figure drifting through a starry night with a sparkle trail, a liquid bar on the real bytes; Joe, 26 Nov) · L24 · the four picture levels: in Lite and Ultra lite the loader shows its figure as a still, not a clip inside the drawing (the loader comes before the site sets the level, so it reads the remembered one) · L23 · the system pointer shows until the drawn cursor is live (never a moment without one) · L22 · the story never stands still at the start: it eases up to 12% by itself while the first bytes are awaited · L21 · the early sound moon starts quiet (light moon, resting bars) unless the stored state is muted; muted and quiet no longer share a look; L20 · the sound moon is drawn here, at first paint, and pinned above every loader / overlay / curtain (site-footer adopts it); L19 · pill: deep blur fade (F 125, runs into the bleed) and the title kept by its own letters, not a box — no straight line above the scene; L18 · pill art bleeds past its edge: no hard line round any pill; L17 · pill loaders: deep feather, hint as a subtitle; L16 · precam moon behind the grass; L15 pill variant (Storytime fight, My Story evolution)';   // bump every edit — verify in console
+  JJ.version = 'L28e · the liquid bar measured 2-3 times a second, not every frame · L28d · /journey, /my-story, /storytime-2 get their own scenes · L28c · the liquid bar, the line centred · L28b · case studies: Art Basel, BBC TV and BBC mobile each get their own scene (by the address /case-studies/...) · L28 · draw: every page load draws its little scene in gold lines (the ground first, then left to right), fills each item black as it closes, brings up the glow, plays its beat for about 3 s and irises open; shapes from jj-loader-shapes.json; ?ld=old for the previous loaders (Joe, 2 Dec) · L27 · shadow: the theatre with a backlit paper screen and jointed shadow puppets on rods, fire as coloured gels (storytime first; Joe, 1 Dec) · L26 · puppet: a cardboard theatre on the black with a code-drawn puppet show of the page coming (storytime / mystory / contact), its title and a line about it, the bar and Loading...; jjWipe: Star Wars iris and side wipes to and from black (Joe, 1 Dec) · L25 · float: the Storytime loader (a figure drifting through a starry night with a sparkle trail, a liquid bar on the real bytes; Joe, 26 Nov) · L24 · the four picture levels: in Lite and Ultra lite the loader shows its figure as a still, not a clip inside the drawing (the loader comes before the site sets the level, so it reads the remembered one) · L23 · the system pointer shows until the drawn cursor is live (never a moment without one) · L22 · the story never stands still at the start: it eases up to 12% by itself while the first bytes are awaited · L21 · the early sound moon starts quiet (light moon, resting bars) unless the stored state is muted; muted and quiet no longer share a look; L20 · the sound moon is drawn here, at first paint, and pinned above every loader / overlay / curtain (site-footer adopts it); L19 · pill: deep blur fade (F 125, runs into the bleed) and the title kept by its own letters, not a box — no straight line above the scene; L18 · pill art bleeds past its edge: no hard line round any pill; L17 · pill loaders: deep feather, hint as a subtitle; L16 · precam moon behind the grass; L15 pill variant (Storytime fight, My Story evolution)';   // bump every edit — verify in console
   window.JJ_LOADER_BUILD = JJ.version;
   function qLevel() { try { if (window.jjQuality) return window.jjQuality.level; var m = /[?&]jjq=(\d|ultra|lite|medium|full)\b/.exec(location.search); if (m) return /\d/.test(m[1]) ? +m[1] : ['ultra', 'lite', 'medium', 'full'].indexOf(m[1]); if (/[?&]jjlite=1\b/.test(location.search)) return 1;
     var v = localStorage.getItem('jjQuality'); if (v == null) v = sessionStorage.getItem('jjQAuto'); return v != null && /^[0-3]$/.test(v) ? +v : 3; } catch (e) { return 3; } }   /* L24: the visitor's level, or the one picked earlier this visit; a first page waits for site-footer's preset */
@@ -172,7 +172,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       '<path d="' + foamD + '" fill="none" stroke="' + foam + '" stroke-width="4.5" stroke-linecap="round" opacity="' + (foamOp || 1) + '"/>' + curls + '</g>';
   }
 
-  var LOADER_BASE = window.JJ_LOADER_BASE || window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
+  var LOADER_BASE = window.JJ_LOADER_BASE || window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/';
 
   /* The night dressing is the same handful of files on every loader and it gates the reveal,
      so ask for it the moment this script parses rather than when a loader is started. */
@@ -400,7 +400,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         '</g></g>';
     }
     /* the landing loader's night dressing: grass line, moon window, sound-on message */
-    var GRASS = opts.grass || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/loader-grass.webp';
+    var GRASS = opts.grass || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/loader-grass.webp';
     var MSG1 = opts.msg1 || 'Please keep the sound on,';
     var MSG2 = opts.msg2 || 'This is an audio enhanced journey\u2026';
     var GRW = 1160, GRH = Math.round(627 / 2508 * 1160);
@@ -633,7 +633,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   /* ---------- VARIANT F — Joe vs Trogdor (storytime) — the keyed Seedance fight when it lands, the still plate until then ---------- */
   function Fight(opts) {
     var MSG1 = opts.msg1 || 'Please keep the sound on,', MSG2 = opts.msg2 || 'This is an audio enhanced journey\u2026';
-    var GRASS = opts.grass || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/loader-grass.webp';
+    var GRASS = opts.grass || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/50efbb480da54f2a61e9dc5dcf2444adfd5598e2/loader-grass.webp';
     var GROUND = 243, GRW = 1160, GRH = Math.round(627 / 2508 * 1160), GRTOP = GROUND - Math.round(165 / 627 * GRH);
     var FH = opts.figH || 158, AR = opts.figAR || (908 / 471), FW = Math.round(FH * AR), FX = 500 - FW / 2, FY = GROUND + 6 - FH;
     var clip = qLevel() <= 1 ? null : (opts.clip || null);   /* L24: Lite and below: the still */
@@ -1389,6 +1389,8 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     if (v === 'evolution' || v === 'puppet' || v === 'shadow') return null;   // the "To be continued" evolution between the tale and My Story stays as it is
     var cs = (location.pathname.match(/\/case-studies\/([^\/?#]+)/) || [])[1];   /* each case study gets its own scene */
     if (cs) return /basel/.test(cs) ? 'artbasel' : /ctv|tv/.test(cs) ? 'bbctv' : /mobile/.test(cs) ? 'bbcmobile' : 'work';
+    var pth = location.pathname.replace(/\/+$/, '');   /* L28d: the pages of 2 Dec (/journey, /my-story, /storytime-2) each get their own scene */
+    if (pth === '/journey') return 'journey'; if (pth === '/my-story') return 'mystory'; if (pth === '/storytime-2') return 'storytime2';
     if (v === 'precam') return 'intro';
     if (v === 'trogdor') return /credits=1/.test(location.search) ? 'credits' : 'contact';
     if (v === 'juggle') return 'work';
@@ -1411,17 +1413,24 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       '#jjld .jjdw-c{position:absolute;left:50%;top:44%;width:min(74vmin,640px);aspect-ratio:1;transform:translate(-50%,-50%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 46%,rgba(0,0,0,.6) 56%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 46%,rgba(0,0,0,.6) 56%,transparent 70%);}' +
       '#jjld .jjdw-c svg{position:absolute;inset:0;width:100%;height:100%;}' +
       '#jjld .jjdw-f{position:absolute;left:50%;top:calc(44% + min(74vmin,640px) * .36);transform:translateX(-50%);width:min(34vmin,300px);text-align:center;color:#fff;transition:opacity .4s;}' +
-      '#jjld .jjdw-l{font-size:min(2.6vmin,20px);margin-bottom:1.6vmin;opacity:.9;white-space:nowrap;}' +
+      '#jjld .jjdw-l{width:max-content;max-width:calc(100vw - 32px);margin:0 0 1.6vmin 50%;transform:translateX(-50%);font-size:min(2.6vmin,20px);opacity:.9;text-wrap:balance;}' +   /* L28c: centred over the bar however long the line (it was wider than the bar and hung off to the right) */
       '#jjld .jjdw-t{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.12);}' +
       '#jjld .jjdw-t i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:#ff00f5;box-shadow:0 0 10px rgba(255,0,245,.6);}' +
       '#jjld .jjdw-t i::after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;border-radius:50%;background:#ff00f5;transform:translateY(-50%);box-shadow:0 0 12px rgba(255,0,245,.8);}' +
       '#jjld .jjdw-p{margin-top:1.2vmin;font-size:min(2.2vmin,17px);opacity:.85;font-variant-numeric:tabular-nums;}' +
-      '#jjld .jjdw-h{margin-top:1vmin;font-size:min(1.9vmin,14px);opacity:.6;white-space:nowrap;}' +
+      '#jjld .jjdw-h{width:max-content;max-width:calc(100vw - 32px);margin:1vmin 0 0 50%;transform:translateX(-50%);font-size:min(1.9vmin,14px);opacity:.6;text-wrap:balance;}' +
+      '#jjld .jjdw-t i.jjlq-fill::after{display:none;}' +
       '#jjld.jjdw-done .jjdw-f{opacity:0;}';
       document.head.appendChild(st); }
     var el = mount('<div class="jjdw"><div class="jjdw-c"><svg viewBox="0 0 600 600"></svg></div><div class="jjdw-f"><div class="jjdw-l"></div><div class="jjdw-t"><i></i></div><div class="jjdw-p">0%</div>' + (opts.msg1 ? '<div class="jjdw-h"></div>' : '') + '</div></div>');
     el.querySelector('.jjdw-l').textContent = opts.line || P.line; if (opts.msg1) el.querySelector('.jjdw-h').textContent = opts.msg1;
     var sv = el.querySelector('.jjdw-c svg'), barI = el.querySelector('.jjdw-t i'), pctEl = el.querySelector('.jjdw-p'), SH = null, S = null;
+    /* L28c (Joe: 'our new nice liquid progress'): the site's liquid bar (cursor.js jjFx.liquid, as Storytime and the journey): a goo bead rides the head,
+       a splash every tenth, a big one at the end. cursor.js loads after this file, so it is picked up on the first frame it exists; until then the plain dot */
+    var liq = null, lastP = -1, lastDec = 0, liqEnd = false, liqT = 0;
+    function setBar(q) { if (Math.abs(q - lastP) < .0004) return; lastP = q; barI.style.width = (q * 100) + '%'; pctEl.textContent = Math.round(q * 100) + '%';
+      if (!liq && window.jjFx && window.jjFx.liquid) liq = window.jjFx.liquid(barI, { size: 14 }); if (!liq) return; var nw = performance.now(); if (nw - liqT > 400) { liqT = nw; liq.move(900); }   /* L28e: the bead's wobble is re-armed 2-3 times a second, not every frame (move() measures the bar: a layout each call) */
+      var d = Math.floor(q * 10); if (d > lastDec && q < .98) { lastDec = d; liq.bump(); } if (q >= .98 && !liqEnd) { liqEnd = true; liq.bump(true); } }
     function mk(tag, at, parent) { var n = document.createElementNS(NSV, tag); for (var k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; }
     function ease(t) { t = Math.max(0, Math.min(1, t)); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
     function clamp(v) { return Math.max(0, Math.min(1, v)); }
@@ -1474,7 +1483,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       busy: function () { return SH ? !played : false; },            // hold the hand-over until the drawing and the play are done (no shapes: no hold)
       render: function (p) {
         var now = performance.now(), dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
-        if (!S) { barI.style.width = (p * 100) + '%'; pctEl.textContent = Math.round(p * 100) + '%'; return; }
+        if (!S) { setBar(p); return; }
         q = Math.min(p, q + dt / DRAW_T * (p - q > .3 ? 1.6 : 1));     /* an even pace, whatever the download does */
         var drawQ = clamp(q / .9), glowQ = clamp((q - .88) / .12), dist = drawQ * S.total, acc = 0, pt = null;
         S.route.forEach(function (r) {
@@ -1489,7 +1498,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
           if (Math.random() < .45) dot(pt.x, pt.y, 1 + Math.random() * 1.4, Math.random() < .5 ? '#ffc531' : '#fff', [{ transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(' + (Math.random() * 10 - 5) + 'px,' + (4 + Math.random() * 8) + 'px)', opacity: 0 }], 650); }
         S.spark.style.opacity = S.spark2.style.opacity = drawQ > 0 && drawQ < 1 ? 1 : 0;
         S.glow.setAttribute('opacity', .16 + ease(glowQ) * .84); if (S.beam) S.beam.setAttribute('opacity', glowQ * (.22 + Math.sin(now / 140) * .05));
-        barI.style.width = (q * 100) + '%'; pctEl.textContent = Math.round(q * 100) + '%';
+        setBar(q);
         if (q >= 1) {
           if (!playT) { playT = now; el.classList.add('jjdw-done');
             if (S.bloom.animate) S.bloom.animate([{ opacity: 0 }, { opacity: .55 }, { opacity: 0 }], { duration: 1100, easing: 'ease-out' });

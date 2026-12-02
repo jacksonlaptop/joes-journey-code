@@ -3069,7 +3069,7 @@
     if (!POLL_LIVE) { if (window.console) console.info('[st2 poll] preview, idea not sent:', d, file ? 'picture: ' + file.name : ''); setTimeout(function () { cb(true); }, 500); return; }
     var f = document.querySelector('form[data-name="Storytime ideas"]') || document.getElementById('jj-ideas-form');
     if (!f) { try { var q = JSON.parse(localStorage.getItem('jj-st2-ideas') || '[]'); q.push(d); localStorage.setItem('jj-st2-ideas', JSON.stringify(q)); } catch (e) {} cb(false); return; }
-    Object.keys(d).forEach(function (k) { var el = f.elements[k] || f.querySelector('[name="' + k + '"]'); if (el && el.type !== 'file') el.value = d[k]; });
+    Object.keys(d).forEach(function (k) { var el = f.elements[k] || f.querySelector('[name="' + k + '"],[data-name="' + k + '"],[name="' + k.toLowerCase() + '"]');   /* st2-60: Webflow lowercases name, keeps data-name */ if (el && el.type !== 'file') el.value = d[k]; });
     var box = f.parentNode, vis = function (sel) { var el = box && box.querySelector(sel); return !!(el && getComputedStyle(el).display !== 'none'); };
     var submit = function () { var fin = false, t0 = Date.now(), watch = setInterval(function () { var y = vis('.w-form-done'), n = vis('.w-form-fail');
         if (y || n || Date.now() - t0 > 9000) { clearInterval(watch); if (!fin) { fin = true; cb(!!y); } } }, 200);
@@ -3089,7 +3089,7 @@
   function st2Home() { var F = ST2_FROM;
     if (F && F.url) { var f = document.getElementById('jjst-fade'); if (f) { f.style.transition = 'opacity 1.2s ease'; void f.offsetWidth; f.style.opacity = '1'; } setTimeout(function () { location.href = F.url; }, 1300); return; }
     api.finish(); if (!(F && F.ms && F.y > 0)) return;
-    var t0 = Date.now(), go = function () { if (Date.now() - t0 > 20000) return; var h = document.documentElement.scrollHeight; if (location.hash !== '#my-story' || h < F.y + innerHeight * .5) { setTimeout(go, 250); return; }
+    var t0 = Date.now(), go = function () { if (Date.now() - t0 > 20000) return; var h = document.documentElement.scrollHeight; if (!(window.jjAtMS ? window.jjAtMS() : location.hash === '#my-story') || h < F.y + innerHeight * .5) { setTimeout(go, 250); return; }
       setTimeout(function () { var y = Math.min(F.y, document.documentElement.scrollHeight - innerHeight); if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y); }, 400); };
     setTimeout(go, 600); }
   var POLL_CSS = false;

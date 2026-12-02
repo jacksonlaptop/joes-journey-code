@@ -47,12 +47,12 @@
     it.st.style.visibility = 'hidden'; it.on = false; it.wait = true; it.anims.forEach(function (a) { try { a.pause(); } catch (e) {} });
     var urls = {}, left = 0, bad = false; it.sc.groups.forEach(function (g) { urls[g.img] = 1; });
     function done() { if (--left > 0) return;
-      if (bad) { try { w.removeChild(it.st); } catch (e) {} w._jjRv = null; var k = items.indexOf(it); if (k >= 0) items.splice(k, 1); return; }
+      if (bad) { try { w.removeChild(it.st); } catch (e) {} w._jjRv = null; var k = items.indexOf(it); if (k >= 0) items.splice(k, 1); if (window.jjRiveLater) window.jjRiveLater(w); return; }   /* a picture failed: Rive after all (2 Dec: its Rive is only started on demand now) */
       w._jjNoRive = true;                                         /* the Rive sleeper (homepage-footer.js) keeps this file asleep from now on */
       try { var P = window.Webflow && Webflow.require && Webflow.require('rive'), i = P && P.getInstance && P.getInstance(w), r = i && i.rive; if (r && r.isPlaying) r.pause(); } catch (e) {}
       it.st.style.visibility = ''; if (cv) cv.style.visibility = 'hidden'; it.wait = false; tick(); }
     Object.keys(urls).forEach(function (u) { left++; var im = new Image(); im.onload = function () { if (im.decode) im.decode().then(done, done); else done(); }; im.onerror = function () { bad = true; done(); }; im.src = GB + u + AV; }); }
-  function start() { if (keepRive) return; var ws = document.querySelectorAll('[data-animation-type="rive"]'); for (var i = 0; i < ws.length; i++) takeOver(ws[i]); if (items.length && !start.t) start.t = setInterval(tick, 250); }
+  function start() { if (keepRive) return; var ws = document.querySelectorAll('[data-animation-type="rive"],[data-jj-rive-later]'); for (var i = 0; i < ws.length; i++) takeOver(ws[i]); if (items.length && !start.t) start.t = setInterval(tick, 250); }
   window.jjRv = { scenes: D, items: items, mount: mount, start: start, seek: function (ms) { items.forEach(function (it) { it.manual = true; it.anims.forEach(function (a) { a.pause(); a.currentTime = ms; }); }); }, play: function () { items.forEach(function (it) { it.manual = false; it.on = true; it.anims.forEach(function (a) { a.play(); }); }); } };
   if (!window.JJ_RV_MANUAL) { if (document.readyState === 'complete') start(); else window.addEventListener('load', start); setTimeout(start, 4000); }
 })();

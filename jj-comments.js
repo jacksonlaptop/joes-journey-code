@@ -92,10 +92,12 @@
 
   function pageKey() {
     var p = (location.pathname.replace(/\/+$/, '') || '/').toLowerCase();
+    if (p === '/journey') p = '/';   /* 2 Dec: the intro and the journey were one page; their comments stay together */
+    if (p === '/my-story') p = '/storytime#my-story';
     if (/^\/storytime/.test(p) && (location.hash === '#my-story' || document.documentElement.classList.contains('jjms-live'))) p = '/storytime#my-story';
     return p;
   }
-  function hWrap() { return (location.pathname.replace(/\/+$/, '') || '/') === '/' ? document.querySelector('.horizontal-scroll-wrapper') : null; }
+  function hWrap() { return /^\/(journey)?$/.test(location.pathname.replace(/\/+$/, '') || '/') ? document.querySelector('.horizontal-scroll-wrapper') : null; }
 
   /* ---- data: seeds + approved threads (fetched once per page, cached) + the visitor's own pending comments and replies (localStorage) ---- */
   var cache = {};

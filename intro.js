@@ -1,3 +1,4 @@
+/* intro.js build i-1127c: the scramble reveal as Web Animations (lag audit, 27 Nov) */
 // _____________________________________________________________________________________________________________________
 
 /* // Temp Timer for animation timings
@@ -326,7 +327,7 @@ document.addEventListener("DOMContentLoaded", function () {
       gsap.set(chars, {
         opacity: 0,
         scale: 0.1,
-        fontSize: "3vw",
+        fontSize: "3.5vw",
         color: "#FF00F5",
       });
     });
@@ -462,40 +463,19 @@ function initScrambleTextAnimation(targetElement) {
   // Find the pre-split characters
   const chars = targetElement.querySelectorAll(".char");
 
-  // Create a timeline for the text reveal
-  const timeline = gsap.timeline();
-
+  /* i-1127c (the lag audit, 27 Nov): each letter's reveal is a Web Animation (scale + opacity on the graphics chip, its colour alongside), not a GSAP
+     tween that read the letter back from the page and tweened font-size. The size is set once, final; the glyph scramble swaps every 70 ms. */
   chars.forEach((char, index) => {
-    const originalChar = char.innerHTML;
-    let scrambleCount = 0;
-    const maxScrambles = 10;
-
-    timeline.to(
-      char,
-      {
-        opacity: 1, // Fade in effect
-        scale: 1,
-        duration: 0.7,
-        ease: "power4.out",
-        color: "white",
-        fontSize: "3.5vw",
-        fontFamily: "Joes Journey Hieroglyphics",
-        onUpdate: () => {
-          if (scrambleCount < maxScrambles) {
-            char.textContent =
-              scrambleLettersAndSymbols[
-                Math.floor(Math.random() * scrambleLettersAndSymbols.length)
-              ];
-          }
-          scrambleCount++;
-        },
-        onComplete: () => {
-          char.textContent = originalChar;
-          char.style.fontFamily = "Joes Journey Headline";
-        },
-      },
-      index * 0.05 // Stagger for smooth effect
-    );
+    const originalChar = char.innerHTML, delay = index * 50;
+    char.style.fontSize = "3.5vw";
+    const fin = () => { char.innerHTML = originalChar; char.style.fontFamily = "Joes Journey Headline"; char.style.opacity = "1"; char.style.transform = ""; char.style.color = "white"; };
+    setTimeout(() => {
+      char.style.fontFamily = "Joes Journey Hieroglyphics";
+      let n = 0; const swap = () => { if (n++ >= 10) return; char.textContent = scrambleLettersAndSymbols[Math.floor(Math.random() * scrambleLettersAndSymbols.length)]; setTimeout(swap, 70); }; swap();
+    }, delay);
+    if (!char.animate) { setTimeout(fin, delay + 700); return; }
+    const a = char.animate([{ opacity: 0, transform: "scale(0.1)", color: "#FF00F5" }, { opacity: 1, transform: "scale(1)", color: "#ffffff" }], { duration: 700, delay, easing: "cubic-bezier(.17,.84,.44,1)", fill: "both" });
+    a.onfinish = () => { fin(); a.cancel(); };
   });
 }
 

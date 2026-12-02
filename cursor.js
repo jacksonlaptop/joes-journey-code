@@ -242,3 +242,101 @@
     window.addEventListener('blur', function () { apply(null); });
   }
 })();
+
+/* v18 (Joe, 26 Nov: 'where is this flair with the mouse clicking' · 'a sparkle on every click but its unique every time'): every press on the site throws a sparkle,
+   and no two are alike: a pattern (burst, spiral, fountain, halo, comet), a palette from the theme, a count and a mix of shapes, drawn fresh each time.
+   Presses on buttons, links and menus get the full sparkle; a press on nothing in particular gets a smaller one. One canvas, above the page and the
+   menus but under the cursor; it only draws while sparks are alive. Never on Click to begin (it has its own spell), not on Storytime 2's end card (its
+   own sparkle), not inside the tale while it is paused, none at all with reduced motion; half as many on the Lite picture level. */
+(function () {
+  if (window.jjClickSparkle) return; window.jjClickSparkle = true;
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  var cv = null, g = null, P = [], run = false, last = '', dpr = 1;
+  var PALS = {
+    classic: [['#ff00f5', '#ffffff', '#ffd45a'], ['#6be3ff', '#b47cff', '#ffffff'], ['#ffd45a', '#ff9a3c', '#fff6d0'], ['#ff00f5', '#b47cff', '#6be3ff'], ['#ffffff', '#ffe9ff', '#ff9cfb'], ['#9dffcb', '#6be3ff', '#ffffff']],
+    medieval: [['#f6dc7a', '#fff3c4', '#c9a85c'], ['#ffd45a', '#ff9a3c', '#fff6d0'], ['#f6dc7a', '#ffffff', '#e8b04a']],
+    retro: [['#ff004d', '#ffec27', '#29adff'], ['#00e436', '#ffec27', '#ffffff'], ['#ff77a8', '#83769c', '#ffccaa']],
+    alien: [['#4fe3ff', '#ffffff', '#9fb4ff'], ['#78dcff', '#c8f6ff', '#6a7bff'], ['#ffffff', '#4fe3ff', '#b47cff']],
+    mixed: [['#f6dc7a', '#b47cff', '#ffffff'], ['#ff00f5', '#f6dc7a', '#6be3ff']]
+  };
+  var PATS = ['burst', 'spiral', 'fountain', 'halo', 'comet'];
+  var HOT = 'a,button,[role=button],[data-cursor],input[type=submit],input[type=button],label,select,summary,.w-button,.ti,.jn';
+  function canvas() { if (!cv) { cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483640;'; document.body.appendChild(cv); g = cv.getContext('2d'); }
+    dpr = Math.min(2, window.devicePixelRatio || 1); var W = Math.round(innerWidth * dpr), H = Math.round(innerHeight * dpr); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } }
+  function sparkle(x, y, small) {
+    canvas(); var th = document.documentElement.getAttribute('data-jj-theme') || 'classic', pals = PALS[th] || PALS.classic, retro = th === 'retro';
+    var lite = document.documentElement.classList.contains('jj-lite'), pat, pi, key, k = 0;
+    do { pat = PATS[Math.floor(Math.random() * PATS.length)]; pi = Math.floor(Math.random() * pals.length); key = th + pat + pi; } while (key === last && ++k < 8); last = key;
+    var C = pals[pi], n = Math.round((14 + Math.random() * 16) * (small ? .55 : 1) * (lite ? .5 : 1)), sc = small ? .7 : 1, starP = .25 + Math.random() * .5, spin = Math.random() < .5 ? -1 : 1, rot0 = Math.random() * 6.28, now = performance.now();
+    for (var i = 0; i < n; i++) { var t = i / n, an, sp, gr = 0;
+      if (pat === 'burst') { an = rot0 + t * 6.283 + (Math.random() - .5) * .5; sp = 90 + Math.random() * 200; }
+      else if (pat === 'spiral') { an = rot0 + t * 6.283 * 1.5; sp = 50 + t * 190; }
+      else if (pat === 'fountain') { an = -Math.PI / 2 + (Math.random() - .5) * 1.3; sp = 160 + Math.random() * 220; gr = 520; }
+      else if (pat === 'halo') { an = rot0 + t * 6.283; sp = 150 + Math.random() * 18; }
+      else { an = rot0 + (Math.random() - .5) * .7; sp = 60 + Math.random() * 300; }
+      sp *= sc;
+      P.push({ x: x, y: y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, gr: gr, sw: pat === 'spiral' ? spin * (2.2 + Math.random()) : 0, c: C[i % C.length], s: retro ? 'px' : (Math.random() < starP ? 'star' : Math.random() < .8 ? 'dot' : 'ring'), z: (2 + Math.random() * (pat === 'halo' ? 4 : 6)) * sc, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 8, t0: now + (pat === 'comet' ? i * 12 : 0), life: 520 + Math.random() * 520, tw: Math.random() * 6.28 }); }
+    if (!retro && Math.random() < .6) P.push({ x: x, y: y, vx: 0, vy: 0, gr: 0, sw: 0, c: C[0], s: 'flash', z: (26 + Math.random() * 20) * sc, rot: 0, vr: 0, t0: now, life: 420, tw: 0 });
+    startLoop(now);
+  }
+  function startLoop(now) {
+    if (!run) { run = true; var lt = now; requestAnimationFrame(function step(tn) { var dt = Math.min(.05, (tn - lt) / 1000); lt = tn; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.globalCompositeOperation = 'lighter';
+      P = P.filter(function (p) { var age = tn - p.t0; if (age < 0) return true; if (age > p.life) return false; var k = age / p.life;
+        if (p.sw) { var ca = Math.cos(p.sw * dt), sa = Math.sin(p.sw * dt), nx = p.vx * ca - p.vy * sa; p.vy = p.vx * sa + p.vy * ca; p.vx = nx; }
+        var dr = p.dr != null ? p.dr : 2.6; p.vx *= 1 - dr * dt; p.vy = p.vy * (1 - dr * dt) + p.gr * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        g.globalAlpha = Math.max(0, (k < .15 ? k / .15 : 1 - (k - .15) / .85) * (p.s === 'star' ? .75 + .25 * Math.sin(age / 40 + p.tw) : 1)); g.fillStyle = g.strokeStyle = p.c;
+        var z = p.z * (p.s === 'ring' ? .6 + k * 1.6 : 1 - k * .5);
+        if (p.s === 'drop') { var spd = Math.sqrt(p.vx * p.vx + p.vy * p.vy), stv = Math.min(2.4, 1 + spd / 340), rz = Math.max(.6, p.z * (1 - k * .6)); g.globalCompositeOperation = 'source-over'; g.globalAlpha = Math.min(1, (1 - k) * 1.6);
+          g.save(); g.translate(p.x, p.y); g.rotate(Math.atan2(p.vy, p.vx)); g.beginPath(); g.ellipse(0, 0, rz * stv, rz / Math.sqrt(stv), 0, 0, 6.283); g.fill(); if (rz > 2) { g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(rz * .3, -rz * .3, rz * .32, 0, 6.283); g.fill(); } g.restore(); g.globalCompositeOperation = 'lighter'; return true; }   /* v19: a liquid drop, stretched along its flight */
+        if (p.s === 'px') { var q = Math.max(2, Math.round(z)); g.fillRect(Math.round(p.x - q / 2), Math.round(p.y - q / 2), q, q); return true; }
+        g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+        if (p.s === 'star') { g.beginPath(); g.moveTo(0, -z * 1.6); g.quadraticCurveTo(0, 0, z * 1.6, 0); g.quadraticCurveTo(0, 0, 0, z * 1.6); g.quadraticCurveTo(0, 0, -z * 1.6, 0); g.quadraticCurveTo(0, 0, 0, -z * 1.6); g.fill(); }
+        else if (p.s === 'ring') { g.lineWidth = 1.2; g.beginPath(); g.arc(0, 0, z, 0, 6.283); g.stroke(); }
+        else if (p.s === 'flash') { var r = p.z * (.5 + k), fg = g.createRadialGradient(0, 0, 0, 0, 0, r); fg.addColorStop(0, 'rgba(255,255,255,.55)'); fg.addColorStop(1, 'rgba(255,255,255,0)'); g.globalAlpha = 1 - k; g.fillStyle = fg; g.beginPath(); g.arc(0, 0, r, 0, 6.283); g.fill(); }
+        else { g.beginPath(); g.arc(0, 0, z / 2, 0, 6.283); g.fill(); }
+        g.restore(); return true; });
+      g.globalCompositeOperation = 'source-over'; if (P.length) requestAnimationFrame(step); else { run = false; g.clearRect(0, 0, cv.width, cv.height); cv.width = cv.height = 0; } }); }   /* v20: an idle canvas gives its memory back (a full-screen 2x canvas held ~20 MB); the next sparkle sizes it again */
+  }
+  window.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || document.hidden) return; var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    if (t.closest('.enter-link_wrapper') || t.closest('#jjst2-poll')) return;
+    try { var api = window.jjStory && window.jjStory.api; if (api && api.paused && api.paused() && t.closest('#jjst') && !t.closest('#jjst-ctl')) return; } catch (x) {}
+    sparkle(e.clientX, e.clientY, !t.closest(HOT));
+  }, true);
+  window.jjSparkle = sparkle;   // (for other scripts: window.jjSparkle(x, y, small))
+
+  /* v19 (Joe, 28 Nov: 'next lets do the liquid'): the shared liquid kit, window.jjFx, on the sparkle's one canvas. Callers guard with window.jjFx && ...
+     drops(x, y, o): a splash of liquid drops (o: n, c colours, dir angle, spread, sp speed, z size, gr gravity) · trail(el, o): drops shed behind a moving
+     element until it stops · jelly(el, amt): a squash and wobble · liquid(fill): a goo bead at the head of a width bar, wobbling while it moves, bump() splashes.
+     Nothing while the tab is hidden or on Ultra lite; half on Lite; nothing at all with reduced motion (this whole block returns early above). */
+  var FXH = document.documentElement, PINK = ['#ff00f5', '#ff7df4', '#ffd2fb'];
+  function fxOk() { return !document.hidden && !FXH.classList.contains('jj-ultra'); }
+  function drops(x, y, o) { if (!fxOk()) return; o = o || {}; canvas(); var th = FXH.getAttribute('data-jj-theme') || 'classic', C = o.c || (th === 'medieval' ? ['#f6dc7a', '#ffd45a', '#fff3c4'] : th === 'retro' ? ['#ff004d', '#ff77a8', '#ffec27'] : PINK), shp = th === 'retro' ? 'px' : 'drop', n = Math.round((o.n || 10) * (FXH.classList.contains('jj-lite') ? .5 : 1)), dir = o.dir != null ? o.dir : -Math.PI / 2, spr = o.spread != null ? o.spread : 1.4, now = performance.now();
+    for (var i = 0; i < n; i++) { var an = dir + (Math.random() - .5) * spr, sp = (o.sp || 200) * (.45 + Math.random() * .75);
+      P.push({ x: x + (Math.random() - .5) * (o.w || 0), y: y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, gr: o.gr != null ? o.gr : 900, dr: .6, sw: 0, c: C[i % C.length], s: shp, z: (o.z || 3) * (.55 + Math.random() * .7), rot: 0, vr: 0, t0: now + (o.stagger ? i * o.stagger : 0), life: (o.life || 700) * (.7 + Math.random() * .5), tw: 0 }); }
+    kick(); }
+  function kick() { if (P.length) startLoop(performance.now()); }
+  function trail(el, o) { if (!el || !fxOk()) return function () {}; o = o || {}; var live = true, n = 0, iv = setInterval(function () { if (!live || !el.isConnected) { clearInterval(iv); return; } var r = el.getBoundingClientRect(); if (r.width < 1) return; n++;
+      drops(r.left + r.width / 2, r.top + r.height / 2, { n: o.n || 2, c: o.c, sp: o.sp || 60, z: o.z || 2.4, gr: o.gr != null ? o.gr : 500, spread: 6.28, life: o.life || 520 }); }, o.every || 55);
+    return function () { live = false; clearInterval(iv); }; }
+  function jelly(el, amt) { if (!el || !el.animate || !fxOk()) return; var a = amt || 1;
+    el.animate([{ scale: '1 1' }, { scale: (1 + .14 * a) + ' ' + (1 - .18 * a) }, { scale: (1 - .08 * a) + ' ' + (1 + .1 * a) }, { scale: (1 + .04 * a) + ' ' + (1 - .04 * a) }, { scale: '1 1' }], { duration: 560, easing: 'ease-out' }); }
+  function liqCss() { if (document.getElementById('jjlq-css')) return; var st = document.createElement('style'); st.id = 'jjlq-css';
+    st.textContent = '.jjlq-fill{position:relative;overflow:visible!important;}.jjlq-bead{position:absolute;right:calc(var(--bz,12px) * -.42);bottom:calc(var(--bz,12px) * -.2);width:var(--bz,12px);height:var(--bz,12px);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .4s ease;' +
+      'background:radial-gradient(circle at 36% 34%,#fff 0 16%,#ff9cfb 38%,#ff00f5 78%);box-shadow:0 0 12px rgba(255,0,245,.85),0 0 3px rgba(255,255,255,.6);}.jjlq-bead::before{content:"";position:absolute;right:45%;top:22%;width:180%;height:56%;border-radius:50% 0 0 50%;background:linear-gradient(90deg,transparent,#ff7df4 80%);z-index:-1;}' +
+      '.jjlq-bead.on{opacity:1;}.jjlq-bead.mv{animation:jjlqBead 1.4s ease-in-out infinite;}@keyframes jjlqBead{0%,100%{scale:1 1;}30%{scale:1.16 .86;}62%{scale:.9 1.1;}}html.jj-ultra .jjlq-bead{animation:none!important;}';
+    document.head.appendChild(st); }
+  function liquid(fill, o) { if (!fill) return null; o = o || {}; liqCss(); fill.classList.add('jjlq-fill'); var b = fill.querySelector(':scope > .jjlq-bead'); if (!b) { b = document.createElement('i'); b.className = 'jjlq-bead'; fill.appendChild(b); }
+    if (o.size) b.style.setProperty('--bz', o.size + 'px'); var mvT = 0;
+    var api = { bead: b,
+      move: function (ms) { b.classList.toggle('on', fill.offsetWidth > 3); b.classList.add('mv'); clearTimeout(mvT); mvT = setTimeout(function () { b.classList.remove('mv'); }, ms || 900); },
+      stop: function () { clearTimeout(mvT); b.classList.remove('mv'); },
+      hide: function () { b.classList.remove('on', 'mv'); },
+      bump: function (big) { if (!b.classList.contains('on') || !fxOk()) return; var r = b.getBoundingClientRect(); jelly(b, big ? 1.6 : 1.1);
+        drops(r.left + r.width / 2, r.top + r.height * .3, { n: big ? 18 : 7, sp: big ? 320 : 190, z: big ? 3.4 : 2.6, spread: big ? 2.2 : 1.3 }); if (big) sparkle(r.left + r.width / 2, r.top, true); } };
+    return api; }
+  window.jjFx = { sparkle: sparkle, drops: drops, trail: trail, jelly: jelly, liquid: liquid, ok: fxOk };
+  /* jelly on press: the Next / Back / Skip family across the site (Storytime transport and its Next hint, My Story NEXT, the chooser Back) */
+  var JELLY = '#jjst-ctl button,#jjst-ctl [role=button],.jjst-nx,#jjms-next,.jjms-eraghost,#jj-chooser-back,#jj-intro-skip,.jj-skip-pill,#jjst-skip';
+  window.addEventListener('pointerdown', function (e) { if (e.button !== 0) return; var t = e.target && e.target.closest ? e.target.closest(JELLY) : null; if (t) jelly(t, .8); }, true);
+})();

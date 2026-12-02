@@ -76,7 +76,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
    ============================================================================ */
 (function () {
   var JJ = (window.JJLoader = window.JJLoader || {});
-  JJ.version = 'L24 · the four picture levels: in Lite and Ultra lite the loader shows its figure as a still, not a clip inside the drawing (the loader comes before the site sets the level, so it reads the remembered one) · L23 · the system pointer shows until the drawn cursor is live (never a moment without one) · L22 · the story never stands still at the start: it eases up to 12% by itself while the first bytes are awaited · L21 · the early sound moon starts quiet (light moon, resting bars) unless the stored state is muted; muted and quiet no longer share a look; L20 · the sound moon is drawn here, at first paint, and pinned above every loader / overlay / curtain (site-footer adopts it); L19 · pill: deep blur fade (F 125, runs into the bleed) and the title kept by its own letters, not a box — no straight line above the scene; L18 · pill art bleeds past its edge: no hard line round any pill; L17 · pill loaders: deep feather, hint as a subtitle; L16 · precam moon behind the grass; L15 pill variant (Storytime fight, My Story evolution)';   // bump every edit — verify in console
+  JJ.version = 'L28b · case studies: Art Basel, BBC TV and BBC mobile each get their own scene (by the address /case-studies/...) · L28 · draw: every page load draws its little scene in gold lines (the ground first, then left to right), fills each item black as it closes, brings up the glow, plays its beat for about 3 s and irises open; shapes from jj-loader-shapes.json; ?ld=old for the previous loaders (Joe, 2 Dec) · L27 · shadow: the theatre with a backlit paper screen and jointed shadow puppets on rods, fire as coloured gels (storytime first; Joe, 1 Dec) · L26 · puppet: a cardboard theatre on the black with a code-drawn puppet show of the page coming (storytime / mystory / contact), its title and a line about it, the bar and Loading...; jjWipe: Star Wars iris and side wipes to and from black (Joe, 1 Dec) · L25 · float: the Storytime loader (a figure drifting through a starry night with a sparkle trail, a liquid bar on the real bytes; Joe, 26 Nov) · L24 · the four picture levels: in Lite and Ultra lite the loader shows its figure as a still, not a clip inside the drawing (the loader comes before the site sets the level, so it reads the remembered one) · L23 · the system pointer shows until the drawn cursor is live (never a moment without one) · L22 · the story never stands still at the start: it eases up to 12% by itself while the first bytes are awaited · L21 · the early sound moon starts quiet (light moon, resting bars) unless the stored state is muted; muted and quiet no longer share a look; L20 · the sound moon is drawn here, at first paint, and pinned above every loader / overlay / curtain (site-footer adopts it); L19 · pill: deep blur fade (F 125, runs into the bleed) and the title kept by its own letters, not a box — no straight line above the scene; L18 · pill art bleeds past its edge: no hard line round any pill; L17 · pill loaders: deep feather, hint as a subtitle; L16 · precam moon behind the grass; L15 pill variant (Storytime fight, My Story evolution)';   // bump every edit — verify in console
   window.JJ_LOADER_BUILD = JJ.version;
   function qLevel() { try { if (window.jjQuality) return window.jjQuality.level; var m = /[?&]jjq=(\d|ultra|lite|medium|full)\b/.exec(location.search); if (m) return /\d/.test(m[1]) ? +m[1] : ['ultra', 'lite', 'medium', 'full'].indexOf(m[1]); if (/[?&]jjlite=1\b/.test(location.search)) return 1;
     var v = localStorage.getItem('jjQuality'); if (v == null) v = sessionStorage.getItem('jjQAuto'); return v != null && /^[0-3]$/.test(v) ? +v : 3; } catch (e) { return 3; } }   /* L24: the visitor's level, or the one picked earlier this visit; a first page waits for site-footer's preset */
@@ -172,7 +172,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       '<path d="' + foamD + '" fill="none" stroke="' + foam + '" stroke-width="4.5" stroke-linecap="round" opacity="' + (foamOp || 1) + '"/>' + curls + '</g>';
   }
 
-  var LOADER_BASE = window.JJ_LOADER_BASE || window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';
+  var LOADER_BASE = window.JJ_LOADER_BASE || window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
 
   /* The night dressing is the same handful of files on every loader and it gates the reveal,
      so ask for it the moment this script parses rather than when a loader is started. */
@@ -400,7 +400,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         '</g></g>';
     }
     /* the landing loader's night dressing: grass line, moon window, sound-on message */
-    var GRASS = opts.grass || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/loader-grass.webp';
+    var GRASS = opts.grass || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/loader-grass.webp';
     var MSG1 = opts.msg1 || 'Please keep the sound on,';
     var MSG2 = opts.msg2 || 'This is an audio enhanced journey\u2026';
     var GRW = 1160, GRH = Math.round(627 / 2508 * 1160);
@@ -633,7 +633,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   /* ---------- VARIANT F — Joe vs Trogdor (storytime) — the keyed Seedance fight when it lands, the still plate until then ---------- */
   function Fight(opts) {
     var MSG1 = opts.msg1 || 'Please keep the sound on,', MSG2 = opts.msg2 || 'This is an audio enhanced journey\u2026';
-    var GRASS = opts.grass || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/loader-grass.webp';
+    var GRASS = opts.grass || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/loader-grass.webp';
     var GROUND = 243, GRW = 1160, GRH = Math.round(627 / 2508 * 1160), GRTOP = GROUND - Math.round(165 / 627 * GRH);
     var FH = opts.figH || 158, AR = opts.figAR || (908 / 471), FW = Math.round(FH * AR), FX = 500 - FW / 2, FY = GROUND + 6 - FH;
     var clip = qLevel() <= 1 ? null : (opts.clip || null);   /* L24: Lite and below: the still */
@@ -800,6 +800,322 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       if (want !== cur) { cur = want; fr.forEach(function (f, i) { f.style.opacity = i === cur ? '1' : '0'; }); glow.style.opacity = cur === fr.length - 1 ? '1' : (.35 + cur * .15).toFixed(2); }
       var t = performance.now() / 1000, cx = 500 + Math.cos(t * 1.1) * (PW * .34), cy = (PY + 8) + Math.sin(t * 2.2) * 10 - Math.abs(Math.sin(t * 1.1)) * 14;   // the orb rides an arc over the top of the portal
       orb.setAttribute('transform', 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')');
+    }};
+  }
+  /* ---------- VARIANT F — float (Storytime, L25; Joe, 26 Nov: 'some cool floaty animation that fits the theme but yeah has to be a proper progress bar') ----------
+     A figure drifts through a starry night, a sparkle trail behind it; under it a liquid bar (goo: a bead at its head, droplets that pinch off and fall)
+     that follows the real bytes and nothing else. opts.fig = { src, w, h, ax, ay } (ax/ay: the figure's centre as fractions of the picture),
+     opts.tint (the bar and the glow), opts.swirl (faint portal rings turning behind the figure). */
+  function Float(opts) {
+    var MSG1 = opts.msg1 || '', MSG2 = opts.msg2 || '', F = opts.fig || {}, TINT = opts.tint || '#ff00f5', FW = F.w || 190, FH = F.h || 165, AX = F.ax != null ? F.ax : .5, AY = F.ay != null ? F.ay : .5;
+    var CX = 500, CY = opts.cy || 164, BX = 335, BW = 330, BY = 270, NS = 46, NP = 26, ND = 6;
+    var r = function (a, b) { return a + Math.random() * (b - a); }, star = function (z) { return 'M0,' + (-z) + 'Q0,0 ' + z + ',0Q0,0 0,' + z + 'Q0,0 ' + (-z) + ',0Q0,0 0,' + (-z) + 'Z'; };
+    var stars = []; for (var i = 0; i < NS; i++) stars.push({ x: r(-400, 1400), y: r(-260, 560), z: r(.6, 2.2), v: r(4, 14), tw: r(0, 6.28) });
+    var h = '<svg viewBox="0 0 1000 320"><defs><radialGradient id="jjfglow"><stop offset="0" stop-color="' + TINT + '" stop-opacity=".32"/><stop offset=".55" stop-color="#6a3cff" stop-opacity=".12"/><stop offset="1" stop-color="#6a3cff" stop-opacity="0"/></radialGradient>' +
+      '<filter id="jjfgoo" x="-20%" y="-300%" width="140%" height="700%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter>' +
+      '<filter id="jjfsoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter></defs>' +
+      '<rect x="-3500" y="-1440" width="8000" height="3200" fill="#04060c"/>' +
+      '<ellipse class="jjfg" cx="' + CX + '" cy="' + CY + '" rx="330" ry="210" fill="url(#jjfglow)"/>' +
+      (opts.swirl ? '<g class="jjfsw" fill="none" stroke="' + TINT + '" stroke-linecap="round" filter="url(#jjfsoft)">' + [0, 1, 2, 3].map(function (k) { return '<ellipse cx="0" cy="0" rx="' + (90 + k * 46) + '" ry="' + (36 + k * 18) + '" stroke-opacity="' + (.2 - k * .04).toFixed(2) + '" stroke-width="' + (2.4 - k * .4) + '" stroke-dasharray="' + (60 + k * 30) + ' ' + (40 + k * 24) + '"/>'; }).join('') + '</g>' : '') +
+      '<g class="jjfst">' + stars.map(function () { return '<circle r="1" fill="#fff"/>'; }).join('') + '</g>' +
+      '<g class="jjftr">' + Array.apply(null, Array(NP)).map(function () { return '<path d="" fill="#fff" opacity="0"/>'; }).join('') + '</g>' +
+      '<g class="jjffig"><image href="' + (F.src || '') + '" x="' + (-FW * AX) + '" y="' + (-FH * AY) + '" width="' + FW + '" height="' + FH + '" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))"/></g>' +
+      '<text x="500" y="44" text-anchor="middle" fill="white" style="font-size:19px">' + MSG1 + '</text>' +
+      '<text x="500" y="65" text-anchor="middle" fill="rgba(255,255,255,.8)" style="font-size:12px">' + MSG2 + '</text>' +
+      '<rect x="' + (BX - 3) + '" y="' + (BY - 3) + '" width="' + (BW + 6) + '" height="14" rx="7" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.28)" stroke-width="1"/>' +
+      '<g class="jjfliq" filter="url(#jjfgoo)" fill="' + TINT + '"><rect class="jjfb" x="' + BX + '" y="' + BY + '" width="0" height="8" rx="4"/><circle class="jjfh" cx="' + BX + '" cy="' + (BY + 4) + '" r="0"/>' +
+        Array.apply(null, Array(ND)).map(function () { return '<circle class="jjfd" r="0" cx="0" cy="0"/>'; }).join('') + '</g>' +
+      '<text class="pct" x="500" y="304" text-anchor="middle" style="font-size:15px">0%</text></svg>';
+    var el = mount(h), q = function (s) { return el.querySelector(s); }, fig = q('.jjffig'), sw = q('.jjfsw'), glow = q('.jjfg'), bar = q('.jjfb'), head = q('.jjfh'), pct = q('.pct');
+    var stEls = el.querySelectorAll('.jjfst circle'), trEls = el.querySelectorAll('.jjftr path'), dEls = el.querySelectorAll('.jjfd');
+    var parts = [], drops = [], lastEmit = 0, lastDrop = 0, last = performance.now(), fx = CX, fy = CY, pi = 0, di = 0, lastW = 0, burst = false, PAL = [TINT, '#ffffff', '#ffd45a', '#9fd8ff'];
+    var emit = function (x, y, vx, vy, life, z) { var e = trEls[pi++ % NP]; parts.push({ e: e, x: x, y: y, vx: vx, vy: vy, t0: performance.now(), life: life, z: z, rot: r(0, 6.28), vr: r(-3, 3) }); e.setAttribute('fill', PAL[Math.floor(Math.random() * PAL.length)]); if (parts.length > NP) parts.shift(); };
+    return { el: el, joe: null, render: function (p) {
+      var now = performance.now(), t = now / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+      pct.textContent = Math.round(p * 100) + '%';
+      /* the figure: a slow figure-of-eight drift, a gentle roll, a breath */
+      var nx = CX + Math.sin(t * .55) * 46, ny = CY + Math.sin(t * 1.1) * 8 + Math.sin(t * .37) * 4, ro = Math.sin(t * .42) * 11 + Math.sin(t * 1.3) * 2.5, sc = 1 + Math.sin(t * .9) * .025;
+      var mvx = (nx - fx) / Math.max(dt, .001), mvy = (ny - fy) / Math.max(dt, .001); fx = nx; fy = ny;
+      fig.setAttribute('transform', 'translate(' + nx.toFixed(1) + ',' + ny.toFixed(1) + ') rotate(' + ro.toFixed(2) + ') scale(' + sc.toFixed(3) + ')');
+      glow.setAttribute('cx', (CX + (nx - CX) * .5).toFixed(1)); glow.setAttribute('cy', (CY + (ny - CY) * .5).toFixed(1));
+      if (sw) sw.setAttribute('transform', 'translate(' + CX + ',' + CY + ') rotate(' + (t * 14 % 360).toFixed(1) + ') scale(1,.9)');
+      /* the night: stars rise past slowly (we drift down through them), and twinkle */
+      for (var i = 0; i < NS; i++) { var s = stars[i]; s.y -= s.v * dt; if (s.y < -260) { s.y = 560; s.x = r(-400, 1400); } var a = .35 + .45 * (.5 + .5 * Math.sin(t * 2 + s.tw)); stEls[i].setAttribute('cx', s.x.toFixed(1)); stEls[i].setAttribute('cy', s.y.toFixed(1)); stEls[i].setAttribute('r', (s.z * (.8 + .2 * a)).toFixed(2)); stEls[i].setAttribute('opacity', a.toFixed(2)); }
+      /* the trail: sparkles shed from behind the figure as it moves */
+      if (now - lastEmit > 85) { lastEmit = now; emit(nx - mvx * .05 + r(-18, 18), ny - mvy * .05 + r(-14, 22), -mvx * .25 + r(-14, 14), r(10, 34), r(1100, 1900), r(2.2, 5.5)); }
+      parts = parts.filter(function (o) { var k = (now - o.t0) / o.life; if (k >= 1) { o.e.setAttribute('opacity', 0); return false; } o.x += o.vx * dt; o.y += o.vy * dt; o.vx *= 1 - 1.2 * dt; o.rot += o.vr * dt;
+        var z = o.z * (k < .2 ? k / .2 : 1 - (k - .2) * .7); o.e.setAttribute('d', star(Math.max(.1, z))); o.e.setAttribute('transform', 'translate(' + o.x.toFixed(1) + ',' + o.y.toFixed(1) + ') rotate(' + (o.rot * 57.3).toFixed(0) + ')'); o.e.setAttribute('opacity', ((k < .2 ? k / .2 : 1 - (k - .2) / .8) * (.75 + .25 * Math.sin(now / 60 + o.z))).toFixed(2)); return true; });
+      /* the liquid: the fill follows the bytes; a bead wobbles at its head; when it moves on, a droplet pinches off and falls */
+      var W = BW * p, hx = BX + W; bar.setAttribute('width', Math.max(0, W).toFixed(1));
+      var hr = p > .004 ? 5.2 + Math.sin(t * 6.5) * .9 + Math.min(2.5, (W - lastW) * .6) : 0; head.setAttribute('cx', hx.toFixed(1)); head.setAttribute('r', Math.max(0, hr).toFixed(2));
+      if (W - lastW > .4 && now - lastDrop > 260 && p < .99) { lastDrop = now; var d = dEls[di++ % ND]; drops.push({ e: d, x: hx - r(2, 8), y: BY + 4, vx: r(-14, 6), vy: r(-10, 8), t0: now, life: r(700, 1100), z: r(1.8, 3.2) }); if (drops.length > ND) drops.shift(); }
+      lastW = W;
+      drops = drops.filter(function (o) { var k = (now - o.t0) / o.life; if (k >= 1) { o.e.setAttribute('r', 0); return false; } o.vy += 120 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.e.setAttribute('cx', o.x.toFixed(1)); o.e.setAttribute('cy', o.y.toFixed(1)); o.e.setAttribute('r', (o.z * (1 - k)).toFixed(2)); return true; });
+      if (p >= .999 && !burst) { burst = true; for (var b = 0; b < 14; b++) { var an = b / 14 * 6.283; emit(hx, BY + 4, Math.cos(an) * r(40, 90), Math.sin(an) * r(40, 90), r(700, 1100), r(2.5, 5)); } }
+    }};
+  }
+  /* ---------- VARIANT G — puppet (L26; Joe, 1 Dec: 'star wars wipe to black, then loader appears on black screen, loaders have the loading etc. and play a
+     small puppet show of what that next page will be about ... then just the page it is loader or our title with description under') ----------
+     A little cardboard theatre on the black. Inside it, a code-drawn puppet show of the page that is coming (opts.show: 'storytime' | 'mystory' | 'contact');
+     under it the page's title (opts.ptitle), one line about it (opts.desc), a bar on the real bytes and 'Loading...'. Every puppet is SVG shapes on a stick,
+     moved by the loader's own frame loop, which ends with the loader: nothing is downloaded for it and nothing keeps running once the page is up. */
+  function Puppet(opts) {
+    var SHOW = opts.show || 'storytime', TINT = opts.tint || '#ff00f5', T1 = opts.ptitle || '', T2 = opts.desc || '';
+    var OX = 392, OY = 52, OW = 216, OH = 140, FL = OY + OH - 18, BX = 420, BW = 160, BY = 270, CX = OX + OW / 2;
+    var seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    /* a hand-cut cardboard edge: a rectangle whose sides wander a little */
+    var wob = function (x, y, w, h, j) { var pts = [], n = 9, i; for (i = 0; i <= n; i++) pts.push([x + w * i / n, y + (rnd() - .5) * j]); for (i = 1; i <= n; i++) pts.push([x + w + (rnd() - .5) * j, y + h * i / n]);
+      for (i = n - 1; i >= 0; i--) pts.push([x + w * i / n, y + h + (rnd() - .5) * j]); for (i = n - 1; i > 0; i--) pts.push([x + (rnd() - .5) * j, y + h * i / n]); return 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join('L') + 'Z'; };
+    var arch = 'M' + OX + ',' + (OY + OH) + 'L' + OX + ',' + (OY + 22) + 'Q' + CX + ',' + (OY - 14) + ' ' + (OX + OW) + ',' + (OY + 22) + 'L' + (OX + OW) + ',' + (OY + OH) + 'Z';
+    var stick = function (y) { return '<path d="M0,' + y + 'L0,240" stroke="#c9a06a" stroke-width="2.6" stroke-linecap="round"/>'; };
+    var CARD = '#b07a43', CARDD = '#6e4622', INK = '#2a1a10';
+    /* ---- the shows: a backdrop and the puppets (each a <g class="pp-*"> placed by render) ---- */
+    var back = '', pups = '';
+    if (SHOW === 'storytime') {
+      back = '<rect x="' + OX + '" y="' + OY + '" width="' + OW + '" height="' + OH + '" fill="url(#jjpsky)"/>' +
+        '<circle cx="' + (OX + 46) + '" cy="' + (OY + 40) + '" r="13" fill="#f4e7b8"/><circle cx="' + (OX + 52) + '" cy="' + (OY + 36) + '" r="11" fill="#2b2d5e"/>' +
+        [[.3, .2], [.55, .14], [.72, .3], [.4, .42], [.86, .18]].map(function (s) { return '<path transform="translate(' + (OX + OW * s[0]).toFixed(0) + ',' + (OY + OH * s[1]).toFixed(0) + ')" d="M0,-3.5Q0,0 3.5,0Q0,0 0,3.5Q0,0 -3.5,0Q0,0 0,-3.5Z" fill="#fff6cf" opacity=".8"/>'; }).join('') +
+        '<g fill="#2a3050" stroke="' + INK + '" stroke-width="1"><path d="M' + (OX + 150) + ',' + FL + 'V' + (OY + 70) + 'h8v-6h6v6h8v-6h6v6h8v' + (FL - OY - 70) + 'Z"/><path d="M' + (OX + 164) + ',' + (OY + 70) + 'V' + (OY + 46) + 'h-4v-6h5v4h5v-4h5v6h-4v24Z"/></g>' +
+        '<path d="' + 'M' + OX + ',' + (FL + 2) + 'Q' + (OX + 40) + ',' + (FL - 30) + ' ' + (OX + 90) + ',' + (FL - 8) + 'T' + (OX + 170) + ',' + (FL - 10) + 'T' + (OX + OW) + ',' + (FL - 4) + 'V' + (OY + OH) + 'H' + OX + 'Z" fill="#2f5a3a" stroke="' + INK + '" stroke-width="1"/>';
+      pups =
+        /* Joe the knight */
+        '<g class="pp-a">' + stick(-2) + '<g class="pp-ab">' +
+          '<rect x="-7" y="-12" width="5" height="12" rx="2" fill="#3a3f55"/><rect x="2" y="-12" width="5" height="12" rx="2" fill="#3a3f55"/>' +
+          '<rect x="-10" y="-34" width="20" height="24" rx="6" fill="#b8c2d6" stroke="' + INK + '" stroke-width="1.2"/>' +
+          '<g class="pp-sw" transform="translate(9,-26)"><rect x="-1.4" y="-26" width="2.8" height="24" rx="1" fill="#eef2f8" stroke="' + INK + '" stroke-width=".8"/><rect x="-5" y="-3" width="10" height="3" rx="1" fill="#d9a520"/></g>' +
+          '<circle cx="0" cy="-42" r="9" fill="#f1c9a0" stroke="' + INK + '" stroke-width="1.2"/><path d="M-9,-43Q-9,-54 0,-54Q9,-54 9,-43Z" fill="#9aa6bd" stroke="' + INK + '" stroke-width="1.2"/>' +
+          '<path d="M0,-54Q6,-64 -4,-68" fill="none" stroke="' + TINT + '" stroke-width="3.2" stroke-linecap="round"/><circle cx="-3" cy="-42" r="1.2" fill="' + INK + '"/><circle cx="3" cy="-42" r="1.2" fill="' + INK + '"/>' +
+          '<g class="pp-sh"><circle cx="-11" cy="-23" r="8" fill="#c0392b" stroke="' + INK + '" stroke-width="1.2"/><path d="M-11,-29V-17M-16,-23H-6" stroke="#ffd45a" stroke-width="2"/></g>' +
+        '</g></g>' +
+        /* the dragon */
+        '<g class="pp-b">' + stick(-4) + '<g class="pp-bb">' +
+          '<path d="M14,-20Q36,-22 40,-6Q30,-14 18,-10Z" fill="#3f9a4c" stroke="' + INK + '" stroke-width="1.2"/><path d="M40,-6l6,-2l-3,6Z" fill="#2f7a3a"/>' +
+          '<g class="pp-wg"><path d="M0,-30Q6,-62 26,-58Q18,-48 22,-40Q12,-44 8,-30Z" fill="#2f7a3a" stroke="' + INK + '" stroke-width="1.2"/></g>' +
+          '<ellipse cx="2" cy="-20" rx="20" ry="13" fill="#3f9a4c" stroke="' + INK + '" stroke-width="1.2"/><ellipse cx="0" cy="-15" rx="12" ry="6" fill="#bfe08a" opacity=".85"/>' +
+          '<rect x="-12" y="-9" width="6" height="9" rx="2" fill="#2f7a3a"/><rect x="6" y="-9" width="6" height="9" rx="2" fill="#2f7a3a"/>' +
+          '<g class="pp-hd"><path d="M-14,-28Q-20,-40 -24,-44" stroke="#3f9a4c" stroke-width="9" stroke-linecap="round" fill="none"/>' +
+            '<ellipse cx="-30" cy="-46" rx="12" ry="8" fill="#3f9a4c" stroke="' + INK + '" stroke-width="1.2"/><path d="M-26,-53l3,-7l3,6Z" fill="#ffd45a" stroke="' + INK + '" stroke-width=".8"/>' +
+            '<circle cx="-30" cy="-49" r="2.6" fill="#fff"/><circle cx="-31" cy="-49" r="1.3" fill="' + INK + '"/><circle cx="-40" cy="-45" r="1" fill="' + INK + '"/></g>' +
+        '</g></g>' +
+        '<g class="pp-fire">' + Array.apply(null, Array(8)).map(function (_, k) { return '<circle r="0" fill="' + (k % 3 ? '#ff9a2e' : '#ffd45a') + '"/>'; }).join('') + '</g>';
+    } else if (SHOW === 'mystory') {
+      back = '<rect x="' + OX + '" y="' + OY + '" width="' + OW + '" height="' + OH + '" fill="url(#jjpday)"/><circle cx="' + (OX + 170) + '" cy="' + (OY + 38) + '" r="14" fill="#ffd45a" opacity=".95"/>' +
+        '<rect x="' + OX + '" y="' + FL + '" width="' + OW + '" height="' + (OY + OH - FL) + '" fill="#6b8f47"/>';
+      var prop = function (k) { return [
+        '<rect x="-5" y="-22" width="10" height="20" rx="4" fill="#fff" stroke="' + INK + '" stroke-width="1.1"/><rect x="-3" y="-27" width="6" height="6" rx="2" fill="#f3a6c8" stroke="' + INK + '" stroke-width="1"/>',                    // baby bottle
+        '<path d="M-14,-4V-24H14V-4Z" fill="#c0392b" stroke="' + INK + '" stroke-width="1.1"/><path d="M-16,-24L0,-34L16,-24Z" fill="#7a3b2e" stroke="' + INK + '" stroke-width="1.1"/><rect x="-3" y="-14" width="6" height="10" fill="#3a2a1a"/>',   // school
+        '<rect x="-14" y="-18" width="28" height="13" rx="6" fill="#4a4f6a" stroke="' + INK + '" stroke-width="1.1"/><circle cx="-7" cy="-11.5" r="2.4" fill="#fff"/><circle cx="7" cy="-13" r="1.8" fill="' + TINT + '"/><circle cx="10" cy="-10" r="1.8" fill="#3fd0ff"/>',   // controller
+        '<rect x="-13" y="-26" width="26" height="17" rx="2" fill="#2a2f45" stroke="' + INK + '" stroke-width="1.1"/><rect x="-10" y="-23" width="20" height="11" fill="#3fd0ff" opacity=".8"/><path d="M-17,-8H17L14,-5H-14Z" fill="#9aa6bd" stroke="' + INK + '" stroke-width="1"/>'   // laptop
+      ][k]; };
+      pups = [0, 1, 2, 3].map(function (k) { return '<g class="pp-pr">' + stick(-2) + prop(k) + '</g>'; }).join('') +
+        '<g class="pp-a">' + stick(-2) + '<g class="pp-ab">' +
+          '<rect class="pp-l1" x="-6" y="-14" width="5" height="14" rx="2" fill="#3a3f55"/><rect class="pp-l2" x="1" y="-14" width="5" height="14" rx="2" fill="#3a3f55"/>' +
+          '<rect x="-9" y="-34" width="18" height="22" rx="6" fill="' + TINT + '" stroke="' + INK + '" stroke-width="1.2"/>' +
+          '<circle cx="0" cy="-42" r="9" fill="#f1c9a0" stroke="' + INK + '" stroke-width="1.2"/><path d="M-9,-44Q-6,-54 2,-52Q9,-52 9,-44Q4,-48 -9,-44Z" fill="#5a3a22"/>' +
+          '<circle cx="-3" cy="-42" r="1.2" fill="' + INK + '"/><circle cx="3" cy="-42" r="1.2" fill="' + INK + '"/><path d="M-3,-38Q0,-36 3,-38" stroke="' + INK + '" stroke-width="1" fill="none"/>' +
+        '</g></g>';
+    } else {   /* contact */
+      back = '<rect x="' + OX + '" y="' + OY + '" width="' + OW + '" height="' + OH + '" fill="url(#jjpsky)"/>' +
+        [[.2, .25], [.5, .16], [.8, .28], [.66, .48], [.12, .55]].map(function (s) { return '<path transform="translate(' + (OX + OW * s[0]).toFixed(0) + ',' + (OY + OH * s[1]).toFixed(0) + ')" d="M0,-3.5Q0,0 3.5,0Q0,0 0,3.5Q0,0 -3.5,0Q0,0 0,-3.5Z" fill="#fff6cf" opacity=".8"/>'; }).join('') +
+        '<rect x="' + OX + '" y="' + FL + '" width="' + OW + '" height="' + (OY + OH - FL) + '" fill="#2c2350"/>';
+      pups = '<g class="pp-a">' + stick(-2) + '<g class="pp-ab">' +
+          '<path d="M-14,0L-6,-36H6L14,0Z" fill="#5b3fb0" stroke="' + INK + '" stroke-width="1.2"/><path d="M-4,-18l2,-4l2,4l-4,-2h4Z" fill="#ffd45a"/>' +
+          '<circle cx="0" cy="-42" r="8" fill="#f1c9a0" stroke="' + INK + '" stroke-width="1.2"/><path d="M-7,-40Q0,-22 7,-40Q0,-36 -7,-40Z" fill="#f4f1ea" stroke="' + INK + '" stroke-width=".9"/>' +
+          '<path d="M-12,-47L2,-76L12,-47Z" fill="#5b3fb0" stroke="' + INK + '" stroke-width="1.2"/><circle cx="3" cy="-60" r="2" fill="#ffd45a"/><circle cx="-3" cy="-44" r="1.2" fill="' + INK + '"/><circle cx="3" cy="-44" r="1.2" fill="' + INK + '"/>' +
+          '<g class="pp-wd" transform="translate(9,-26)"><rect x="-1.2" y="-22" width="2.4" height="22" rx="1" fill="#7a4a24"/><circle cx="0" cy="-23" r="3" fill="' + TINT + '"/></g>' +
+        '</g></g>' +
+        ['#ff00f5', '#3fd0ff', '#ffd45a'].map(function (c) { return '<g class="pp-orb">' + stick(0) + '<g class="pp-ob"><circle cx="0" cy="-10" r="10" fill="' + c + '" stroke="' + INK + '" stroke-width="1.2"/><circle cx="-3.5" cy="-13.5" r="3" fill="#fff" opacity=".55"/></g></g>'; }).join('') +
+        '<g class="pp-fire">' + Array.apply(null, Array(8)).map(function (_, k) { return '<path d="M0,-3Q0,0 3,0Q0,0 0,3Q0,0 -3,0Q0,0 0,-3Z" fill="' + (k % 2 ? '#fff6cf' : TINT) + '" opacity="0"/>'; }).join('') + '</g>';
+    }
+    var scallops = ''; for (var s = 0; s < 9; s++) scallops += 'Q' + (OX + OW * (s + .5) / 9).toFixed(1) + ',' + (OY + 26) + ' ' + (OX + OW * (s + 1) / 9).toFixed(1) + ',' + (OY + 14);
+    var h = '<svg viewBox="200 -50 600 420"><defs>' +
+        '<linearGradient id="jjpsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a3e"/><stop offset="1" stop-color="#3b2a5e"/></linearGradient>' +
+        '<linearGradient id="jjpday" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc8ef"/><stop offset="1" stop-color="#f7d6b0"/></linearGradient>' +
+        '<radialGradient id="jjpglow"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".16"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="jjpcur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a0f22"/><stop offset=".5" stop-color="#b3213a"/><stop offset="1" stop-color="#6a0c1c"/></linearGradient>' +
+        '<clipPath id="jjpclip"><path d="' + arch + '"/></clipPath></defs>' +
+      '<rect x="-3000" y="-2000" width="7000" height="5000" fill="#000"/>' +
+      '<ellipse cx="' + CX + '" cy="120" rx="260" ry="170" fill="url(#jjpglow)"/>' +
+      '<ellipse cx="' + CX + '" cy="226" rx="170" ry="10" fill="#000" opacity=".6"/>' +
+      '<path d="' + wob(350, 16, 300, 206, 3) + '" fill="' + CARDD + '"/>' +
+      '<g clip-path="url(#jjpclip)">' + back + pups + '</g>' +
+      /* the front of the theatre: the cardboard with the arch cut out of it, the curtains, the valance, the footlights */
+      '<path fill-rule="evenodd" d="' + wob(354, 20, 292, 198, 3) + arch + '" fill="' + CARD + '" stroke="' + CARDD + '" stroke-width="1.6"/>' +
+      '<path d="' + arch + '" fill="none" stroke="#e9c27c" stroke-width="3" opacity=".9"/>' +
+      '<path d="M' + CX + ',' + (OY - 32) + 'm-26,22a26,26 0 0 1 52,0Z" fill="' + CARD + '" stroke="' + CARDD + '" stroke-width="1.6"/><path transform="translate(' + CX + ',' + (OY - 20) + ')" d="M0,-8Q0,0 8,0Q0,0 0,8Q0,0 -8,0Q0,0 0,-8Z" fill="#ffd45a"/>' +
+      '<path class="pp-cl" d="M' + OX + ',' + (OY + 10) + 'H' + (OX + 30) + 'Q' + (OX + 16) + ',' + (OY + 70) + ' ' + (OX + 26) + ',' + (OY + OH) + 'H' + OX + 'Z" fill="url(#jjpcur)" stroke="' + INK + '" stroke-width="1"/>' +
+      '<path class="pp-cr" d="M' + (OX + OW) + ',' + (OY + 10) + 'H' + (OX + OW - 30) + 'Q' + (OX + OW - 16) + ',' + (OY + 70) + ' ' + (OX + OW - 26) + ',' + (OY + OH) + 'H' + (OX + OW) + 'Z" fill="url(#jjpcur)" stroke="' + INK + '" stroke-width="1"/>' +
+      '<path d="M' + OX + ',' + (OY + 4) + 'V' + (OY + 14) + scallops + 'V' + (OY + 4) + 'Z" fill="url(#jjpcur)" stroke="' + INK + '" stroke-width="1"/>' +
+      '<path d="M' + (OX - 4) + ',' + (OY + OH) + 'H' + (OX + OW + 4) + 'L' + (OX + OW + 14) + ',' + (OY + OH + 14) + 'H' + (OX - 14) + 'Z" fill="#8a5a30" stroke="' + CARDD + '" stroke-width="1.4"/>' +
+      [0, 1, 2, 3, 4].map(function (k) { var x = OX + 24 + k * (OW - 48) / 4; return '<circle cx="' + x + '" cy="' + (OY + OH + 7) + '" r="5" fill="#ffd45a" opacity=".18"/><circle cx="' + x + '" cy="' + (OY + OH + 7) + '" r="2.2" fill="#fff1c2"/>'; }).join('') +
+      '<text x="' + CX + '" y="248" text-anchor="middle" fill="#fff" style="font-size:22px">' + T1 + '</text>' +
+      '<text x="' + CX + '" y="264" text-anchor="middle" fill="rgba(255,255,255,.72)" style="font-size:10.5px">' + T2 + '</text>' +
+      '<rect x="' + (BX - 2) + '" y="' + (BY + 8) + '" width="' + (BW + 4) + '" height="8" rx="4" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)" stroke-width=".8"/>' +
+      '<rect class="pp-bar" x="' + BX + '" y="' + (BY + 10) + '" width="0" height="4" rx="2" fill="' + TINT + '"/><circle class="pp-bead" cx="' + BX + '" cy="' + (BY + 12) + '" r="0" fill="' + TINT + '"/>' +
+      '<text class="pp-ld" x="' + BX + '" y="' + (BY + 30) + '" fill="rgba(240,228,196,.75)" style="font-size:9.5px">Loading</text>' +
+      '<text class="pct" x="' + (BX + BW) + '" y="' + (BY + 30) + '" text-anchor="end" style="font-size:9.5px;fill:rgba(240,228,196,.75)">0%</text></svg>';
+    var el = mount(h), q = function (c) { return el.querySelector(c); }, qa = function (c) { return el.querySelectorAll(c); };
+    var A = q('.pp-a'), AB = q('.pp-ab'), B = q('.pp-b'), BB = q('.pp-bb'), SW = q('.pp-sw'), SH = q('.pp-sh'), WG = q('.pp-wg'), HD = q('.pp-hd'), WD = q('.pp-wd');
+    var FIRE = qa('.pp-fire > *'), PR = qa('.pp-pr'), ORB = qa('.pp-orb'), OB = qa('.pp-ob'), L1 = q('.pp-l1'), L2 = q('.pp-l2');
+    var bar = q('.pp-bar'), bead = q('.pp-bead'), pct = q('.pct'), ld = q('.pp-ld'), T0 = performance.now(), lastDots = -1;
+    var tr = function (e, x, y, r, sx, sy) { if (e) e.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')' + (r ? ' rotate(' + r.toFixed(1) + ')' : '') + (sx != null ? ' scale(' + sx.toFixed(3) + ',' + (sy != null ? sy : sx).toFixed(3) + ')' : '')); };
+    var sm = function (a, b, x) { var k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+    return { el: el, joe: null, render: function (p) {
+      var now = performance.now(), T = (now - T0) / 1000, i;
+      /* the bar, the bead, the words */
+      var W = BW * p; bar.setAttribute('width', W.toFixed(1)); bead.setAttribute('cx', (BX + W).toFixed(1)); bead.setAttribute('r', p > .005 ? (3.4 + Math.sin(T * 6) * .5).toFixed(2) : 0);
+      pct.textContent = Math.round(p * 100) + '%';
+      var dots = Math.floor(T * 2.2) % 4; if (dots !== lastDots) { lastDots = dots; ld.textContent = 'Loading' + '...'.slice(0, dots); }
+      if (SHOW === 'storytime') {
+        /* they walk on (once), then a 6 s loop: face off, the dragon breathes fire and the knight shields, the knight swings and the dragon jumps back */
+        var inA = sm(0, 1.1, T), inB = sm(.3, 1.4, T), t = T < 1.4 ? 0 : (T - 1.4) % 6;
+        var fire = t > 1.6 && t < 3 ? (t - 1.6) / 1.4 : 0, lunge = sm(3.3, 3.6, t) * (1 - sm(4.1, 4.7, t)), recoil = sm(3.5, 3.75, t) * (1 - sm(4.3, 5, t));
+        var hopA = Math.abs(Math.sin(T * 4.2)) * (t < 1.4 || t > 4.8 ? 5 : 1.5) * (inA < 1 ? 1 : 1), back = fire ? sm(0, .15, fire) * (1 - sm(.85, 1, fire)) : 0;
+        var ax = 300 + (452 - 300) * inA - back * 10 + lunge * 26, bx = 700 + (552 - 700) * inB + recoil * 16;
+        tr(A, ax, FL - hopA, 0); tr(AB, 0, 0, -back * 10 + lunge * 6);
+        if (SW) SW.setAttribute('transform', 'translate(9,-26) rotate(' + (20 - lunge * 0 + (sm(3.3, 3.55, t) - sm(3.55, 3.9, t)) * 110 - sm(3.3, 3.45, t) * 60).toFixed(1) + ')');
+        if (SH) SH.setAttribute('transform', 'translate(' + (back * 8).toFixed(1) + ',' + (-back * 6).toFixed(1) + ')');
+        var bobB = Math.sin(T * 2.6) * 2.5, rear = fire ? Math.sin(Math.min(1, fire * 1.4) * Math.PI) * -8 : 0;
+        tr(B, bx, FL - 2 + bobB, 0); tr(BB, 0, 0, rear + recoil * 12 + Math.sin(T * 30) * recoil * 3);
+        if (WG) WG.setAttribute('transform', 'translate(8,-30) scale(1,' + (.75 + .25 * Math.sin(T * 7)).toFixed(3) + ') translate(-8,30)');
+        if (HD) HD.setAttribute('transform', 'rotate(' + (fire ? -6 : Math.sin(T * 1.7) * 3).toFixed(1) + ',-14,-28)');
+        /* the fire: puffs leave the mouth and roll towards the knight, swelling then going out */
+        var mx = bx - 40, my = FL - 2 + bobB - 45;
+        for (i = 0; i < FIRE.length; i++) { var k = fire ? fire * 1.6 - i * .09 : -1;
+          if (k <= 0 || k >= 1) { FIRE[i].setAttribute('r', 0); continue; }
+          FIRE[i].setAttribute('cx', (mx - k * 70 + Math.sin(i * 2.3) * 4).toFixed(1)); FIRE[i].setAttribute('cy', (my + k * 14 + Math.sin(k * 9 + i) * 4).toFixed(1)); FIRE[i].setAttribute('r', (Math.sin(k * Math.PI) * (5 + i % 3 * 1.6)).toFixed(2)); }
+      } else if (SHOW === 'mystory') {
+        /* Joe walks on the spot and grows up as the page loads; the props of his life go by on their sticks */
+        var grow = .62 + .42 * p, step = Math.sin(T * 7);
+        tr(A, CX - 30, FL + 2 - Math.abs(step) * 2.2, 0); tr(AB, 0, 0, step * 2, grow);
+        if (L1) L1.setAttribute('transform', 'translate(' + (step * 2).toFixed(1) + ',0)'); if (L2) L2.setAttribute('transform', 'translate(' + (-step * 2).toFixed(1) + ',0)');
+        for (i = 0; i < PR.length; i++) { var u = ((T * 34 + i * 62) % 248); tr(PR[i], OX + OW + 20 - u, FL + 4 - Math.abs(Math.sin(T * 3 + i)) * 2, Math.sin(T * 2 + i) * 4); }
+      } else {
+        /* the wizard bobs and casts; sparks fly to each orb in turn, and the orb he hits jumps */
+        tr(A, OX + 62, FL + 2 + Math.sin(T * 2.2) * 1.6, 0); tr(AB, 0, 0, Math.sin(T * 1.3) * 2);
+        var c = (T % 4.5) / 1.5, who = Math.floor(c) % 3, ph = c - Math.floor(c);
+        if (WD) WD.setAttribute('transform', 'translate(9,-26) rotate(' + (20 + Math.sin(Math.min(1, ph * 3) * Math.PI) * 40).toFixed(1) + ')');
+        for (i = 0; i < ORB.length; i++) { var hit = i === who && ph > .45 ? Math.sin(Math.min(1, (ph - .45) * 2.4) * Math.PI) : 0;
+          tr(ORB[i], OX + 118 + i * 30, FL + 4 + Math.sin(T * 2 + i * 1.7) * 3 - hit * 16, 0); tr(OB[i], 0, 0, 0, 1 + hit * .18, 1 - hit * .1); }
+        var sx = OX + 80, sy = FL - 52, tx = OX + 118 + who * 30, ty = FL - 10;
+        for (i = 0; i < FIRE.length; i++) { var g = ph * 2.2 - i * .08;
+          if (g <= 0 || g >= 1) { FIRE[i].setAttribute('opacity', 0); continue; }
+          FIRE[i].setAttribute('opacity', Math.sin(g * Math.PI).toFixed(2)); FIRE[i].setAttribute('transform', 'translate(' + (sx + (tx - sx) * g).toFixed(1) + ',' + (sy + (ty - sy) * g - Math.sin(g * Math.PI) * 26 + Math.sin(i * 3) * 3).toFixed(1) + ') rotate(' + (g * 300 + i * 40).toFixed(0) + ')'); }
+      }
+    }};
+  }
+  /* ---------- VARIANT H — shadow (L27; Joe, 1 Dec: 'too low fidelity ... I meant like shadow puppets, so storytime would be a dragon and a knight etc.') ----------
+     The same little theatre, but inside it a warm backlit paper screen with jointed black shadow puppets on rods (Indonesian-shadow-play style: light shows
+     through cut-outs), coloured gels for fire and magic. Every puppet is a few hinged SVG pieces swung at their joints by the loader's own frame loop;
+     nothing is downloaded, nothing runs once the loader has gone. opts.show: 'storytime' (more to come), opts.ptitle, opts.desc, opts.tint. */
+  function Shadow(opts) {
+    var SHOW = opts.show || 'storytime', TINT = opts.tint || '#ff00f5', T1 = opts.ptitle || '', T2 = opts.desc || '';
+    var OX = 392, OY = 52, OW = 216, OH = 140, FL = OY + OH - 16, BX = 420, BW = 160, BY = 270, CX = OX + OW / 2;
+    var seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    var wob = function (x, y, w, h, j) { var pts = [], n = 9, i; for (i = 0; i <= n; i++) pts.push([x + w * i / n, y + (rnd() - .5) * j]); for (i = 1; i <= n; i++) pts.push([x + w + (rnd() - .5) * j, y + h * i / n]);
+      for (i = n - 1; i >= 0; i--) pts.push([x + w * i / n, y + h + (rnd() - .5) * j]); for (i = n - 1; i > 0; i--) pts.push([x + (rnd() - .5) * j, y + h * i / n]); return 'M' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join('L') + 'Z'; };
+    var arch = 'M' + OX + ',' + (OY + OH) + 'L' + OX + ',' + (OY + 22) + 'Q' + CX + ',' + (OY - 14) + ' ' + (OX + OW) + ',' + (OY + 22) + 'L' + (OX + OW) + ',' + (OY + OH) + 'Z';
+    var SIL = '#170a05', ROD = '<path d="M0,-1L0,120" stroke="' + SIL + '" stroke-width="1.3" stroke-linecap="round"/>';
+    var back = '', pups = '';
+    if (SHOW === 'storytime') {
+      /* far set pieces: paler and softer (further from the screen) */
+      back = '<g fill="#6a3416" opacity=".5" filter="url(#jjsfar)">' +
+          '<path d="M' + (OX + 150) + ',' + FL + 'V' + (OY + 64) + 'h7v-6h5v6h7v-6h5v6h7v-6h5v6h6V' + FL + 'Z"/><path d="M' + (OX + 163) + ',' + (OY + 64) + 'V' + (OY + 40) + 'h-3l9,-12l9,12h-3V' + (OY + 64) + 'Z"/>' +
+          '<path d="M' + (OX + 22) + ',' + FL + 'q2,-30 -6,-44q10,6 12,-6q4,14 12,4q-4,18 -6,46Z"/></g>' +
+        '<circle cx="' + (OX + 58) + '" cy="' + (OY + 38) + '" r="15" fill="#fff4d6" opacity=".55" filter="url(#jjsfar)"/>' +
+        /* the near ground with grass tufts */
+        '<path d="M' + (OX - 4) + ',' + (FL + 2) + 'Q' + (OX + 40) + ',' + (FL - 8) + ' ' + (OX + 90) + ',' + (FL - 2) + 'T' + (OX + 170) + ',' + (FL - 1) + 'T' + (OX + OW + 4) + ',' + (FL - 5) + 'V' + (OY + OH + 4) + 'H' + (OX - 4) + 'Z' +
+          [16, 52, 98, 140, 188].map(function (x) { return 'M' + (OX + x) + ',' + (FL + 1) + 'l2,-7l1,6l2,-9l1,9l2,-5l1,6Z'; }).join('') + '" fill="' + SIL + '"/>';
+      pups =
+        /* the knight: body (legs, tunic, helmet with a visor slit the light shows through), shield arm and sword arm on joints */
+        '<g class="sp-a">' + ROD + '<g class="sp-ab">' +
+          '<path fill-rule="evenodd" fill="' + SIL + '" d="M-9,0L-6,-22L-1,-22L0,0H-3L-4,-3L-6,-3L-6,0Z M2,0L3,-22L8,-22L10,-3L14,-1L14,0Z' +
+            ' M-11,-21Q-13,-36 -8,-46L8,-46Q13,-36 11,-21Z M-3,-47h6v3h-6Z' +
+            ' M-8,-50Q-9,-63 0,-64Q9,-63 9,-51L10,-47L-9,-47Z M2,-56h7v2h-7Z M-1,-50h1.4v-3h-1.4Z' +
+            ' M-2,-63Q2,-75 15,-74Q9,-70 8,-66Q5,-68 2,-63Z"/>' +
+          '<g class="sp-sh"><path fill-rule="evenodd" fill="' + SIL + '" d="M0,0L10,6L10,9L0,4Z M12,-6Q22,-6 22,4Q22,14 12,22Q2,14 2,4Q2,-6 12,-6Z M11,-1h2v6h3v2h-3v7h-2v-7h-3v-2h3Z"/></g>' +
+          '<g class="sp-sw"><path fill="' + SIL + '" d="M0,0L13,3L13,6L0,3Z M12,-1h3v10h-3Z M14,2L40,-8L42,-6L15,6Z"/></g>' +
+        '</g></g>' +
+        /* the dragon: body and tail with back spikes, a wing, the neck and head (eye cut out), the jaw on its own joint */
+        '<g class="sp-b">' + ROD + '<g class="sp-bb">' +
+          '<g class="sp-wg"><path fill-rule="evenodd" fill="' + SIL + '" d="M0,0Q-6,-30 16,-44Q14,-32 24,-30Q16,-24 22,-16Q12,-14 8,0Z M8,-30q4,-4 6,0q-3,2 -6,0Z"/></g>' +
+          '<path fill="' + SIL + '" d="M-20,-12Q-12,-30 14,-27Q30,-24 36,-14Q50,-8 60,-22Q66,-30 62,-36Q70,-30 66,-18Q58,-4 38,-4L32,-4L31,0L25,0L23,-6L-4,-6L-6,0L-12,0L-14,-7Z' +
+            ' M62,-36l7,-5l-2,8Z M-6,-28l3,-8l3,7Z M4,-29l3,-8l3,8Z M14,-28l3,-7l3,8Z M24,-25l3,-6l3,7Z"/>' +
+          '<g class="sp-hd"><path fill-rule="evenodd" fill="' + SIL + '" d="M-14,-18Q-18,-30 -24,-36L-16,-40Q-8,-30 -4,-14Z M-20,-36Q-26,-46 -36,-44L-46,-40L-45,-36L-34,-34Q-26,-32 -16,-34Z M-26,-44l2,-10l5,9Z M-32,-41a1.6,1.6 0 1,0 0.01,0Z"/>' +
+            '<g class="sp-jw"><path fill="' + SIL + '" d="M-30,-34L-45,-34L-44,-30L-30,-30Z"/></g></g>' +
+        '</g></g>' +
+        /* fire: coloured gels the light shines through */
+        '<g class="sp-fire" style="mix-blend-mode:multiply">' + Array.apply(null, Array(9)).map(function (_, k) { return '<ellipse rx="0" ry="0" fill="' + (k % 3 === 0 ? '#ffd23a' : k % 3 === 1 ? '#ff7a1a' : '#e8401c') + '" opacity=".85"/>'; }).join('') + '</g>';
+    }
+    var h = '<svg viewBox="200 -50 600 420"><defs>' +
+        '<radialGradient id="jjslight" cx=".5" cy=".55" r=".75"><stop offset="0" stop-color="#ffe4a8"/><stop offset=".45" stop-color="#f6b25e"/><stop offset=".8" stop-color="#c3622a"/><stop offset="1" stop-color="#7a3214"/></radialGradient>' +
+        '<radialGradient id="jjsglow"><stop offset="0" stop-color="#ffb860" stop-opacity=".22"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="jjpcur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a0a18"/><stop offset=".5" stop-color="#93182e"/><stop offset="1" stop-color="#4e0814"/></linearGradient>' +
+        '<filter id="jjsfar" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>' +
+        '<filter id="jjssoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".55"/></filter>' +
+        '<clipPath id="jjsclip"><path d="' + arch + '"/></clipPath></defs>' +
+      '<rect x="-3000" y="-2000" width="7000" height="5000" fill="#000"/>' +
+      '<ellipse cx="' + CX + '" cy="118" rx="250" ry="170" fill="url(#jjsglow)"/>' +
+      '<path d="' + wob(350, 16, 300, 206, 3) + '" fill="#3a2010"/>' +
+      '<g clip-path="url(#jjsclip)"><rect x="' + OX + '" y="' + OY + '" width="' + OW + '" height="' + OH + '" fill="url(#jjslight)"/>' + back +
+        '<g filter="url(#jjssoft)">' + pups + '</g>' +
+        '<rect class="sp-flk" x="' + OX + '" y="' + OY + '" width="' + OW + '" height="' + OH + '" fill="#2a0e04" opacity=".05"/></g>' +
+      /* the theatre front: dark wood with a gold line, curtains and valance, footlights */
+      '<path fill-rule="evenodd" d="' + wob(354, 20, 292, 198, 3) + arch + '" fill="#5a3218" stroke="#2e180a" stroke-width="1.6"/>' +
+      '<path d="' + wob(360, 26, 280, 186, 2) + '" fill="none" stroke="#c99a4a" stroke-width="1" opacity=".55"/>' +
+      '<path d="' + arch + '" fill="none" stroke="#e0b366" stroke-width="2.6" opacity=".9"/>' +
+      '<path d="M' + CX + ',' + (OY - 32) + 'm-26,22a26,26 0 0 1 52,0Z" fill="#5a3218" stroke="#2e180a" stroke-width="1.6"/><path transform="translate(' + CX + ',' + (OY - 20) + ')" d="M0,-8Q0,0 8,0Q0,0 0,8Q0,0 -8,0Q0,0 0,-8Z" fill="#e0b366"/>' +
+      '<path d="M' + OX + ',' + (OY + 10) + 'H' + (OX + 26) + 'Q' + (OX + 12) + ',' + (OY + 70) + ' ' + (OX + 20) + ',' + (OY + OH) + 'H' + OX + 'Z" fill="url(#jjpcur)"/>' +
+      '<path d="M' + (OX + OW) + ',' + (OY + 10) + 'H' + (OX + OW - 26) + 'Q' + (OX + OW - 12) + ',' + (OY + 70) + ' ' + (OX + OW - 20) + ',' + (OY + OH) + 'H' + (OX + OW) + 'Z" fill="url(#jjpcur)"/>' +
+      (function () { var s = 'M' + OX + ',' + (OY + 4) + 'V' + (OY + 14); for (var i = 0; i < 9; i++) s += 'Q' + (OX + OW * (i + .5) / 9).toFixed(1) + ',' + (OY + 25) + ' ' + (OX + OW * (i + 1) / 9).toFixed(1) + ',' + (OY + 14); return '<path d="' + s + 'V' + (OY + 4) + 'Z" fill="url(#jjpcur)"/>'; })() +
+      '<path d="M' + (OX - 4) + ',' + (OY + OH) + 'H' + (OX + OW + 4) + 'L' + (OX + OW + 14) + ',' + (OY + OH + 14) + 'H' + (OX - 14) + 'Z" fill="#46260f" stroke="#2e180a" stroke-width="1.4"/>' +
+      [0, 1, 2, 3, 4].map(function (k) { var x = OX + 24 + k * (OW - 48) / 4; return '<circle cx="' + x + '" cy="' + (OY + OH + 7) + '" r="5" fill="#ffd45a" opacity=".16"/><circle cx="' + x + '" cy="' + (OY + OH + 7) + '" r="2" fill="#fff1c2"/>'; }).join('') +
+      '<text x="' + CX + '" y="248" text-anchor="middle" fill="#fff" style="font-size:22px">' + T1 + '</text>' +
+      '<text x="' + CX + '" y="264" text-anchor="middle" fill="rgba(255,255,255,.72)" style="font-size:10.5px">' + T2 + '</text>' +
+      '<rect x="' + (BX - 2) + '" y="' + (BY + 8) + '" width="' + (BW + 4) + '" height="8" rx="4" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)" stroke-width=".8"/>' +
+      '<rect class="pp-bar" x="' + BX + '" y="' + (BY + 10) + '" width="0" height="4" rx="2" fill="' + TINT + '"/><circle class="pp-bead" cx="' + BX + '" cy="' + (BY + 12) + '" r="0" fill="' + TINT + '"/>' +
+      '<text class="pp-ld" x="' + BX + '" y="' + (BY + 30) + '" fill="rgba(240,228,196,.75)" style="font-size:9.5px">Loading</text>' +
+      '<text class="pct" x="' + (BX + BW) + '" y="' + (BY + 30) + '" text-anchor="end" style="font-size:9.5px;fill:rgba(240,228,196,.75)">0%</text></svg>';
+    var el = mount(h), q = function (c) { return el.querySelector(c); };
+    var A = q('.sp-a'), AB = q('.sp-ab'), SH = q('.sp-sh'), SW = q('.sp-sw'), B = q('.sp-b'), BB = q('.sp-bb'), WG = q('.sp-wg'), HD = q('.sp-hd'), JW = q('.sp-jw'), FLK = q('.sp-flk');
+    var FIRE = el.querySelectorAll('.sp-fire ellipse'), bar = q('.pp-bar'), bead = q('.pp-bead'), pct = q('.pct'), ld = q('.pp-ld'), T0 = performance.now(), lastDots = -1;
+    var sm = function (a, b, x) { var k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+    var rot = function (e, a, px, py) { if (e) e.setAttribute('transform', 'rotate(' + a.toFixed(1) + ',' + px + ',' + py + ')'); };
+    return { el: el, joe: null, render: function (p) {
+      var now = performance.now(), T = (now - T0) / 1000, i;
+      var W = BW * p; bar.setAttribute('width', W.toFixed(1)); bead.setAttribute('cx', (BX + W).toFixed(1)); bead.setAttribute('r', p > .005 ? (3.4 + Math.sin(T * 6) * .5).toFixed(2) : 0);
+      pct.textContent = Math.round(p * 100) + '%';
+      var dots = Math.floor(T * 2.2) % 4; if (dots !== lastDots) { lastDots = dots; ld.textContent = 'Loading' + '...'.slice(0, dots); }
+      /* the lamp breathes a little, the way a flame behind a screen does */
+      FLK.setAttribute('opacity', (.06 + .04 * Math.sin(T * 7.3) * Math.sin(T * 2.1) + .02 * Math.sin(T * 17)).toFixed(3));
+      if (SHOW === 'storytime') {
+        /* slide on (once), then a 6.5 s loop: they size each other up; the dragon rears and breathes fire, the knight raises his shield;
+           the knight lunges and swings; the dragon recoils, flaps and lifts; they settle */
+        var inA = sm(0, 1.2, T), inB = sm(.3, 1.5, T), t = T < 1.5 ? 0 : (T - 1.5) % 6.5;
+        var rear = sm(1.2, 1.8, t) * (1 - sm(1.8, 2.1, t)), blow = sm(1.9, 2.1, t) * (1 - sm(3, 3.3, t)), guard = sm(1.7, 2, t) * (1 - sm(3.1, 3.5, t));
+        var lunge = sm(3.4, 3.7, t) * (1 - sm(4.2, 4.9, t)), swing = sm(3.4, 3.65, t), back = sm(3.6, 3.85, t) * (1 - sm(4.6, 5.4, t)), lift = Math.sin(Math.PI * sm(3.7, 5, t));
+        var idle = Math.sin(T * 2.4);
+        var ax = OX - 30 + (CX - 50 - (OX - 30)) * inA + lunge * 22 - guard * 6, ay = FL + 1 - Math.abs(Math.sin(T * 3)) * (t < 1.2 || t > 5 ? 2.5 : .8);
+        A.setAttribute('transform', 'translate(' + ax.toFixed(1) + ',' + ay.toFixed(1) + ') scale(1.32)');
+        rot(AB, lunge * 7 - guard * 5, 0, 0);
+        SH.setAttribute('transform', 'translate(-4,-42) rotate(' + (-guard * 38 + idle * 2).toFixed(1) + ')');
+        SW.setAttribute('transform', 'translate(5,-43) rotate(' + (-55 + swing * 75 - sm(4.4, 5.4, t) * 75 + idle * 3).toFixed(1) + ')');
+        var bx = OX + OW + 60 + (CX + 36 - (OX + OW + 60)) * inB + back * 9, by = FL + 1 + idle * 1.4 - lift * 14;
+        B.setAttribute('transform', 'translate(' + bx.toFixed(1) + ',' + by.toFixed(1) + ') scale(1.32)');
+        rot(BB, back * 10 + Math.sin(T * 30) * back * 2.5, 20, 0);
+        WG.setAttribute('transform', 'translate(6,-26) rotate(' + (-Math.abs(Math.sin(T * (lift > .1 ? 9 : 2.6))) * (lift > .1 ? 38 : 12)).toFixed(1) + ')');
+        rot(HD, rear * 16 - blow * 10 + idle * 2, -8, -16);
+        rot(JW, -blow * 24 - rear * 4, -30, -33);
+        /* the fire: gels roll out of the mouth towards the shield, swell, then burn out */
+        var hdA = (rear * 16 - blow * 10) * Math.PI / 180, mx0 = -44, my0 = -33, ca = Math.cos(hdA), sa = Math.sin(hdA);
+        var mx = bx + 1.32 * (-8 + (mx0 + 8) * ca - (my0 + 16) * sa), my = by + 1.32 * (-16 + (mx0 + 8) * sa + (my0 + 16) * ca);
+        var fk = sm(1.9, 3.1, t);
+        for (i = 0; i < FIRE.length; i++) { var k = blow > .05 ? fk * 1.7 - i * .08 : -1;
+          if (k <= 0 || k >= 1) { FIRE[i].setAttribute('rx', 0); FIRE[i].setAttribute('ry', 0); continue; }
+          var r = Math.sin(k * Math.PI) * (7.5 + (i % 3) * 2.6);
+          FIRE[i].setAttribute('cx', (mx - k * 34 + Math.sin(i * 2.7 + T * 9) * 2.5).toFixed(1)); FIRE[i].setAttribute('cy', (my + k * 10 + Math.sin(k * 8 + i) * 3.5).toFixed(1));
+          FIRE[i].setAttribute('rx', (r * 1.3).toFixed(2)); FIRE[i].setAttribute('ry', r.toFixed(2)); }
+      }
     }};
   }
   /* ---------- VARIANT E — Trogdor flies to the wizard (contact) — black stage + tracking spotlight ---------- */
@@ -1008,18 +1324,204 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     }};
   }
 
+  /* ---------- VARIANT D — draw (L28; Joe, 2 Dec: 'line drawing of the scene, then fill in with black, each item 1 by 1, then add in the bg glow and a
+     second of animated movement before the page moves on ... going left to right'). The page's little scene is drawn in gold lines by a sparkle (the ground
+     first, then left to right), each item fills black as its outline closes (the far scenery a lighter backlit shade, the cast keep a thin glowing rim), the
+     glow comes up, the cast play out their beat for about 3 s, and the page irises open. All 41 shapes are one cached file (jj-loader-shapes.json, ChatGPT's
+     silhouettes traced to curves): no pictures load. A page seen earlier in this visit plays a quicker version. ---------- */
+  var DRAW_SHOWS = (function () {
+    function e(t) { t = Math.max(0, Math.min(1, t)); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function cl(v) { return Math.max(0, Math.min(1, v)); }
+    var G = ['scenery', 3, 300, 486, 1.75, 0, 1];
+    return {
+      storytime: { glow: ['#ffd27a', '#ff7a2a', '#5a1410'], line: 'Lighting the castle torches...',
+        set: [['scenery', 6, 300, 165, .34, 0, .55], ['scenery', 0, 95, 440, .5, 0, .5], ['scenery', 1, 530, 442, .42, 0, .55], G],
+        cast: function (t) { var fire = t > 1.6, dx = 440 - Math.min(t, 1.6) * 18;
+          return [['storytime', t < 1.6 ? [0, 1, 0][Math.floor(t * 1.8) % 3] : 2, 205 + (t > 1.6 ? e((t - 1.6) / .4) * 14 : 0), 432, .78, 0],
+                  ['storytime', fire ? 5 : 3 + Math.floor(t * 6) % 2, fire ? dx - 58 : dx, 260 + Math.sin(t * 2.4) * 12, .62, 1]]; } },
+      intro: { glow: ['#ffc6f6', '#d03fe0', '#2a0a4a'], line: 'Please keep the sound on, this is an audio journey...', beam: true,
+        set: [['scenery', 5, 105, 442, .48, 0, .5], ['scenery', 2, 520, 442, .42, 0, .55], G],
+        cast: function (t) { var k = cl((t - .4) / 2.1);
+          return [['intro', 0, 300, 172 + Math.sin(t * 2.2) * 5, .55, 0],
+                  ['intro', k > 0 ? 4 : 3, 300, 432 - e(k) * 252, .42 * (1 - k * .45), 0, k > .9 ? 1 - (k - .9) * 10 : 1, k > 0 ? Math.sin(t * 5) * 6 : 0],
+                  ['intro', t > 2.2 ? 2 : [1, 2][Math.floor(t * 2) % 2], 455, 428 + Math.sin(t * 3) * 4, .48, 0]]; } },
+      storytime2: { glow: ['#d8fbff', '#4fe3ff', '#0b2a6a'], line: 'Opening the portal...',
+        set: [['scenery', 1, 90, 442, .4, 0, .5], G],
+        cast: function (t) { var lunge = t > 1.9;
+          return [['storytime-2', 3, 440, 360, .8, 0, 1, t * 70], ['storytime-2', t < 1 ? 0 : lunge ? 2 : 1, 195 + (lunge ? e((t - 1.9) / .5) * 45 : 0), 432, .7, 0]]; } },
+      mystory: { glow: ['#fff0b8', '#ffc531', '#5a2c08'], line: 'Dusting off the old photos...',
+        set: [['scenery', 5, 500, 442, .55, 0, .55], ['scenery', 6, 140, 170, .3, 0, .55], G],
+        cast: function (t) { var s = t < .9 ? 0 : t < 1.9 ? 1 : 2;
+          return [['my-story', s, s === 0 ? 150 + t * 50 : s === 1 ? 200 + (t - .9) * 110 : 300, 432 + (s === 1 ? -Math.abs(Math.sin(t * 9)) * 6 : 0), s === 0 ? .42 : s === 1 ? .66 : .74, 0]]; } },
+      contact: { glow: ['#ffb0f0', '#b04cff', '#140c2e'], line: 'The wizard is expecting you...',
+        set: [['scenery', 6, 140, 165, .32, 0, .55], ['scenery', 4, 495, 442, .66, 0, .5], G],
+        cast: function (t) { var a = .6 + t * 1.1;
+          return [['contact', t > 1.5 ? 1 : 0, 215, 432 + Math.sin(t * 2.4) * 3, .78, 0],
+                  ['contact', 2 + Math.floor(t * 5) % 2, 340 + Math.cos(a) * 105, 215 + Math.sin(a) * 40, .36, Math.sin(a) > 0 ? 1 : 0]]; } },
+      credits: { glow: ['#ffe39a', '#7a4fd0', '#120a30'], line: 'Rolling the credits...',
+        set: [['scenery', 1, 85, 442, .4, 0, .5], ['scenery', 2, 520, 442, .38, 0, .5], G],
+        cast: function (t) { var k = t % 1.4, jump = t > .2 && k > .8, out = [['credits', jump ? 3 : [0, 1, 2][Math.floor(t * 9) % 3], 240, 432 - (jump ? Math.sin((k - .8) / .6 * Math.PI) * 80 : 0), .6, 0]];
+          for (var i = 0; i < 3; i++) out.push(['credits', i === 2 ? 5 : 4, 560 - ((t * 120 + i * 120) % 420), 300 - (i === 2 ? 14 : 0), .2, 0]); return out; } },
+      work: { glow: ['#cfe6ff', '#5aa8ff', '#0b1636'], line: 'Polishing the projects...',
+        set: [G],
+        cast: function (t) { var out = [['work', 0, 300, 432, .82, 0]]; for (var i = 0; i < 3; i++) { var a = t * 2.4 + i * 2.094; out.push(['work', 1 + i, 300 + Math.cos(a) * 110, 205 - Math.abs(Math.sin(a)) * 70, .5, 0, 1, a * 30]); } return out; } },
+      artbasel: { glow: ['#fff4d6', '#e8b45a', '#3a1f10'], line: 'Hanging the paintings...',
+        set: [['case-artbasel', 4, 105, 442, 0.61, 0, .55], ['case-artbasel', 2, 455, 442, 0.71, 0, .7], G],
+        cast: function (t) { var k = e(cl(t / 2.2));   /* Joe paints; a visitor wanders in and stops to admire the frame */
+          return [['case-artbasel', 0, 235, 432 + Math.sin(t * 3) * 1.5, 0.83, 0, 1, t > .3 ? Math.sin(t * 6) * 1.2 : 0], ['case-artbasel', 3, 600 - k * 80, 432 - (k < 1 ? Math.abs(Math.sin(t * 7)) * 3 : 0), 0.73, 0]]; } },
+      bbctv: { glow: ['#d6ecff', '#3a8bff', '#0a1440'], line: 'Warming up the telly...',
+        set: [['case-bbc-tv', 4, 545, 442, 0.59, 0, .55], ['case-bbc-tv', 0, 135, 442, 0.71, 0, 1], G],
+        cast: function (t) { return [['case-bbc-tv', 2, 315, 432, 0.71, 0, 1, t > 1.4 ? Math.sin((t - 1.4) * 8) * 1.5 : 0], ['case-bbc-tv', 3, 470, 432 - Math.abs(Math.sin(t * 2.6)) * 4, 0.83, 0]]; } },
+      bbcmobile: { glow: ['#ffe0f4', '#ff4fa8', '#2a0a30'], line: 'Charging the phones...',
+        set: [['case-bbc-mobile', 3, 95, 442, 0.73, 0, .55], ['case-bbc-mobile', 4, 525, 442, 0.85, 0, .5], G],
+        cast: function (t) { var k = e(cl(t / 2)), up = t > 2.1;   /* Joe walks in on his phone, then holds the big phone up */
+          return [['case-bbc-mobile', up ? 1 : 0, 150 + k * 110, 432 - (up ? 0 : Math.abs(Math.sin(t * 7)) * 4), .68, 0], ['case-bbc-mobile', 2, 420, 432, 0.71, 0]]; } },
+      journey: { glow: ['#ffb38a', '#c4508a', '#1a1040'], line: 'Packing for the journey...',
+        set: [['scenery', 5, 95, 442, .5, 0, .55], ['scenery', 0, 505, 442, .58, 0, .55], G],
+        cast: function (t) { return [['credits', [0, 1, 2][Math.floor(t * 8) % 3], 170 + e(cl(t / 2.6)) * 230, 432, .48, 0]]; } }
+    };
+  })();
+  /* which scene a page gets: by the loader it used to ask for, so no page code has to change */
+  function drawShowFor(opts) {
+    if (/[?&]ld=old\b/.test(location.search)) return null;             // ?ld=old: the previous loaders, for comparison
+    var v = opts.variant || 'journey', t = (opts.title || '') + ' ' + (opts.msg1 || '');
+    if (v === 'draw') return DRAW_SHOWS[opts.show] ? opts.show : 'journey';
+    if (v === 'evolution' || v === 'puppet' || v === 'shadow') return null;   // the "To be continued" evolution between the tale and My Story stays as it is
+    var cs = (location.pathname.match(/\/case-studies\/([^\/?#]+)/) || [])[1];   /* each case study gets its own scene */
+    if (cs) return /basel/.test(cs) ? 'artbasel' : /ctv|tv/.test(cs) ? 'bbctv' : /mobile/.test(cs) ? 'bbcmobile' : 'work';
+    if (v === 'precam') return 'intro';
+    if (v === 'trogdor') return /credits=1/.test(location.search) ? 'credits' : 'contact';
+    if (v === 'juggle') return 'work';
+    if (v === 'float') return opts.swirl ? 'storytime2' : (/my story/i.test(t) || location.hash === '#my-story' ? 'mystory' : 'storytime');
+    if (v === 'portal' || v === 'fight') return 'storytime';
+    if (v === 'pill') return opts.show === 'mystory' || /my story/i.test(t) ? 'mystory' : 'storytime';
+    return 'journey';
+  }
+  var drawShapes = null;
+  function loadDrawShapes() {
+    if (!drawShapes) drawShapes = fetch(LOADER_BASE + 'jj-loader-shapes.json').then(function (r) { return r.json(); }).catch(function () { return null; });
+    return drawShapes;
+  }
+  function Draw(opts) {
+    var P = DRAW_SHOWS[opts.show] || DRAW_SHOWS.journey, NSV = 'http://www.w3.org/2000/svg';
+    var seen = false; try { var sk = 'jjDrawSeen'; seen = (sessionStorage.getItem(sk) || '').split(',').indexOf(opts.show) >= 0; if (!seen) sessionStorage.setItem(sk, (sessionStorage.getItem(sk) || '') + ',' + opts.show); } catch (e) {}
+    var DRAW_T = seen ? 1.4 : 2.6, PLAY_T = seen ? 1.6 : 3;               /* a page seen earlier this visit: the quick version */
+    if (!document.getElementById('jjdw-style')) { var st = document.createElement('style'); st.id = 'jjdw-style'; st.textContent =
+      '#jjld .jjdw{position:absolute;inset:0;background:#000;}' +
+      '#jjld .jjdw-c{position:absolute;left:50%;top:44%;width:min(74vmin,640px);aspect-ratio:1;transform:translate(-50%,-50%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 46%,rgba(0,0,0,.6) 56%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 46%,rgba(0,0,0,.6) 56%,transparent 70%);}' +
+      '#jjld .jjdw-c svg{position:absolute;inset:0;width:100%;height:100%;}' +
+      '#jjld .jjdw-f{position:absolute;left:50%;top:calc(44% + min(74vmin,640px) * .36);transform:translateX(-50%);width:min(34vmin,300px);text-align:center;color:#fff;transition:opacity .4s;}' +
+      '#jjld .jjdw-l{font-size:min(2.6vmin,20px);margin-bottom:1.6vmin;opacity:.9;white-space:nowrap;}' +
+      '#jjld .jjdw-t{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.12);}' +
+      '#jjld .jjdw-t i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:#ff00f5;box-shadow:0 0 10px rgba(255,0,245,.6);}' +
+      '#jjld .jjdw-t i::after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;border-radius:50%;background:#ff00f5;transform:translateY(-50%);box-shadow:0 0 12px rgba(255,0,245,.8);}' +
+      '#jjld .jjdw-p{margin-top:1.2vmin;font-size:min(2.2vmin,17px);opacity:.85;font-variant-numeric:tabular-nums;}' +
+      '#jjld .jjdw-h{margin-top:1vmin;font-size:min(1.9vmin,14px);opacity:.6;white-space:nowrap;}' +
+      '#jjld.jjdw-done .jjdw-f{opacity:0;}';
+      document.head.appendChild(st); }
+    var el = mount('<div class="jjdw"><div class="jjdw-c"><svg viewBox="0 0 600 600"></svg></div><div class="jjdw-f"><div class="jjdw-l"></div><div class="jjdw-t"><i></i></div><div class="jjdw-p">0%</div>' + (opts.msg1 ? '<div class="jjdw-h"></div>' : '') + '</div></div>');
+    el.querySelector('.jjdw-l').textContent = opts.line || P.line; if (opts.msg1) el.querySelector('.jjdw-h').textContent = opts.msg1;
+    var sv = el.querySelector('.jjdw-c svg'), barI = el.querySelector('.jjdw-t i'), pctEl = el.querySelector('.jjdw-p'), SH = null, S = null;
+    function mk(tag, at, parent) { var n = document.createElementNS(NSV, tag); for (var k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; }
+    function ease(t) { t = Math.max(0, Math.min(1, t)); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function clamp(v) { return Math.max(0, Math.min(1, v)); }
+    function place(path, sheet, i, x, y, s, flip, rot) {
+      var Q = SH[sheet][i]; path.setAttribute('d', Q.d);
+      var w = Q.w * s, h = Q.h * s, tx = flip ? x + w / 2 : x - w / 2, ty = y - h, sx = flip ? -s : s, cx = x, cy = y - h / 2, r = rot || 0;
+      path.setAttribute('transform', (r ? 'rotate(' + r + ' ' + cx + ' ' + cy + ') ' : '') + 'translate(' + tx + ' ' + ty + ') scale(' + sx + ' ' + s + ')');
+      path._m = { tx: tx, ty: ty, sx: sx, sy: s, r: r * Math.PI / 180, cx: cx, cy: cy, left: Math.min(tx, tx + Q.w * sx) };
+    }
+    function toStage(path, q) { var m = path._m, x = m.tx + q.x * m.sx, y = m.ty + q.y * m.sy; if (m.r) { var dx = x - m.cx, dy = y - m.cy, c = Math.cos(m.r), sn = Math.sin(m.r); x = m.cx + dx * c - dy * sn; y = m.cy + dx * sn + dy * c; } return { x: x, y: y }; }
+    function build() {
+      var d = mk('defs', {}, sv), gr = mk('radialGradient', { id: 'jjdwgl', cx: '50%', cy: '58%', r: '55%' }, d);
+      mk('stop', { offset: '0', 'stop-color': P.glow[0] }, gr); mk('stop', { offset: '.45', 'stop-color': P.glow[1] }, gr); mk('stop', { offset: '1', 'stop-color': P.glow[2] }, gr);
+      var bl = mk('radialGradient', { id: 'jjdwbl', cx: '50%', cy: '55%', r: '50%' }, d); mk('stop', { offset: '0', 'stop-color': '#fff', 'stop-opacity': .9 }, bl); mk('stop', { offset: '1', 'stop-color': P.glow[0], 'stop-opacity': 0 }, bl);
+      mk('filter', { id: 'jjdwspk', x: '-200%', y: '-200%', width: '500%', height: '500%' }, d).innerHTML = '<feGaussianBlur stdDeviation="3"/>';
+      mk('rect', { width: 600, height: 600, fill: '#0b0a14' }, sv);
+      var glow = mk('rect', { width: 600, height: 600, fill: 'url(#jjdwgl)', opacity: .16 }, sv);
+      var bloom = mk('rect', { width: 600, height: 600, fill: 'url(#jjdwbl)', opacity: 0 }, sv), stars = mk('g', { opacity: 0 }, sv);
+      for (var si = 0; si < 14; si++) { var a0 = Math.random() * 6.283, r0 = 120 + Math.random() * 140, sc = mk('circle', { cx: 300 + Math.cos(a0) * r0, cy: 190 + Math.sin(a0) * r0 * .6, r: .8 + Math.random() * 1.4, fill: '#fff' }, stars);
+        if (sc.animate) sc.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 700 + Math.random() * 900, iterations: Infinity, direction: 'alternate', delay: Math.random() * 600 }); }
+      var beam = P.beam ? mk('path', { d: 'M282 196 L318 196 L380 440 L220 440 Z', fill: '#fff6c8', opacity: 0 }, sv) : null;
+      var G = mk('g', {}, sv), trail = mk('g', {}, sv), items = [], cast = [], cast0 = P.cast(0, 0);
+      P.set.forEach(function (s) { var p = mk('path', { fill: '#000', 'fill-opacity': 0 }, G); place(p, s[0], s[1], s[2], s[3], s[4], s[5]); p._far = s[6] < 1 ? s[6] : 1; if (s[0] === 'scenery' && s[1] === 3) { p._ground = true; p._base = s[3]; } items.push(p); });
+      cast0.forEach(function (c) { var p = mk('path', { fill: '#000', 'fill-opacity': 0 }, G); place(p, c[0], c[1], c[2], c[3], c[4], c[5], c[7]); p._far = 1; p._cast = true; cast.push(p); items.push(p); });
+      items.sort(function (a, b) { return (b._ground ? 1 : 0) - (a._ground ? 1 : 0) || a._m.left - b._m.left; });   // the ground first, then left to right
+      items.forEach(function (p) { G.appendChild(p); if (p._ground) p._under = mk('rect', { x: -20, y: p._base - 3, width: 640, height: 640 - p._base, fill: '#000', opacity: 0 }, G); });
+      var route = [], total = 0, prevEnd = null;
+      items.forEach(function (p) {
+        var L = p.getTotalLength(), stp = toStage(p, p.getPointAtLength(0));
+        p.setAttribute('stroke', '#ffe7a8'); p.setAttribute('stroke-width', 2); p.setAttribute('vector-effect', 'non-scaling-stroke'); p.setAttribute('stroke-linejoin', 'round'); p.setAttribute('stroke-linecap', 'round');
+        p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+        if (prevEnd) { var gl = Math.hypot(stp.x - prevEnd.x, stp.y - prevEnd.y) * .6; route.push({ glide: true, a: prevEnd, b: stp, len: gl }); total += gl; }
+        route.push({ p: p, L: L, off: L, done: false, len: L * Math.abs(p._m.sx) }); total += L * Math.abs(p._m.sx);
+        prevEnd = toStage(p, p.getPointAtLength(L));
+      });
+      var spark2 = mk('circle', { r: 9, fill: '#4fe3ff', opacity: .8, filter: 'url(#jjdwspk)' }, sv), spark = mk('circle', { r: 3.2, fill: '#fff' }, sv);
+      S = { glow: glow, bloom: bloom, stars: stars, beam: beam, trail: trail, cast: cast, cast0: cast0, route: route, total: total, spark: spark, spark2: spark2, dustT: 0 };
+    }
+    function fillIn(it) {
+      var o = it._ground ? { duration: 160, easing: 'ease-out', fill: 'forwards' } : { duration: 560, delay: 320, easing: 'ease-out', fill: 'forwards' };
+      if (!it.animate) { it.setAttribute('fill-opacity', it._far); it.setAttribute('stroke-opacity', 0); if (it._under) it._under.setAttribute('opacity', 1); return; }
+      it.animate([{ fillOpacity: 0 }, { fillOpacity: it._far }], o);
+      it.animate([{ stroke: '#ffe7a8', strokeOpacity: 1 }, { stroke: it._cast ? P.glow[0] : '#000', strokeOpacity: it._cast ? .75 : 0 }], o);
+      if (it._under) it._under.animate([{ opacity: 0 }, { opacity: 1 }], o);
+    }
+    function dot(x, y, r, fill, keys, dur) { var c = mk('circle', { cx: x, cy: y, r: r, fill: fill }, S.trail); if (c.animate) c.animate(keys, { duration: dur, easing: 'ease-out' }).onfinish = function () { c.remove(); }; else setTimeout(function () { c.remove(); }, dur); }
+    loadDrawShapes().then(function (j) { SH = j; if (SH && el.isConnected) { try { build(); } catch (e) { SH = null; } } });
+    var q = 0, last = 0, playT = 0, played = !1, endT = 0;
+    return { el: el, joe: null,
+      busy: function () { return SH ? !played : false; },            // hold the hand-over until the drawing and the play are done (no shapes: no hold)
+      render: function (p) {
+        var now = performance.now(), dt = last ? Math.min(.1, (now - last) / 1000) : 0; last = now;
+        if (!S) { barI.style.width = (p * 100) + '%'; pctEl.textContent = Math.round(p * 100) + '%'; return; }
+        q = Math.min(p, q + dt / DRAW_T * (p - q > .3 ? 1.6 : 1));     /* an even pace, whatever the download does */
+        var drawQ = clamp(q / .9), glowQ = clamp((q - .88) / .12), dist = drawQ * S.total, acc = 0, pt = null;
+        S.route.forEach(function (r) {
+          var a = Math.max(0, Math.min(r.len, dist - acc));
+          if (r.glide) { if (!pt && dist > acc && dist - acc < r.len) { var f = ease(a / r.len); pt = { x: r.a.x + (r.b.x - r.a.x) * f, y: r.a.y + (r.b.y - r.a.y) * f }; } }
+          else { var L = r.L, aa = a / Math.abs(r.p._m.sx), off = L - aa; if (off !== r.off) { r.off = off; r.p.style.strokeDashoffset = off; }
+            if (!r.done && aa >= L - .5) { r.done = true; fillIn(r.p); }
+            if (!pt && aa > 0 && aa < L - .5) pt = toStage(r.p, r.p.getPointAtLength(aa)); }
+          acc += r.len;
+        });
+        if (pt) { S.spark.setAttribute('cx', pt.x); S.spark.setAttribute('cy', pt.y); S.spark2.setAttribute('cx', pt.x); S.spark2.setAttribute('cy', pt.y);
+          if (Math.random() < .45) dot(pt.x, pt.y, 1 + Math.random() * 1.4, Math.random() < .5 ? '#ffc531' : '#fff', [{ transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(' + (Math.random() * 10 - 5) + 'px,' + (4 + Math.random() * 8) + 'px)', opacity: 0 }], 650); }
+        S.spark.style.opacity = S.spark2.style.opacity = drawQ > 0 && drawQ < 1 ? 1 : 0;
+        S.glow.setAttribute('opacity', .16 + ease(glowQ) * .84); if (S.beam) S.beam.setAttribute('opacity', glowQ * (.22 + Math.sin(now / 140) * .05));
+        barI.style.width = (q * 100) + '%'; pctEl.textContent = Math.round(q * 100) + '%';
+        if (q >= 1) {
+          if (!playT) { playT = now; el.classList.add('jjdw-done');
+            if (S.bloom.animate) S.bloom.animate([{ opacity: 0 }, { opacity: .55 }, { opacity: 0 }], { duration: 1100, easing: 'ease-out' });
+            if (S.stars.animate) S.stars.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, fill: 'forwards' }); else S.stars.setAttribute('opacity', 1); }
+          if (now - S.dustT > 110) { S.dustT = now; dot(120 + Math.random() * 360, 440, .8 + Math.random() * 1.6, Math.random() < .6 ? '#ffd76a' : '#fff', [{ transform: 'translate(0,0)', opacity: 0 }, { opacity: .9, offset: .2 }, { transform: 'translate(' + (Math.random() * 30 - 15) + 'px,' + (-150 - Math.random() * 120) + 'px)', opacity: 0 }], 2400 + Math.random() * 900); }
+          var tp = (now - playT) / 1000, mix = ease(tp / .6);
+          P.cast(tp, 1).forEach(function (c, i) { var p0 = S.cast0[i] || c, x = p0[2] + (c[2] - p0[2]) * mix, y = p0[3] + (c[3] - p0[3]) * mix, rr = (p0[7] || 0) + ((c[7] || 0) - (p0[7] || 0)) * mix;
+            if (S.cast[i]) { place(S.cast[i], c[0], mix > .15 ? c[1] : p0[1], x, y, c[4], c[5], rr); S.cast[i].setAttribute('opacity', c[6] == null ? 1 : c[6]); } });
+          if (tp > PLAY_T) played = true;
+        }
+      } };
+  }
+
   JJ.start = function (opts) {
-    opts = opts || {}; mount.title = opts.variant === 'pill' ? '' : (opts.title || '');   // the pill's title is part of its art
+    opts = opts || {};
+    var dShow = drawShowFor(opts);   /* L28: every page load now gets the draw loader (its scene picked from the loader the page asked for); ?ld=old shows the previous ones */
+    if (dShow) { opts = Object.assign({}, opts, { variant: 'draw', show: dShow, frames: [], fillFrames: [], stages: [], stagesGrey: [], stagesB: [], bg: null, grass: null, body: null, eye: null, img: null, clip: null }); loadDrawShapes(); }
+    mount.title = opts.variant === 'pill' || opts.variant === 'puppet' || opts.variant === 'shadow' || opts.variant === 'draw' ? '' : (opts.title || '');   // the pill's title is part of its art
     var prev = document.getElementById('jjld');                  // starting anew replaces a running loader
     if (prev) prev.remove();                                     // (its rAF loop exits via the isConnected check)
     var frames = (opts.frames || []).filter(Boolean);
     frames.concat(opts.fillFrames || [], opts.stages || [], opts.stagesGrey || [], opts.stagesB || []).forEach(function (u) {   // preload + decode all art up front
       var im = new Image(); im.src = u; if (im.decode) im.decode().catch(function () {});
     });
-    var scene = (opts.variant === 'pill' ? Pill(opts)
+    var scene = (opts.variant === 'draw' ? Draw(opts)
+      : opts.variant === 'pill' ? Pill(opts)
       : opts.variant === 'juggle' ? Juggle(opts)
       : opts.variant === 'fight' ? Fight(opts)
       : opts.variant === 'portal' ? Portal(opts)
+      : opts.variant === 'float' ? Float(opts)
+      : opts.variant === 'puppet' ? Puppet(opts)
+      : opts.variant === 'shadow' ? Shadow(opts)
       : opts.variant === 'trogdor' ? Trogdor(opts)
       : opts.variant === 'evolution' ? Evolution(opts)
       : opts.variant === 'precam' ? Precam(opts)
@@ -1027,6 +1529,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     /* pitch black first: the loader's own art (grass, moon, first figures) is given a beat to land, then the whole
        stage eases in and the clock starts — no half-drawn ground, and every page begins from the same black */
     scene.el.style.opacity = '1';
+    var QK = opts.variant === 'float', cur0 = scene.el.querySelector('.jjld-curtain'); if (QK && cur0) cur0.style.transitionDuration = '.4s';   /* L25: the float loader opens and closes in about half the time (it is a progress bar first) */
     var playing = false;                                           // the clock does not start until the curtain is fully up
     (function easeIn() {
       /* Gate on the art the FIRST frame needs — the ground and the figure — not on every
@@ -1040,7 +1543,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         if (done) return; done = true;
         try { scene.render(0); } catch (e) {}                      // draw the opening frame BEHIND the curtain, so nothing pops in mid-fade
         scene.el.classList.add('revealed');
-        setTimeout(function () { playing = true; startT = performance.now(); }, 760);   // .72s curtain + a beat, then the animation begins
+        setTimeout(function () { playing = true; startT = performance.now(); }, QK ? 300 : 760);   // .72s curtain + a beat, then the animation begins
       }
       if (!left) return setTimeout(go, 120);
       urls.forEach(function (u) {
@@ -1074,7 +1577,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         if (scene.setFrame) scene.setFrame(fi);
         else if (scene.joe && scene.joe.tagName && scene.joe.tagName.toLowerCase() === 'image') scene.joe.setAttribute('href', frames[fi]);
       }
-      var ready = downloaded && decoded && shown > 0.995 && (now - startT) >= minTime;
+      var ready = downloaded && decoded && shown > 0.995 && (now - startT) >= minTime && !(scene.busy && scene.busy());   // L28: the draw loader holds until its drawing and play are done
       if (ready && !revealed) { revealed = true; finish(); return; }
       requestAnimationFrame(loop);
     })(startT);
@@ -1085,13 +1588,17 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
          Firing onReady during the fade meant the page's curtains were already half open
          by the time the loader had gone. */
       scene.el.classList.add('to-black');
+      if ((opts.variant === 'puppet' || opts.variant === 'shadow' || opts.variant === 'draw') && window.jjWipe) {   /* L26: black, then the page irises open from the middle (the loader leaves under a black layer, so the swap is still invisible) */
+        setTimeout(function () { window.jjWipe.cover(); if (scene.el.parentNode) scene.el.remove(); if (typeof opts.onReady === 'function') opts.onReady(); setTimeout(function () { window.jjWipe.open(opts.irisAt || {}); }, 120); }, 760);
+        return;
+      }
       setTimeout(function () {
-        scene.el.style.transition = 'opacity .45s ease'; scene.el.classList.add('hide');
+        scene.el.style.transition = 'opacity ' + (QK ? '.3s' : '.45s') + ' ease'; scene.el.classList.add('hide');
         setTimeout(function () {
           if (scene.el.parentNode) scene.el.remove();
           if (typeof opts.onReady === 'function') opts.onReady();
-        }, 470);
-      }, 720);
+        }, QK ? 320 : 470);
+      }, QK ? 420 : 720);
     }
     var safety = setTimeout(function () { target = 1; downloaded = true; decoded = true; }, opts.maxWait || 15000);
     function onProgress(p) { target = Math.max(target, p); }
@@ -1100,4 +1607,35 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     else measure(opts.assets, onProgress, onDownloaded);
     JJ.setProgress = function (p) { target = Math.max(target, Math.min(1, p)); };
   };
+})();
+
+/* L26: jjWipe, the Star Wars wipes (Joe, 1 Dec). One fixed black layer with a feathered mask, redrawn only while a wipe runs (about 0.7 s), then gone.
+   jjWipe.close(o, cb): the black closes over the page, an iris onto o.x/o.y (default the middle) or a side wipe if o.dir is 'left' or 'right'.
+   jjWipe.open(o, cb):  the reverse, black to page.   jjWipe.cover(): full black at once.   jjWipe.go(url, o): close, then go to url. */
+(function () {
+  if (window.jjWipe) return;
+  var BG = '#000';
+  function layer() { var d = document.getElementById('jj-wipe'); if (!d) { d = document.createElement('div'); d.id = 'jj-wipe'; d.style.cssText = 'position:fixed;inset:0;z-index:2147483600;background:' + BG + ';pointer-events:none;'; document.body.appendChild(d); } return d; }
+  function mask(d, m) { d.style.webkitMaskImage = m; d.style.maskImage = m; }
+  function run(o, closing, cb) {
+    o = o || {}; var d = layer(), W = innerWidth, H = innerHeight, x = o.x != null ? o.x : W / 2, y = o.y != null ? o.y : H / 2, F = 70;
+    var R = Math.sqrt(Math.pow(Math.max(x, W - x), 2) + Math.pow(Math.max(y, H - y), 2)) + F, dur = o.dur || (closing ? 650 : 800), t0 = performance.now();
+    d.style.pointerEvents = 'auto'; d.style.display = '';
+    var ease = function (k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+    (function f(now) {
+      var k = Math.min(1, (now - t0) / dur), v = closing ? 1 - ease(k) : ease(k);   /* v = how much of the page shows */
+      if (o.dir) { var pc = v * 116 - 8; mask(d, 'linear-gradient(' + (o.dir === 'left' ? 'to right' : 'to left') + ',transparent ' + (pc - 8).toFixed(2) + '%,#000 ' + (pc + 8).toFixed(2) + '%)'); }
+      else { var r = v * R; mask(d, 'radial-gradient(circle at ' + x.toFixed(0) + 'px ' + y.toFixed(0) + 'px,transparent ' + Math.max(0, r - F).toFixed(1) + 'px,#000 ' + r.toFixed(1) + 'px)'); }
+      if (k < 1) return requestAnimationFrame(f);
+      if (closing) mask(d, 'none'); else d.remove();
+      if (cb) cb();
+    })(t0);
+  }
+  window.jjWipe = {
+    close: function (o, cb) { run(o, true, cb); },
+    open: function (o, cb) { run(o, false, cb); },
+    cover: function () { var d = layer(); mask(d, 'none'); d.style.pointerEvents = 'auto'; },
+    go: function (url, o) { try { sessionStorage.setItem('jj-wipe', '1'); } catch (e) {} run(o, true, function () { location.href = url; }); }
+  };
+  addEventListener('pageshow', function (e) { if (e.persisted) { var d = document.getElementById('jj-wipe'); if (d) d.remove(); } });   /* back to a page left by a wipe: lift its black */
 })();

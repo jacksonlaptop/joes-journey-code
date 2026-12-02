@@ -4,7 +4,7 @@ function jjQL() { var Q = window.jjQuality; return Q ? Q.level : ((window.jjLite
    same as the site's other scripts — githack refreshes without any purge step)
 
    IN WEBFLOW (Contact page → Page Settings → Before </body> tag) add ONLY:
-     <script src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/contact.js"></script>
+     <script src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/contact.js"></script>
 
    TO UPDATE: edit this file → re-upload contact.js (+ any changed assets) to the
    repo. githack picks up the new commit within ~minutes — no purge needed.
@@ -16,7 +16,7 @@ function jjQL() { var Q = window.jjQuality; return Q ? Q.level : ((window.jjLite
 (function () {
   /* Build marker — to confirm the browser is running the latest file, open the console and look for this
      line (or type window.JJ_CONTACT_BUILD). If it's missing/old, you're on a cached copy → bump ?v in Webflow. */
-  window.JJ_CONTACT_BUILD = 'r13 · the four picture levels (q-1107): waves at 1x and still moon glows in Lite, the book stops at the credits, the hidden dragon and a paused board write nothing · r12 · credits rewards and Level 6 mixed-theme step';
+  window.JJ_CONTACT_BUILD = 'r14 · contact orbs usable at once (UX H5): they arrive with the wipe, the intro plays around them, return visits skip to the settled scene, a gentle float in place instead of the orbit · r13 · the four picture levels (q-1107): waves at 1x and still moon glows in Lite, the book stops at the credits, the hidden dragon and a paused board write nothing · r12 · credits rewards and Level 6 mixed-theme step';
   try { console.log('%c[JJ] contact.js build: ' + window.JJ_CONTACT_BUILD, 'color:#FF00F5;font-weight:bold'); } catch (e) {}
   /* ---- 1. styles: uses the site's OWN Webflow brand fonts (already served) ---- */
   var CSS = `
@@ -89,7 +89,7 @@ html.jj-lite .jj-deco.jj-gm{animation:none!important;filter:drop-shadow(0 0 14px
 .jj-head{position:relative;--r:100%;font-family:'Joes Journey Headline',sans-serif;color:#fff;-webkit-text-stroke:1px rgba(0,0,0,.35);paint-order:stroke fill;text-shadow:0 2px 10px rgba(0,0,0,.5);clip-path:inset(0 var(--r) 0 0);}
 .jj-head .jj-char{display:inline-block;will-change:transform,opacity;}
 #jj-dragon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:155px;pointer-events:none;}
-#jj-dragon .jj-dragon-sprite{width:100%;height:100%;background-image:url('https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/dragon-sprite.webp');background-repeat:no-repeat;background-size:900% 800%;}
+#jj-dragon .jj-dragon-sprite{width:100%;height:100%;background-image:url('https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-sprite.webp');background-repeat:no-repeat;background-size:900% 800%;}
 /* hide the Webflow "Back to Contact" button (.next-section-button.back) everywhere EXCEPT inside the credits game (where setupCredits adds .jj-credits-on to <html>) */
 html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-events:none !important;}`;
 
@@ -100,7 +100,7 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
 
   /* Lottie player for the animated storybook (page-turn). Loaded up front so it's
      ready by the time the story scene fades in (~8s). */
-  var BOOK_URL = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/book.json?v=3';  // ?v bumps to dodge stale CDN/browser cache when book.json content changes
+  var BOOK_URL = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/book.json?v=3';  // ?v bumps to dodge stale CDN/browser cache when book.json content changes
   if (!window.lottie) {
     var ls = document.createElement('script');
     ls.src = 'https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js';
@@ -230,8 +230,8 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
   <div id="jj-dark"></div>
   <div id="jj-stars"></div>
   <div id="jj-story"></div>
-  <img id="jj-philosopher" src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/wizard-normal.webp" alt="" data-cursor="hover">
-  <img id="jj-rest-dragon" src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/dragon-rest.webp" alt="" data-cursor="hover">
+  <img id="jj-philosopher" src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/wizard-normal.webp" alt="" data-cursor="hover">
+  <img id="jj-rest-dragon" src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-rest.webp" alt="" data-cursor="hover">
   <div id="jj-contacts"></div>
   <div id="jj-caption"></div>
   <img id="jj-spacebar" src="https://cdn.prod.website-files.com/6a19b8f4191d4fbca532591e/6a32c43b02d23ed8f42fb5a6_Space%20bar.svg" alt="Press Space" data-cursor="hover">
@@ -391,10 +391,10 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
   };
   // home positions sit on a shared ellipse (even 72° apart) so the slow orbit never overlaps.
   // ORBIT center/radii (percent of viewport) — keep in sync with startContactOrbit.
-  var ORB = { cx:48, cy:43, rx:33, ry:26 };
+  var ORB = { cx:48, cy:46, rx:33, ry:28 };   // r14: a touch lower and taller (was cy 43, ry 26) so the intro headline runs between the rows, not through the Mail and CV labels
   var ANG = { linkedin:270, credits:342, cv:54, mail:126, phone:198 };   // degrees, evenly spaced
   function ellipsePos(deg){ var r = deg * Math.PI / 180; return { x: ORB.cx + ORB.rx * Math.cos(r), y: ORB.cy + ORB.ry * Math.sin(r) }; }
-  var ICN = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';            // cropped contact icons (no padding, art to the edge)
+  var ICN = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';            // cropped contact icons (no padding, art to the edge)
   var CONTACTS = [
     { key:'phone',    label:'Phone',    dgap:0,   def:ICN+'icon-phone.webp',    fill:ICN+'icon-phone-fill.webp',    detail:'+44 7565 040886',                       act:'copy', copy:'+447565040886' },
     { key:'linkedin', label:'LinkedIn', dgap:0,   def:ICN+'icon-linkedin.webp', fill:ICN+'icon-linkedin-fill.webp', detail:'www.linkedin.com/in/joseph-jackson-ui/', act:'open', href:'https://www.linkedin.com/in/joseph-jackson-ui/' },
@@ -498,19 +498,15 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
     });
     btn._floaters = null; btn._floaterTweens = null;
   }
-  /* gentle bob + a verrry slow EVEN orbit around a shared ellipse → they never overlap */
+  /* r14 (UX H5): a gentle float in place, no orbit, so they are never moving targets (a few px, slow) */
   var contactOrbitOn = false, contactMotion = [];
   function startContactOrbit(){
     if (contactOrbitOn || !window.gsap) return;
     var btns = document.querySelectorAll('#jj-contacts .jj-contact'); if (!btns.length) return;
     contactOrbitOn = true;
-    var PERIOD = 90;   // seconds for a full lap — very slow
     btns.forEach(function (btn) {
-      var a0 = (ANG[btn.getAttribute('data-key')] || 0) * Math.PI / 180;
-      var st = { a: a0 };
-      contactMotion.push(gsap.to(btn, { y: '-=8', duration: 2.6 + Math.random() * 1.2, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: Math.random() * 1.5 }));   // slight float
-      contactMotion.push(gsap.to(st, { a: a0 - Math.PI * 2, duration: PERIOD, repeat: -1, ease: 'none',                                                              // ccw: linkedin→left, phone→down...
-        onUpdate: function () { btn.style.left = (ORB.cx + ORB.rx * Math.cos(st.a)) + '%'; btn.style.top = (ORB.cy + ORB.ry * Math.sin(st.a)) + '%'; } }));
+      contactMotion.push(gsap.to(btn, { y: '-=7', duration: 2.8 + Math.random() * 1.2, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: Math.random() * 1.5 }));   // slight float
+      contactMotion.push(gsap.to(btn, { x: (Math.random() < .5 ? '-=' : '+=') + 4, duration: 4.2 + Math.random() * 1.6, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: Math.random() * 2 }));   // and a tiny sway
     });
   }
   /* freeze every button's drift while one is hovered, so the user isn't chasing a moving target */
@@ -518,7 +514,7 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
   function resumeContacts(){ contactMotion.forEach(function (t) { t.resume(); }); }
 
   /* ---- wizard captions: rapid typed lines bottom-centre; he reacts sad → happy ---- */
-  var WIZB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';
+  var WIZB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
   var WIZ = {                                                               // the jetpack wizard: one pose, three faces (painted from his sheet), so swaps are instant
     normal: WIZB + 'wizard-normal.webp',
     blink:  WIZB + 'wizard-blink.webp',
@@ -602,6 +598,10 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
       setTimeout(function () { spaceCTA(); }, 1500);                          // then the CTA (the key is already up and now floats with it)
     }, 45 * chars.length + 2200);                                           // a beat to read it
   }
+  var introTl = null;   // r14: the opening timeline, so a mid-intro Credits click can stop it
+  var SEEN_KEY = 'jjContactSeen', returning = false;   // r14: seen the intro before → straight to the settled scene (?intro=1 forces it)
+  try { returning = localStorage.getItem(SEEN_KEY) === '1' && !/[?&]intro=1\b/.test(location.search); } catch (e) {}
+  function markSeen(){ try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {} }
   var creditsArmed = false, creditsRunning = false, creditsCleanup = null, wfBack = null;
   var wantCredits = /[?&]credits=1\b/.test(location.search) || location.hash === '#credits';   // Credits menu item lands here with ?credits=1 → auto-play
   function onContactPage(){ return /(^|\/)contact\/?$/.test(location.pathname); }
@@ -634,8 +634,8 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
   function hideWfBack(){ if (creditsRunning) return;                                            // once credits start, setupCredits owns this button — don't let the load-time retries re-hide it
     var b = findWfBack(); if (b) { b.style.setProperty('opacity', '0', 'important'); b.style.setProperty('pointer-events', 'none', 'important'); b.style.transition = 'opacity .6s ease'; } }
   // ---- music: fade the contact song out over 5s, then roll the two 8-bit tracks ----
-  var GM1 = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/game-music-1.mp3';   // 8-bit Console From My Childhood
-  var GM2 = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/game-music-2.mp3';   // The World of 8-bit Games
+  var GM1 = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/game-music-1.mp3';   // 8-bit Console From My Childhood
+  var GM2 = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/game-music-2.mp3';   // The World of 8-bit Games
   function fadeOutSong(ms){
     var s = window._jjSong; if (!s) return;
     if (s.fade && s.volume) { try { s.fade(s.volume(), 0, ms); } catch (e) {} setTimeout(function () { try { s.stop(); } catch (e) {} }, ms + 80); }
@@ -665,6 +665,7 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
   }
   function launchCredits(){
     if (creditsRunning || !window.gsap) return;
+    if (introTl) { introTl.kill(); introTl = null; }                           // r14: the orbs are up during the intro, so Credits can be picked mid-intro
     creditsRunning = true; creditsArmed = false;
     startCreditsMusic();
     runCreditsSequence();
@@ -719,8 +720,8 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
     tl.set('#jj-wipe-v', { display:'none' }, coverAt + 2.7);                                   // gone for good — no black-out
   }
   /* ===== "Trogdor" — the credits catch-game (revealed by the downward wipe) ===== */
-  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';   // game assets live at the repo root (uploaded flat, not in a /game/ folder)
-  var GSPRITE = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/dragon-sprite.webp';
+  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';   // game assets live at the repo root (uploaded flat, not in a /game/ folder)
+  var GSPRITE = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-sprite.webp';
   // Homepage "hi I'm Joe" horizontal-scroll background art — reused so the credits scroll matches it.
   var BG_BACK  = 'https://cdn.prod.website-files.com/69c2e676c74b81c8dcbd3651/6a0c90afafa53a631f4ff3ac_Starry%20Board%20-%20Background.svg';
   var BG_FRONT = 'https://cdn.prod.website-files.com/69c2e676c74b81c8dcbd3651/6a0c964e79a06e8151f7f16b_Starry%20Board%20-%20Foreground2.svg';
@@ -1114,9 +1115,9 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
 
   /* the bottom-right dragon reacts: hover → happy, click → angry + sink (face only) then back, idle smile every 5–10s */
   var DR = {
-    normal: 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/dragon-rest.webp',
-    happy:  'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/dragon-happy.webp',
-    angry:  'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/dragon-angry.webp'
+    normal: 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-rest.webp',
+    happy:  'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-happy.webp',
+    angry:  'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/dragon-angry.webp'
   };
   function setupDragon(){
     var d = document.getElementById('jj-rest-dragon'); if (!d || !window.gsap || d._wired) return;
@@ -1152,7 +1153,7 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
     try {
       var nav = document.querySelectorAll('.nav-logo-link, .nav-logo, .menu-container, #jj-sc-hud');
       nav.forEach(function (n) { n.style.transition = 'opacity .9s ease'; n.style.opacity = '0'; });
-      setTimeout(function () { nav.forEach(function (n) { n.style.opacity = '1'; }); }, 3500);
+      setTimeout(function () { nav.forEach(function (n) { n.style.opacity = '1'; }); }, returning ? 700 : 3500);   // r14: no wait on a return visit
     } catch (e) {}
     // find your Webflow "Back to Contact" button and keep it hidden until the game (retry: it may render late)
     hideWfBack(); setTimeout(hideWfBack, 800); setTimeout(hideWfBack, 2000);
@@ -1162,6 +1163,7 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
     window.addEventListener('keydown', function (e) {                         // Spacebar launches credits (once the scene is up)
       if ((e.code === 'Space' || e.keyCode === 32) && creditsArmed) { e.preventDefault(); launchCredits(); }
     });
+    if (returning) { settleScene(); return; }                                  // r14: seen it before → straight to the settled scene
     var W = window.innerWidth;
     var T = { wipe:1.3, flyAt:1.8, fly:4.5 };   // wipe = Star Wars reveal time; flyAt = wipe end + 0.5s (dragon enters); fly = crossing time
     var headEl = document.querySelector('.jj-head');
@@ -1198,7 +1200,7 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
     gsap.set('#jj-intro', { '--wp':'0%' });
     gsap.set(['#jj-dark','#jj-story','#jj-philosopher','#jj-rest-dragon'], { opacity:0 });  // story scene, hidden
 
-    var tl = gsap.timeline({ defaults:{ ease:'power2.out' } });
+    var tl = introTl = gsap.timeline({ defaults:{ ease:'power2.out' } });
     // Star Wars wipe — black recedes left→right revealing the scene, bright line at the edge
     tl.to('#jj-intro', { '--wp':'100%', duration:T.wipe, ease:'power2.inOut' }, 0)
       .fromTo('#jj-wipe-line', { opacity:0 }, { opacity:1, duration:0.18, ease:'power1.out' }, 0.05)
@@ -1211,7 +1213,13 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
     tl.set('#jj-dragon', { opacity:1 }, T.flyAt)
       .to('#jj-dragon', { x:vw(.55), duration:T.fly, ease:'none' }, T.flyAt)
       .to('#jj-dragon', { keyframes:{ y:[0,-26,14,-18,0] }, duration:T.fly, ease:'sine.inOut' }, T.flyAt)
-      .to('#jj-dragon', { x:vw(.8), opacity:0, duration:0.7, ease:'power1.in' }, T.flyAt + T.fly);
+      .to('#jj-dragon', { x:vw(.8), opacity:0, duration:0.7, ease:'power1.in' }, T.flyAt + T.fly)
+      .set('#jj-dragon', { display:'none' }, T.flyAt + T.fly + 0.8);            // r14: gone → its sprite loop stops writing frames
+
+    // r14 (UX H5): the contact orbs come in with the wipe and are clickable at once; the intro plays around them
+    tl.call(function () { buildContacts(); }, null, 0.2);
+    tl.to('#jj-contacts', { opacity:1, duration:1.0, ease:'power1.out' }, 0.35);
+    tl.call(function () { var el = document.getElementById('jj-contacts'); if (el) el.classList.add('on'); startContactOrbit(); }, null, 0.6);
 
     // dragon-synced reveal: as the dragon's x reaches each letter, convert it alien → Joe's Journey.
     // Each letter fades in (alien) LEAD letters AHEAD of its own conversion, so a run of ~3 grey
@@ -1252,15 +1260,35 @@ html:not(.jj-credits-on) .next-section-button.back{opacity:0 !important;pointer-
     tl.fromTo('#jj-rest-dragon', { opacity:0, y:34, rotation:18 }, { opacity:1, y:0, rotation:18, duration:1.4, ease:'power2.out' }, sStart + 1.2);  // bottom-right, tilted +18deg (head up, looking up)
     tl.call(function () { gsap.to('#jj-rest-dragon', { y:'-=24', duration:3.4, repeat:-1, yoyo:true, ease:'sine.inOut' }); setupDragon(); }, null, sStart + 2.6); // slow float + interactive
 
-    // ---- contact scene: the 5 buttons fade in once "Contact" has gone, then they float
-    //      and very slowly orbit a shared ellipse (never overlapping) ----
-    tl.call(function () { buildContacts(); }, null, lastT + 6.2);
-    tl.to('#jj-contacts', { opacity:1, duration:1.4, ease:'power1.out',
-      onComplete:function () { var el = document.getElementById('jj-contacts'); if (el) el.classList.add('on'); startContactOrbit(); creditsArmed = true; } }, lastT + 7.2);
-      // (?credits=1 no longer waits for the whole opening — it's handled up front in init() via runCreditsDirect)
+    // ---- the orbs are already up (see the wipe above); the intro counts as seen once it has played out ----
+    tl.call(function () { creditsArmed = true; markSeen(); }, null, lastT + 7.2);
 
     // ---- wizard captions: start 2s after the contacts have entered ----
     tl.call(function () { runCaptions(); }, null, lastT + 10.6);
+  }
+
+  /* r14: a return visit skips the opening: a short wipe straight onto the settled scene (orbs, book, wizard, dragon) */
+  function settleScene(){
+    gsap.set(['.jj-copy','#jj-stars'], { opacity:0 });
+    gsap.set('#jj-dragon', { display:'none' });
+    document.querySelectorAll('#jj-stars .jj-deco').forEach(function (el) { el.style.animation = 'none'; });   // hidden = no twinkle work
+    gsap.set('#jj-intro-bg', { opacity:1, scale:1 });
+    gsap.set('#jj-intro', { '--wp':'0%' });
+    gsap.set('#jj-dark', { opacity:0.5 });
+    gsap.set(['#jj-philosopher','#jj-rest-dragon'], { opacity:0 });
+    mountBook();
+    buildContacts();
+    var tl = introTl = gsap.timeline({ defaults:{ ease:'power2.out' } });
+    tl.to('#jj-intro', { '--wp':'100%', duration:0.8, ease:'power2.inOut' }, 0)
+      .fromTo('#jj-wipe-line', { opacity:0 }, { opacity:1, duration:0.15, ease:'power1.out' }, 0.05)
+      .to('#jj-wipe-line', { opacity:0, duration:0.25, ease:'power1.in' }, 0.6);
+    tl.fromTo('#jj-story', { opacity:0, scale:0.97, rotation:-10.6 }, { opacity:0.3, scale:1, rotation:-10.6, duration:1.2 }, 0);
+    tl.to('#jj-contacts', { opacity:1, duration:0.8, ease:'power1.out' }, 0.1);
+    tl.call(function () { var el = document.getElementById('jj-contacts'); if (el) el.classList.add('on'); startContactOrbit(); creditsArmed = true; }, null, 0.3);
+    tl.fromTo('#jj-philosopher', { opacity:0, y:46 }, { opacity:1, y:0, duration:1.2, onComplete:setupWizard }, 0.4);
+    tl.fromTo('#jj-rest-dragon', { opacity:0, y:34, rotation:18 }, { opacity:1, y:0, rotation:18, duration:1.2 }, 0.5);
+    tl.call(function () { gsap.to('#jj-rest-dragon', { y:'-=24', duration:3.4, repeat:-1, yoyo:true, ease:'sine.inOut' }); setupDragon(); }, null, 1.8);
+    tl.call(function () { runCaptions(); }, null, 3.5);                      // the game invite still comes, just sooner
   }
 
   /* Wink the stars out one-by-one over a few seconds (not all at once). */

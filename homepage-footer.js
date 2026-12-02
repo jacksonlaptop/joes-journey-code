@@ -1,5 +1,5 @@
 /* BUILD h-1007c (2026-10-07) · the Rive sleeper: each Webflow Rive canvas is paused while it cannot be seen and woken one panel ahead of arriving; c: the waves sleep while they are parked below the screen (landing, Big Bang). See the last block of this file. `/?rivesleep=0` turns it off. */
-window.JJ_HOME_BUILD = 'h-1107a';   // h-1107a: the four picture levels (Ultra lite, Lite, Medium, Full power) and the free wins: see 'h-1107a' notes
+window.JJ_HOME_BUILD = 'h-1201c';   // h-1201c: Back from Storytime or a case study lands on the instant /?choose= picker; Back steps through the picker and Work view instead of leaving the site; no Skip pill on /?choose= · h-1201a: the crew: one or two of them, ~3 s, no speech, a ! ? or anger mark pops instead · h-1128k: a skip fades out Webflow\'s black Big Bang panel (.big-bang-sequence), its dark gradient (.radial-blur) and the 3D section; they hid the swirl until ~28 s · h-1128j: after a skip the waves scene\'s black intro is hidden until its own clock ends, so the swirl shows at once · h-1128i: the end of the scroll shows a What next prompt instead of dropping you into the chooser; Back to the story on the chooser; Back from Storytime or a case study returns to the chooser · h-1128h: a skip shows the swirl at once (the intro\'s three.js scene drew black over it until ~34 s); the landing after a Back is no longer black; the <title> tags come sooner · h-1128g: a skip also hides Webflow\'s own Big Bang animation (its white flash kept playing) · h-1128f: the cleaning crew drawn by ChatGPT (15 poses: run, work, bow, blame, idle) · h-1128e: the chooser wizard is capped by width on squarer screens, and Take your pick! starts past him · h-1128d: the Big Bang always ends when the page unlocks (no late white flash after a pause) · h-1128c: the cleaning crew (leftover <title> tags round Hey, I\'m Joe.; hover Clean, click: Mop, Bucket and Dusty scrub them away, bow and run) · h-1128b: the intro's three.js scene is taken out once you scroll (it kept drawing unseen; +6 fps on a weak laptop) · h-1128a: the progress bar is liquid and glossy like Storytime's (bead, splashes) and its loop sleeps between scrolls · h-1127d: the letters' dust and re-forming as Web Animations (no per-letter GSAP reads) · h-1127c: h-1127c: the skip pill counts down, and the landing has one too (Click to begin straight up) · h-1127b: h-1127b: Skip intro (the Big Bang and the speech) · h-1127a: h-1127a: the floating letters on the right half (a 1 to 2 px drift) are left still (lag audit) · h-1107a: the four picture levels (Ultra lite, Lite, Medium, Full power) and the free wins: see 'h-1107a' notes
 window.jjQL = window.jjQL || function () { var Q = window.jjQuality; return Q ? Q.level : ((window.jjLite && window.jjLite.on) ? 1 : 3); };   /* the site's picture level, 0 Ultra lite .. 3 Full power (site-footer f-1107a) */
 
 /* jjClipSrc(base[, query]): ONE <source> per clip, the format this browser should use (Safari: the HEVC-alpha .mov; everyone else: the VP9-alpha .webm), so nothing downloads or probes the other */
@@ -19,7 +19,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   var SITTING_ALIEN_SAD   = 'https://cdn.prod.website-files.com/69c2e676c74b81c8dcbd3651/6a1020606c5b65a83f63a171_sassy%20boy%201.svg';
   var SITTING_ALIEN_HAPPY = 'https://cdn.prod.website-files.com/69c2e676c74b81c8dcbd3651/6a102060d6130fe4145e128e_happy%20boy.svg';
   /* the Seedance alien clips (keyed, repo root): the five peeking aliens play their full clip once when they peer in; the sitting alien has four states */
-  var ABASE = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';
+  var ABASE = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
   var PEEK = { TL: 'alien-peek-tl', TM: 'alien-peek-tm', BR: 'alien-peek-br', BL: 'alien-peek-bl', BM: 'alien-peek-bm' };   // TR has no clip yet — it keeps the SVG
   function clipVideo(name, loop) {
     var v = document.createElement('video'); v.muted = true; v.loop = !!loop; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
@@ -83,6 +83,51 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   var speechTypeTimers = [];
   var update = function () {};
   var animStarsWrap = null;
+  /* ===== h-1127b · SKIP INTRO (Joe, 27 Nov: 'we do need some skips', 'skip big bang too'): a glass pill while the Big Bang and the wizard's speech play
+     (from 2.5 s after the press until the scroll unlocks). Press it (or Escape): black for a moment, the speech fades out, the Big Bang is put at its end,
+     the panels, the first lines and the scroll come straight up, and the black lifts. ===== */
+  var introSkipRun = null, progressSkip = null, skipPill = null, introEndsAt = 0;
+  function introSkipShow() {
+    if (skipPill || !introSkipRun) return;
+    skipPill = skipPillMake(introEndsAt, introSkip);
+  }
+  function skipCss() {
+    if (!document.getElementById('jj-skip-css')) { var sc = document.createElement('style'); sc.id = 'jj-skip-css';
+      sc.textContent = '#jj-skip{position:fixed;left:50%;bottom:max(28px,4vh);z-index:9995;translate:-50% 0;font-family:inherit;font-size:15px;font-weight:700;color:#fff;padding:11px 22px;border-radius:999px;' +
+        'background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.5);cursor:pointer;overflow:hidden;isolation:isolate;opacity:0;scale:.7;transition:opacity .45s ease,scale .6s cubic-bezier(.34,1.56,.64,1);}' +
+        '#jj-skip.on{opacity:1;scale:1;}#jj-skip::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.5);border-radius:inherit;transform:translateX(-101%);transition:transform .35s cubic-bezier(.22,1,.36,1);}' +
+        '#jj-skip:hover::before{transform:none;}#jj-skip:active{background:#FF00F5;}#jj-skip.gone{opacity:0;scale:.85;pointer-events:none;}' +
+        'html.jj-intro-skipped #jj-subtitle,html.jj-intro-skipped #jj-caption{opacity:0!important;visibility:hidden!important;}' +
+        '#jj-skip-black{position:fixed;inset:0;z-index:9994;background:#000;opacity:0;pointer-events:none;transition:opacity .35s ease;}' +
+        '#jj-skip{display:inline-flex;align-items:center;gap:10px;}#jj-skip span{position:relative;z-index:1;}#jj-skip .t{min-width:2.4em;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-variant-numeric:tabular-nums;text-align:center;}';
+      document.head.appendChild(sc); }
+  }
+  /* h-1127c (Joe: 'tell the user how long is left of the skip'): the pill counts down to where the skip would take you */
+  function skipPillMake(endsAt, onPress) {
+    skipCss();
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'jj-skip'; b.setAttribute('data-cursor', 'hover'); b.setAttribute('data-jj', 'btn');
+    b.innerHTML = '<span>Skip intro</span><span class="t"></span>'; var t = b.querySelector('.t');
+    var tick = function () { if (!b.isConnected) return; var left = Math.max(1, Math.ceil((endsAt - Date.now()) / 1000)); t.textContent = left + 's'; setTimeout(tick, 250); };
+    document.body.appendChild(b); tick(); requestAnimationFrame(function () { b.classList.add('on'); });
+    b.addEventListener('click', function (e) { e.stopPropagation(); onPress(); });
+    window.addEventListener('keydown', function esc(e) { if (e.key !== 'Escape') return; window.removeEventListener('keydown', esc); if (b.isConnected && !b.classList.contains('gone')) onPress(); });
+    return b;
+  }
+  function skipPillHide(p) { if (!p) return; p.classList.add('gone'); setTimeout(function () { if (p.parentNode) p.remove(); }, 500); }
+  function introSkipHide() { skipPillHide(skipPill); }
+  var introSkipped = false;
+  function introSkip() {
+    if (!introSkipRun || (skipPill && skipPill.classList.contains('gone'))) return; introSkipHide();
+    var blk = document.createElement('div'); blk.id = 'jj-skip-black'; document.body.appendChild(blk); void blk.offsetWidth; blk.style.opacity = '1';
+    setTimeout(function () {
+      try { (window.Howler ? Howler._howls : []).forEach(function (h) { var src = String((h._src && h._src.join ? h._src.join(' ') : h._src) || ''); if (/wizard-speech/i.test(src) && h.playing()) { h.fade(h.volume(), 0, 300); setTimeout(function () { try { h.stop(); } catch (e) {} }, 320); } }); } catch (e) {}
+      introSkipped = true; threeDone(); document.documentElement.classList.add('jj-intro-skipped'); setTimeout(function () { document.documentElement.classList.remove('jj-intro-skipped'); }, 34000);   /* the speech's own subtitle cues run out by ~30 s */
+      if (window.jjBB && window.jjBB.skip) window.jjBB.skip();
+      var spi = document.getElementById('jj-spiral'); if (spi && spi.parentNode) spi.parentNode.removeChild(spi);   /* the wand's gold spiral waits for the flash: it goes too */
+      var run = introSkipRun; introSkipRun = null; run();
+      setTimeout(function () { blk.style.transition = 'opacity .6s ease'; blk.style.opacity = '0'; setTimeout(function () { if (blk.parentNode) blk.remove(); }, 650); }, 250);
+    }, 380);
+  }
   var animStarsInner = null;
 
   var jjUserMuted = false;
@@ -444,6 +489,10 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     window.addEventListener('keydown',   preventScrollKey,   { passive: false });
   }
   function unlockScroll() {
+    introSkipHide(); setTimeout(function () { try { tidyTitle(); } catch (e) {} }, introSkipped ? 1100 : 1600); setTimeout(threeDone, introSkipped ? 0 : 6000);
+    /* h-1128d (Joe: 'skipping does not stop the big bang' — a white page after the intro): anything that opens over the Big Bang pauses its timers while the speech
+       and this unlock run on, so the flash could land late on the open page. Once the page is yours the Big Bang is over: no white, and anything still waiting is dropped. */
+    document.documentElement.classList.remove('jj-bb-white'); setTimeout(function () { if (window.jjBB && window.jjBB.skip) { if (window.jjBB.resume) window.jjBB.resume(); window.jjBB.skip(); } document.documentElement.classList.remove('jj-bb-white'); }, 2400);   /* h-1128c: the cleaning crew's first job shows once the page is yours */
     if (!isLocked) return;
     isLocked = false;
     document.documentElement.classList.remove('jj-scroll-locked');
@@ -659,6 +708,9 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
           parentAmps.set(parent, amp);
         }
         if (amp < 0) continue;
+        /* h-1127a (the lag audit, 27 Nov): on the right half a letter drifts 1 to 2 px, which nobody can see; it is put back once and left alone (half the writes while scrolling) */
+        if (amp <= 0.12) { if (!c._still) { c._still = true; c.style.transform = ''; } continue; }
+        c._still = false;
         var seed = c._floatSeed;
         var y = (Math.sin(t * 0.7 + seed * 1.3) * 0.65 + Math.sin(t * 1.3 + seed * 2.5) * 0.35) * 24 * amp;
         var x = (Math.sin(t * 0.9 + seed * 2.1) * 0.65 + Math.sin(t * 1.5 + seed * 0.9) * 0.35) * 12 * amp;
@@ -685,11 +737,10 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     var enforce = setInterval(function () {
       if (!cta.classList.contains('jj-cta-revealing')) cta.classList.add('jj-cta-hidden');
     }, 100);
-    setTimeout(function () {
-      clearInterval(enforce);
-      cta.classList.remove('jj-cta-hidden');
-      cta.classList.add('jj-cta-revealing');
-    }, 7000);
+    var shown = false, landPill = null, reveal = function () { if (shown) return; shown = true; clearInterval(enforce); clearTimeout(revealT); cta.classList.remove('jj-cta-hidden'); cta.classList.add('jj-cta-revealing'); skipPillHide(landPill); };
+    var revealT = setTimeout(reveal, 7000);
+    /* h-1127c (Joe: 'can do a skip intro cta on the landing'): the 7 s before Click to begin can be skipped too */
+    setTimeout(function () { if (!shown && !/[?&]choose=/.test(location.search)) landPill = skipPillMake(Date.now() + 6200, reveal); }, 800);
   }
   jjWhenEntrance(setupCta);      // the CTA counts its 7s from the loader lifting, not from page load — otherwise it is already sitting there when the curtain opens
 
@@ -1321,47 +1372,42 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     } catch (e) {}
   }, 1500);
 
+  /* h-1127d (the lag audit, 27 Nov): the dust and the re-forming run as Web Animations (transform + opacity on the graphics chip), not one GSAP tween
+     per letter: a GSAP start read every letter's transform and colour back from the page, a full style pass each, dozens a second while scrolling.
+     Same look: the letters turn pink, fall and spin away at random, then fly back and turn white. A letter that has gone stops being drawn. */
+  function jjShuffleOrder(n) { var o = []; for (var i = 0; i < n; i++) o.push(i); for (var k = n - 1; k > 0; k--) { var r = (Math.random() * (k + 1)) | 0, t = o[k]; o[k] = o[r]; o[r] = t; } return o; }
+  function jjRand(a, b) { return a + Math.random() * (b - a); }
   function customDisintegrate(chars) {
-    if (!chars || !chars.length || typeof gsap === 'undefined') return;
-    var arr = Array.prototype.slice.call(chars);
-    arr.forEach(function (c) {
+    if (!chars || !chars.length) return;
+    var arr = Array.prototype.slice.call(chars), order = jjShuffleOrder(arr.length);
+    arr.forEach(function (c, i) {
       c._disintegrating = true;
-      gsap.killTweensOf(c);
-      c.style.removeProperty('font-family');
-      c.style.removeProperty('letter-spacing');
-    });
-    gsap.to(arr, {
-      color: '#FF00F5',
-      y: function () { return gsap.utils.random(180, 380); },
-      x: function () { return gsap.utils.random(-40, 40); },
-      rotation: function () { return gsap.utils.random(-90, 90); },
-      opacity: 0,
-      duration: function () { return gsap.utils.random(1.0, 1.8); },
-      ease: 'power2.in',
-      stagger: { each: 0.025, from: 'random' }
+      if (typeof gsap !== 'undefined') gsap.killTweensOf(c);
+      c.style.removeProperty('font-family'); c.style.removeProperty('letter-spacing');
+      var from = c._jjA ? 'none' : (c.style.transform || 'none');
+      if (c._jjA) { try { c._jjA.cancel(); } catch (e) {} c._jjA = null; }
+      var end = 'translate(' + jjRand(-40, 40).toFixed(1) + 'px,' + jjRand(180, 380).toFixed(1) + 'px) rotate(' + jjRand(-90, 90).toFixed(1) + 'deg)';
+      c._jjEnd = end; c.style.removeProperty('visibility'); c.style.color = '#FF00F5';
+      if (!c.animate) { c.style.opacity = '0'; c.style.visibility = 'hidden'; return; }
+      var a = c.animate([{ transform: from }, { transform: end, opacity: 0 }], { duration: jjRand(1000, 1800), delay: order[i] * 25, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards' });
+      c._jjA = a; a.onfinish = function () { if (c._jjA === a) c.style.visibility = 'hidden'; };   /* gone: not drawn at all */
     });
   }
 
   function reintegrate(chars, el) {
-    if (!chars || !chars.length || typeof gsap === 'undefined') return;
-    var arr = Array.prototype.slice.call(chars);
-    arr.forEach(function (c) {
-      c._disintegrating = true;
-      gsap.killTweensOf(c);
-      c.style.removeProperty('visibility');
-    });
+    if (!chars || !chars.length) return;
+    var arr = Array.prototype.slice.call(chars), order = jjShuffleOrder(arr.length);
     if (el) el._jjDisintegrated = false;
-    gsap.to(arr, {
-      x: 0, y: 0, rotation: 0, opacity: 1, color: '#ffffff',
-      duration: function () { return gsap.utils.random(0.5, 1.0); },
-      ease: 'power2.out',
-      stagger: { each: 0.02, from: 'random' },
-      onComplete: function () {
-        arr.forEach(function (c) {
-          c.style.color = '';
-          c._disintegrating = false;
-        });
-      }
+    arr.forEach(function (c, i) {
+      c._disintegrating = true;
+      if (typeof gsap !== 'undefined') gsap.killTweensOf(c);
+      if (c._jjA) { try { c._jjA.cancel(); } catch (e) {} c._jjA = null; }
+      c.style.removeProperty('visibility');
+      var done = function () { c.style.transform = ''; c.style.opacity = ''; c.style.color = ''; c._disintegrating = false; };
+      if (!c.animate) { done(); return; }
+      c.style.transform = ''; c.style.opacity = ''; c.style.color = '';
+      var a = c.animate([{ transform: c._jjEnd || 'none', opacity: 0, color: '#FF00F5' }, { transform: 'none', opacity: 1, color: '#ffffff' }], { duration: jjRand(500, 1000), delay: order[i] * 20, easing: 'cubic-bezier(.33,1,.68,1)', fill: 'backwards' });
+      c._jjA = a; a.onfinish = function () { if (c._jjA !== a) return; c._jjA = null; done(); };
     });
   }
 
@@ -1683,7 +1729,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   var bigBangRan = false, bbOver = false;
   function runBigBang() {
     if (bigBangRan) return;
-    bigBangRan = true;
+    bigBangRan = true; var bbStartAt = Date.now();
     var layer = document.createElement('div');
     layer.id = 'jj-bigbang';
     layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:' + BB_Z + ';overflow:hidden;';
@@ -1694,6 +1740,15 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     document.head.appendChild(coSt);
     document.documentElement.classList.add('jj-bb-on');
     bbTimer(function () { bbOver = true; document.documentElement.classList.remove('jj-bb-on'); }, BB.PHIL_OUT + 1200);
+    /* h-1127b (Joe: 'skip big bang too'): straight to how it ends: nothing left to run, the layer gone, the star field up. No 'big-bangs' award for a skip */
+    window.jjBB.skip = function () { document.documentElement.classList.remove('jj-bb-white');
+      /* h-1128g (Joe: 'big bang happening again', a white page after skipping): Webflow's own Big Bang animation (.big-bang-animation, a Rive canvas at z80)
+         plays its white flash on its own clock; nothing stopped it. A skip fades it out and keeps it gone. */
+      if (!document.getElementById('jj-bb-skip-css')) { var sk = document.createElement('style'); sk.id = 'jj-bb-skip-css'; sk.textContent = 'html.jj-bb-skipped .big-bang-animation,html.jj-bb-skipped .big-bang-sequence,html.jj-bb-skipped .radial-blur,html.jj-bb-skipped .intro-section{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .5s ease,visibility 0s linear .5s!important;}'; document.head.appendChild(sk); }
+      document.documentElement.classList.add('jj-bb-skipped'); if (introSkipped) threeDone();
+      if (bbOver) return; bbOver = true; bbPaused = false; bbPending.forEach(function (r) { clearTimeout(r.id); }); bbPending = [];
+      if (layer.parentNode) layer.parentNode.removeChild(layer); document.documentElement.classList.remove('jj-bb-on', 'jj-bb-white');
+      if (animStarsWrap) { animStarsWrap._jjForceVisible = true; animStarsWrap.style.transition = 'none'; animStarsWrap.style.opacity = '1'; } };
 
     /* The wizard: Joe's Seedance take of him (bb-wizard), one clip timed to the speech — stardust arrival on "a wizard
        came to be", the gaze, the staff raised at the doorway, the smug "Poetic, indeed", unease, then the shock on
@@ -1789,11 +1844,11 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   // self-contained json in the GitHub repo) and three round glimpses of the site's
   // own worlds — village, woods, castle — drift out of it, then everything slips
   // away as "Poetic, indeed." lands. Degrades to nothing if lottie failed to load.
-  var DOORWAY_JSON = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/Flow%202%20(2).json';
+  var DOORWAY_JSON = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/Flow%202%20(2).json';
   var WORLD_GLIMPSES = [
-    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/story-vil-bg.webp',
-    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/story-wood-bg.webp',
-    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/story-cas-bg.webp'
+    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/story-vil-bg.webp',
+    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/story-wood-bg.webp',
+    'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/story-cas-bg.webp'
   ];
   /* The doorway beat ("…wondering if they were doorways into another world"). Joe's stone arch — a still for now,
      his Seedance "turning on" clip once it lands — with the tale's village masked into the opening, and his four
@@ -1968,12 +2023,117 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     return Math.min(1, Math.abs(getTranslateX(hsw)) / max);
   }
 
+  /* h-1128b (lag audit, 28 Nov): the intro's three.js scene keeps drawing (~500 WebGL draws a second) the whole way along, though nothing of it shows
+     once you have scrolled (screenshots with and without it are identical). Past the first 200 px it is taken out of the page; back at the top it returns. */
+  /* h-1128h: switched off once the intro is over (a skip, or 6 s after the page unlocks), never by scroll position: a Back restored the scroll and hid it on the landing */
+  function threeDone() { if (!document.getElementById('jj-3d-css')) { var st = document.createElement('style'); st.id = 'jj-3d-css'; st.textContent = 'html.jj-3d-done #threejs-container{display:none!important;}'; document.head.appendChild(st); } document.documentElement.classList.add('jj-3d-done'); }
+
+  /* h-1128c (Joe, 28 Nov: 'a sprite comes with a cloth and cleans it up ... a little cleaning team assembles and panickly cleans any code left over'):
+     the visitor spots leftover code (<title> ... </title> round 'Hey, I'm Joe.'), hovers it (a 'Clean' pill), clicks, and the crew (Mop with a cloth,
+     Bucket, Dusty with a broom) rush in, scrub the tags into soap bubbles, bow red-faced and run off. Once per visitor (localStorage jj-tidy; ?tidy=reset).
+     COST: still DOM while waiting (no animation at all); the crew exist only for the ~6 s of the clean (Web Animations), then are removed. */
+  var TIDY_KEY = 'jj-tidy', CREW = function (k, p) { return ABASE + 'crew-' + k + '-' + p + '.webp'; }, crewLoaded = false;   /* the crew art: Joe's ChatGPT sheet (30 Nov), 15 poses, 216 KB, fetched on the first hover */
+  function crewLoad() { if (crewLoaded) return; crewLoaded = true; ['mop', 'bucket', 'dusty'].forEach(function (k) { ['run', 'work', 'bow', 'blame', 'idle'].forEach(function (p) { var im = new Image(); im.decoding = 'async'; im.src = CREW(k, p); }); }); }
+  function tidyGet() { try { return JSON.parse(localStorage.getItem(TIDY_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function tidyMark(id) { try { var o = tidyGet(); o[id] = Date.now(); localStorage.setItem(TIDY_KEY, JSON.stringify(o)); } catch (e) {} }
+  function tidyCss() { if (document.getElementById('jj-tidy-css')) return; var st = document.createElement('style'); st.id = 'jj-tidy-css';
+    st.textContent = '.jj-tidy{position:absolute;inset:0;pointer-events:none;z-index:4;font-family:"Joes Journey Headline",sans-serif;transition:opacity .5s ease;}.jj-tidy.away{opacity:0;}.jj-tidy.away *{pointer-events:none!important;}' +
+      '.jj-tidy .tg{position:absolute;pointer-events:auto;cursor:pointer;padding:.15em .35em;border:0;border-radius:.4em;background:none;font:inherit;font-size:clamp(18px,2vw,38px);font-weight:700;line-height:1;white-space:nowrap;color:#9fdcff;opacity:.92;transition:background .25s ease,scale .25s cubic-bezier(.3,1.5,.5,1);}' +
+      '.jj-tidy .tg b{font-weight:inherit;color:#ff7df4;}.jj-tidy .tg.o{rotate:-5deg;}.jj-tidy .tg.c{rotate:4deg;}.jj-tidy.hov .tg{background:rgba(255,255,255,.08);scale:1.06;}' +
+      '.jj-tidy .note{position:absolute;display:flex;align-items:flex-end;gap:2px;color:#ffe9ff;font-size:clamp(15px,1.35vw,24px);rotate:7deg;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.6);transition:opacity .4s ease;}' +
+      '.jj-tidy .note svg{width:clamp(34px,3vw,52px);height:auto;overflow:visible;fill:none;stroke:#ff7df4;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}' +
+      '.jj-tidy .cl{position:absolute;display:flex;align-items:center;gap:.4em;padding:.45em .9em;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;font-size:clamp(12px,.95vw,16px);font-weight:700;white-space:nowrap;opacity:0;translate:0 6px;transition:opacity .2s ease,translate .25s ease;}' +
+      '.jj-tidy.hov .cl{opacity:1;translate:0 0;}.jj-tidy .cl svg{width:1.1em;height:1.1em;}.jj-tidy.busy .note,.jj-tidy.busy .cl{opacity:0!important;}.jj-tidy.busy .tg{pointer-events:none;}' +
+      '.jj-tidy .crew{position:absolute;left:0;top:0;width:clamp(60px,5.6vw,104px);pointer-events:none;}.jj-tidy .crew svg{display:block;width:100%;height:auto;overflow:visible;}.jj-tidy .crew img.bd{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));}.jj-tidy .crew .bd,.jj-tidy .crew .tl{transform-box:fill-box;transform-origin:50% 100%;}.jj-tidy .crew.mop .tl{transform-origin:30% 50%;}.jj-tidy .crew.dusty .tl{transform-origin:85% 0;}.jj-tidy .crew .bl{opacity:0;transition:opacity .3s ease;}.jj-tidy .crew.red .bl{opacity:.9;}.jj-tidy .crew .sw{opacity:0;}.jj-tidy .crew.hot .sw{opacity:1;}' +
+      '.jj-tidy .emo{position:absolute;left:50%;bottom:96%;transform:translate(-50%,0);opacity:0;pointer-events:none;line-height:1;}.jj-tidy .emo b{display:block;font:900 clamp(22px,2vw,34px)/1 "Joes Journey Headline",sans-serif;color:#fff;-webkit-text-stroke:2px #2b2238;paint-order:stroke;text-shadow:0 2px 4px rgba(0,0,0,.4);}.jj-tidy .emo svg{display:block;width:clamp(22px,2vw,32px);height:auto;fill:none;stroke:#ff3b5c;stroke-width:4.5;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4));}';
+    document.head.appendChild(st); }
+  function crewSvg(k) {   /* drawn in code: a round little body, big eyes, a headscarf, blush (on when embarrassed), a sweat drop (while panicking) and a tool */
+    var col = { mop: '#ff6fcf', bucket: '#5fd3c8', dusty: '#ffc94a' }[k], dark = '#2b2238';
+    var tool = k === 'mop' ? '<g class="tl"><path d="M44 40c6-2 11 1 12 6s-3 9-9 9-9-4-8-8 2-6 5-7z" fill="#7fe3ff"/><path d="M43 46c3 1 6 1 9 0M42 50c3 1 7 1 10 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></g>'
+      : k === 'bucket' ? '<g class="tl"><path d="M14 44h32l-3 18H17z" fill="#b8c2d6"/><path d="M14 44h32" stroke="#8792ab" stroke-width="2.4" stroke-linecap="round"/><path d="M17 44c2-9 24-9 26 0" stroke="#8792ab" stroke-width="2" fill="none"/><path d="M16 47h28" stroke="#7fe3ff" stroke-width="3" stroke-linecap="round"/></g>'
+      : '<g class="tl"><path d="M50 14L40 52" stroke="#9a6a3a" stroke-width="3.2" stroke-linecap="round"/><path d="M33 50c3-2 11-1 13 2l-2 10c-4 1-10 0-13-2z" fill="#e8b04a"/><path d="M36 53l-1 7M40 53v8M44 54l-1 7" stroke="#b47f2a" stroke-width="1.4" stroke-linecap="round"/></g>';
+    return '<svg viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="66" rx="13" ry="2.6" fill="rgba(0,0,0,.35)"/>' +
+      '<g class="bd"><ellipse cx="22" cy="63" rx="5" ry="3" fill="' + dark + '"/><ellipse cx="38" cy="63" rx="5" ry="3" fill="' + dark + '"/>' +
+      '<path d="M30 16c13 0 20 10 20 24s-8 22-20 22-20-8-20-22 7-24 20-24z" fill="' + col + '"/>' +
+      '<path d="M11 30c4-12 34-12 38 0-6-4-32-4-38 0z" fill="#fff"/><circle cx="20" cy="25" r="1.4" fill="' + col + '"/><circle cx="30" cy="23" r="1.4" fill="' + col + '"/><circle cx="40" cy="25" r="1.4" fill="' + col + '"/><path d="M48 28l7-3-2 6z" fill="#fff"/>' +
+      '<ellipse cx="23" cy="38" rx="4.2" ry="5" fill="#fff"/><ellipse cx="37" cy="38" rx="4.2" ry="5" fill="#fff"/><circle class="ey" cx="24" cy="39" r="2.3" fill="' + dark + '"/><circle class="ey" cx="38" cy="39" r="2.3" fill="' + dark + '"/>' +
+      '<path d="M26 48c2 2 6 2 8 0" stroke="' + dark + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+      '<g class="bl"><ellipse cx="17" cy="46" rx="4" ry="2.4" fill="#ff4d6d"/><ellipse cx="43" cy="46" rx="4" ry="2.4" fill="#ff4d6d"/></g>' +
+      '<path class="sw" d="M50 18c2 3 3 5 3 6.5a3 3 0 0 1-6 0c0-1.5 1-3.5 3-6.5z" fill="#9fe7ff"/>' + tool + '</g></svg>';
+  }
+  function tidyTitle() {
+    if (/[?&]tidy=reset/.test(location.search)) { try { var o0 = tidyGet(); delete o0.title; localStorage.setItem(TIDY_KEY, JSON.stringify(o0)); } catch (e) {} }
+    if (tidyGet().title || /[?&]tidy=0/.test(location.search) || document.querySelector('.jj-tidy')) return;
+    var wr = document.querySelector('.horizontal-scroll-content_wrapper._1 .text-align-wrapper.left'), p = wr && wr.querySelector('.intro-text'); if (!p) return;
+    tidyCss();
+    var lay = document.createElement('div'); lay.className = 'jj-tidy';
+    lay.innerHTML = '<button type="button" class="tg o" data-cursor="hover" aria-label="Clean up the leftover code"><b>&lt;</b>title<b>&gt;</b></button><button type="button" class="tg c" data-cursor="hover" aria-label="Clean up the leftover code"><b>&lt;/</b>title<b>&gt;</b></button>' +
+      '<span class="note"><svg viewBox="0 0 50 40"><path d="M47 6C33 2 15 8 9 28"/><path d="M4 20l5 9 8-6"/></svg>Clean me!</span>' +
+      '<span class="cl"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="12" r="4" fill="#bfe9ff"/><circle cx="13" cy="7" r="3" fill="#e9d4ff"/><circle cx="14" cy="14" r="2.2" fill="#fff"/></svg>Clean</span>';
+    wr.appendChild(lay);
+    var o = lay.querySelector('.tg.o'), c = lay.querySelector('.tg.c'), note = lay.querySelector('.note'), cl = lay.querySelector('.cl');
+    function place() { var rg = document.createRange(); rg.selectNodeContents(p); var rs = [].slice.call(rg.getClientRects()).filter(function (q) { return q.width > 2; }); if (!rs.length) return;
+      var wb = wr.getBoundingClientRect(), a = rs[0], z = rs[rs.length - 1], ow = o.offsetWidth, oh = o.offsetHeight, cw = c.offsetWidth;
+      /* the opening tag sits just above the start of the line (the companion parks beside the words on the left); the closing one after 'Joe.' */
+      var l = a.left - wb.left - ow * .35, top = a.top - wb.top - oh - 2, cx = z.right - wb.left + 10, cy = z.top - wb.top + (z.height - oh) / 2;
+      if (z.right + 10 + cw > innerWidth - 8) { cx = z.right - wb.left - cw; cy = z.bottom - wb.top + 4; }   /* no room on the right: under the end of the line */
+      o.style.left = l + 'px'; o.style.top = top + 'px'; c.style.left = cx + 'px'; c.style.top = cy + 'px';
+      var nl = cx + cw * .2, nt = cy - note.offsetHeight - 10; if (wb.left + nl + note.offsetWidth > innerWidth - 8) nl = innerWidth - 8 - wb.left - note.offsetWidth;
+      note.style.left = nl + 'px'; note.style.top = nt + 'px'; cl.style.left = (cx + cw / 2 - cl.offsetWidth / 2) + 'px'; cl.style.top = (cy + oh + 8) + 'px'; }
+    place(); setTimeout(place, 600); window.addEventListener('resize', place);
+    var awayFn = function () { lay.classList.toggle('away', (window.scrollY || 0) > 150); }; window.addEventListener('scroll', awayFn, { passive: true }); awayFn();
+    [o, c].forEach(function (t) { t.addEventListener('pointerenter', crewLoad); t.addEventListener('pointerdown', crewLoad); t.addEventListener('pointerenter', function () { var wl = wr.getBoundingClientRect().left, x = t.offsetLeft + t.offsetWidth + 8, y = t.offsetTop + (t.offsetHeight - cl.offsetHeight) / 2;   /* the Clean pill beside the tag (under it if the screen ends) */
+      if (wl + x + cl.offsetWidth > innerWidth - 8) { x = t.offsetLeft + t.offsetWidth / 2 - cl.offsetWidth / 2; y = t.offsetTop - cl.offsetHeight - 6; } cl.style.left = x + 'px'; cl.style.top = y + 'px'; lay.classList.add('hov'); }); t.addEventListener('pointerleave', function () { lay.classList.remove('hov'); }); t.addEventListener('click', function (e) { e.stopPropagation(); clean(); }); });
+    function bye() { window.removeEventListener('resize', place); window.removeEventListener('scroll', awayFn); lay.remove(); }
+    function clean() {   /* h-1201a (Joe: 'too long and distracting, maybe not all 3 at once ... remove the speech but add ? or ! or the angry 3 lines'): one or two of the
+                           crew, about 3 s, no words: a symbol pops over a head instead ('!', '?' or an anime anger mark) */
+      if (lay.classList.contains('busy')) return; lay.classList.add('busy'); lay.classList.remove('hov'); tidyMark('title');
+      var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      if (reduce || !lay.animate) { [o, c].forEach(function (t) { t.style.transition = 'opacity .5s ease'; t.style.opacity = '0'; }); setTimeout(bye, 600); return; }
+      var wb = wr.getBoundingClientRect(), ob = o.getBoundingClientRect(), cb = c.getBoundingClientRect(), fx = window.jjFx;
+      var team = ['mop', 'bucket', 'dusty'].sort(function () { return Math.random() - .5; }).slice(0, Math.random() < .5 ? 1 : 2);
+      var mk = function (k) { var d = document.createElement('div'); d.className = 'crew ' + k; d.innerHTML = '<img class="bd" alt="" src="' + CREW(k, 'run') + '" style="transform:scaleX(-1)"><i class="emo"></i>'; lay.appendChild(d); return d; };
+      var pose = function (d, k, p, flip) { var im = d.querySelector('.bd'); im.src = CREW(k, p); im.style.transform = flip ? 'scaleX(-1)' : ''; };
+      var crew = team.map(mk), W = crew[0].offsetWidth, H = W * 1.1, offR = innerWidth - wb.left + 40;
+      var spot = function (r, dx) { return [r.left - wb.left + r.width / 2 - W / 2 + (dx || 0), r.top - wb.top + r.height / 2 - H * .62]; };
+      var go = function (el, from, to, ms, delay) { el.style.transform = 'translate(' + to[0] + 'px,' + to[1] + 'px)';
+        el.animate([{ transform: 'translate(' + from[0] + 'px,' + from[1] + 'px)' }, { transform: 'translate(' + to[0] + 'px,' + to[1] + 'px)' }], { duration: ms, delay: delay || 0, easing: 'cubic-bezier(.3,.8,.35,1)', fill: 'backwards' });
+        el.animate([{ translate: '0 0' }, { translate: '0 -6px' }, { translate: '0 0' }], { duration: 170, iterations: Math.max(2, Math.round(ms / 170)), delay: delay || 0 }); };
+      var foam = function (t, sweep) { var r = t.getBoundingClientRect();
+        t.animate(sweep ? [{ opacity: .92, transform: 'translate(0,0) rotate(0)' }, { opacity: 0, transform: 'translate(26px,22px) rotate(22deg) scale(.4)' }] : [{ opacity: .92, transform: 'scale(1)', filter: 'blur(0)' }, { opacity: 0, transform: 'scale(.8)', filter: 'blur(3px)' }], { duration: 750, easing: 'ease-in', fill: 'forwards' });
+        if (fx) fx.drops(r.left + r.width / 2, r.top + r.height / 2, sweep ? { n: 5, c: ['#b9a98f', '#d9ccb4'], dir: Math.PI * .1, spread: 1.4, sp: 60, z: 2, gr: 300, life: 600 } : { n: 7, c: ['#ffffff', '#bfe9ff', '#e9d4ff'], dir: -Math.PI / 2, spread: 2, sp: 70, z: 3.4, gr: -60, life: 1000 }); };
+      var work = function (d, k) { pose(d, k, 'work'); d.animate([{ rotate: '0deg' }, { rotate: '-6deg' }, { rotate: '5deg' }, { rotate: '0deg' }], { duration: 280, iterations: 3 }); };
+      var EMO = { '!': '<b>!</b>', '?': '<b>?</b>', 'x': '<svg viewBox="0 0 40 40"><path d="M15 5c0 6-4 10-10 10M25 5c0 6 4 10 10 10M15 35c0-6-4-10-10-10M25 35c0-6 4-10 10-10"/></svg>' };
+      var react = function (d, k, i) { var e = ['!', '?', 'x'][Math.floor(Math.random() * 3)], em = d.querySelector('.emo'); em.innerHTML = EMO[e]; em.className = 'emo e' + (e === 'x' ? 'x' : '');
+        pose(d, k, e === 'x' ? 'blame' : e === '?' ? 'idle' : 'bow', e === '?' && i % 2 === 1);
+        em.animate([{ opacity: 0, transform: 'translate(-50%,6px) scale(.3)' }, { opacity: 1, transform: 'translate(-50%,-4px) scale(1.2)', offset: .45 }, { opacity: 1, transform: 'translate(-50%,0) scale(1)' }], { duration: 380, delay: i * 120, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'both' }); };
+      var A = spot(ob, -W * .35), B = spot(cb, W * .55);
+      if (crew.length === 2) {   /* two: one per tag, at the same time */
+        go(crew[0], [offR, A[1] + 10], A, 650); go(crew[1], [offR + 60, B[1]], B, 700, 80);
+        setTimeout(function () { work(crew[0], team[0]); work(crew[1], team[1]); foam(o, false); foam(c, true); }, 760);
+        setTimeout(function () { react(crew[0], team[0], 0); react(crew[1], team[1], 1); }, 1700);
+      } else {   /* one: the closing tag first (it's nearer), then the opening one */
+        go(crew[0], [offR, B[1]], B, 600);
+        setTimeout(function () { work(crew[0], team[0]); foam(c, true); }, 640);
+        setTimeout(function () { pose(crew[0], team[0], 'run', true); go(crew[0], B, A, 420); }, 1250);
+        setTimeout(function () { work(crew[0], team[0]); foam(o, false); }, 1700);
+        setTimeout(function () { react(crew[0], team[0], 0); }, 2350);
+      }
+      setTimeout(function () {   /* and off they run, right */
+        crew.forEach(function (d, i) { pose(d, team[i], 'run'); var em = d.querySelector('.emo'); em.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+          var m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(d.style.transform) || [0, 0, 0];
+          d.animate([{ transform: d.style.transform }, { transform: 'translate(' + offR + 'px,' + m[2] + 'px)' }], { duration: 650, delay: i * 80, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); });
+        if (fx) fx.sparkle(wb.left + (ob.left + cb.right) / 2 - wb.left, wb.top + ob.top - wb.top, true);
+        setTimeout(bye, 900);
+      }, crew.length === 2 ? 2650 : 3250);
+    }
+  }
   function setupProgressBar() {
     if (!document.getElementById('jj-hud-style')) {
       var st = document.createElement('style');
       st.id = 'jj-hud-style';
       st.textContent =
-        '#jj-progress{position:fixed;bottom:0;left:0;height:4px;width:0;z-index:9996;background:linear-gradient(90deg,#FF00F5,#ff7df4);box-shadow:0 0 12px rgba(255,0,245,0.7);opacity:0;transition:opacity 0.5s ease;pointer-events:none;}';
+        '#jj-progress{position:fixed;bottom:0;left:0;height:5px;width:0;z-index:9996;border-radius:0 999px 999px 0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(90deg,#8f5cff,#c44dff 30%,#ff00f5 70%,#ff8ff7);background-size:100% 100%,100vw 100%;box-shadow:0 0 10px rgba(255,0,245,.55),0 -1px 6px rgba(190,110,255,.35);opacity:0;transition:opacity 0.5s ease;pointer-events:none;}';
       document.head.appendChild(st);
     }
 
@@ -1982,15 +2142,26 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     requestAnimationFrame(function () { bar.style.opacity = '1'; });
 
     var start = Date.now();
-    var FILL_UNTIL = UNLOCK_SCROLL_AT;  // fill over the speech; once scroll unlocks, track scroll to the end
+    var FILL_UNTIL = UNLOCK_SCROLL_AT;
+    progressSkip = function () { start = Date.now() - FILL_UNTIL; wake(); };  // fill over the speech; once scroll unlocks, track scroll to the end
+    /* h-1128a (Joe: 'the liquid'): a goo bead rides the bar's head and wobbles while it moves, a splash at every tenth of the way, a big one at the end.
+       The loop no longer runs every frame for ever: it fills over the speech, then wakes only for a moment after each scroll (the scrub settles in that time). */
+    var liq = window.jjFx && window.jjFx.liquid ? window.jjFx.liquid(bar, { size: 11 }) : null, lastP = -1, lastDec = -1, ended = false, until = 0, looping = false;
+    function setP(p, scrolling) {
+      if (Math.abs(p - lastP) < 0.0004) return; bar.style.width = (p * 100) + '%'; lastP = p; if (liq) liq.move(700);
+      if (!scrolling) return; var d = Math.floor(p * 10);
+      if (lastDec < 0) lastDec = d; else if (d > lastDec && p < 0.98) { lastDec = d; if (liq) liq.bump(); }
+      if (p >= 0.98) { if (!ended) { ended = true; if (liq) liq.bump(true); } if (window.jjScore) { window.jjScore.award('scroll'); window.jjScore.award('scroll-star'); } } // Space theme + journey star
+    }
     function tick() {
       var e = Date.now() - start;
-      if (e < FILL_UNTIL) bar.style.width = Math.min(100, (e / FILL_UNTIL) * 100) + '%';
-      else { var p = jjScrollProgress(); bar.style.width = (p * 100) + '%';
-        if (p >= 0.98 && window.jjScore) { window.jjScore.award('scroll'); window.jjScore.award('scroll-star'); } } // Space theme + journey star
-      requestAnimationFrame(tick);
+      if (e < FILL_UNTIL) { setP(Math.min(1, e / FILL_UNTIL), false); requestAnimationFrame(tick); return; }
+      setP(jjScrollProgress(), true);
+      if (Date.now() < until) requestAnimationFrame(tick); else looping = false;
     }
-    requestAnimationFrame(tick);
+    function wake() { until = Date.now() + 1600; if (!looping && Date.now() - start >= FILL_UNTIL) { looping = true; requestAnimationFrame(tick); } }
+    ['scroll', 'wheel', 'touchmove', 'keydown', 'resize'].forEach(function (ev) { window.addEventListener(ev, wake, { passive: true }); });
+    looping = true; requestAnimationFrame(tick);
   }
 
   document.addEventListener('click', function (e) {
@@ -2006,6 +2177,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         if (window.jjScore && !(window.jjAudio && window.jjAudio.muted)) window.jjScore.award('sound-on', { x: e.clientX, y: e.clientY });
         lockScroll();
         runBigBang();
+        introEndsAt = Date.now() + POST_CLICK_DELAY + UNLOCK_SCROLL_AT; setTimeout(introSkipShow, 2500 + POST_CLICK_DELAY);
 
         landingTimers.forEach(clearTimeout);
         landingTimers = [];
@@ -2084,11 +2256,10 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
             });
           }
 
-          setTimeout(revealSticky, STICKY_REVEAL_AT);
-          setTimeout(revealNextScenes, NEXT_SCENE_AT);
-          setTimeout(revealTypewriter, TYPEWRITER_AT);
-          setTimeout(unlockScroll, UNLOCK_SCROLL_AT);
+          var seq = [[revealSticky, STICKY_REVEAL_AT], [revealNextScenes, NEXT_SCENE_AT], [revealTypewriter, TYPEWRITER_AT], [unlockScroll, UNLOCK_SCROLL_AT]];
+          seq.forEach(function (q) { q.push(setTimeout(function () { q[3] = true; q[0](); }, q[1])); });
           setupProgressBar();
+          introSkipRun = function () { seq.forEach(function (q) { if (q[3]) return; clearTimeout(q[2]); q[3] = true; try { q[0](); } catch (e) {} }); if (progressSkip) progressSkip(); };
         }, POST_CLICK_DELAY);
 
         return;
@@ -2097,6 +2268,19 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     }
   }, true);
 
+  /* h-1128h (Joe: 'back takes them all the way back to the landing page'): picking Story Time or a case study remembers it (sessionStorage jj-home-return);
+     a Back to the homepage then goes straight to the chooser under a dark cover: Click to begin and the skip run unseen, the page scrolls to the end
+     (intro.js opens the chooser there), and the cover lifts. A fresh visit (not a Back) never does this. */
+  /* h-1201c (UX audit H5): a Back from Storytime or a case study goes straight to the picker that /?choose= opens at once (the old way ran the intro
+     under a dark cover for 10 s+). 'choice' = Story Time or Work, 'work' = the Work view. */
+  (function returnToChooser() {
+    var want = ''; try { want = sessionStorage.getItem('jj-home-return') || ''; sessionStorage.removeItem('jj-home-return'); } catch (e) {}
+    var nav = {}; try { nav = (performance.getEntriesByType('navigation') || [])[0] || {}; } catch (e) {}
+    if (!want || /[?&]choose=/.test(location.search) || nav.type !== 'back_forward') return;
+    if (want === 'chooser') want = 'choice';
+    try { document.documentElement.style.background = '#05070f'; } catch (e) {}
+    location.replace('/?choose=' + (want === 'work' ? 'work' : 'choice'));
+  })();
   function getTranslateX(el) {
     var t = (el && el.style && el.style.transform) || '';
     var m = t.match(/translate(?:3d|X)?\(\s*(-?[\d.]+)/);
@@ -2208,7 +2392,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
    motion stays one fluid movement. The Rive canvas is hidden; the outline art flies; a click pops the FILLED art in (the flight
    carries on) and ticks Planet Hunter (2 parts). ===== */
 (function () {
-  var PGB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';   // JJ_SCORE_BASE: local preview override
+  var PGB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';   // JJ_SCORE_BASE: local preview override
   var ART = { jupiter: { line: PGB + 'score-jupiter-line.webp', fill: PGB + 'score-jupiter.webp', w: 11.5, from: 0.0,  to: 0.98 },
               mars:    { line: PGB + 'score-mars-line.webp',    fill: PGB + 'score-mars.webp',    w: 6.4,  from: 0.03, to: 0.98 } };   // both in from the first scroll, together, for the "Jupiter and Mars" line
   /* [u, left%, top%] along each planet's own path (u 0→1), % of the 16:9 box */
@@ -2290,7 +2474,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
    VISITS: [progress window, side, bottom]. LOOP_END / FLYOFF: when the two-part clip lands (hover loop first, then angrier + exit),
    set LOOP_END to where the loop should wrap and FLYOFF to where the exit starts; the click then plays that instead of the CSS fly-off. ===== */
 (function () {
-  var PGB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';   // JJ_SCORE_BASE: local preview override
+  var PGB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';   // JJ_SCORE_BASE: local preview override
   var VISITS = [ [0.18, 0.30, 'right', '18vh'], [0.48, 0.60, 'right', '42vh'], [0.78, 0.90, 'right', '28vh'] ];   // always from the RIGHT, facing into the page (rule 26) — the middle visit used to come from the left
   var LOOP_END = 6.0, FLYOFF = 6.1, LOOP_RATE = 0.55;   // the shifty loop runs at just over half speed so he lingers; the exit plays at full speed   // hs-alien = shiftygrumpy alien.mp4 re-cut: 0–3s shifty hover, 3–6s the same played backwards (no jump at the wrap), 6.1s → angrier, shoots off up-right, gone by 9.6s
   var st = document.createElement('style');
@@ -2370,7 +2554,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
    Sounds (silent until the files land at the repo root): choose-boo.mp3 on Work, choose-cheer.mp3 then
    choose-narr-1.mp3 ("oooo I love story time") and choose-narr-2.mp3 ("oh me too") on Story Time. */
 (function () {
-  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';
+  var GB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
   var FONT = "'Joes Journey Headline', 'Quicksand', sans-serif";
   var CS = [{"href": "/case-studies/bbc-mobile", "key": "bbc-mobile", "ar": "548/235", "rot": "-3deg", "css": "left:10%;top:12%;width:34%", "pick": "left:6%;top:36%;width:24%", "sats": [{"f": "cs-bbc-mobile-sat0.webp", "l": -9.9, "t": -52.7, "w": 27.7},
     {"f": "cs-bbc-mobile-sat1.webp", "l": 78.1, "t": -52.0, "w": 14.8},
@@ -2500,7 +2684,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       '.jjch-arch .bub img{display:block;width:100%;height:100%;object-fit:cover;}' +
       '@keyframes jjchBob{0%,100%{translate:0 0;}50%{translate:0 -9px;}}' +
       /* the wizard — the narrator, bottom-left, always on; grows for the spark */
-      '.jjch-wiz{position:absolute;left:-6%;bottom:-2vh;height:51vh;aspect-ratio:4/3;pointer-events:none;z-index:20;transform-origin:35% 100%;transition:transform 1.1s cubic-bezier(.34,1.4,.64,1);}' +
+      '.jjch-wiz{position:absolute;left:-6%;bottom:-2vh;height:min(51vh,34vw);aspect-ratio:4/3;pointer-events:none;z-index:20;transform-origin:35% 100%;transition:transform 1.1s cubic-bezier(.34,1.4,.64,1);}' +
       '#jj-choose.spark .jjch-wiz{transform:scale(1.28) translateX(4%);}' +
       '.jjch-wiz video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .5s ease;background:transparent;}' +
       '.jjch-wiz video.on{opacity:1;}' +
@@ -2508,7 +2692,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       '.jjch-wiz .burst i{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c),0 0 18px var(--c);opacity:0;animation:jjchBurst 1.5s ease-out forwards var(--dl);}' +
       '@keyframes jjchBurst{0%{opacity:0;translate:0 0;scale:.3;}12%{opacity:1;}100%{opacity:0;translate:var(--fx) var(--fy);scale:1.4;}}' +
       /* the captions */
-      '.jjch-cap{position:absolute;left:calc(24% + 16px);right:52%;bottom:22vh;font-size:clamp(18px,2.1vw,36px);line-height:1.15;font-weight:700;text-shadow:0 2px 20px rgba(0,0,0,.75),0 0 30px rgba(0,0,0,.5);pointer-events:none;min-height:2.3em;z-index:15;transition:opacity .6s ease,font-size .6s ease;}' +
+      '.jjch-cap{position:absolute;left:max(calc(24% + 16px),calc(-6% + min(51vh,34vw) * .94 + 16px));right:max(8%,calc(52% - 12vw));bottom:22vh;font-size:clamp(18px,2.1vw,36px);line-height:1.15;font-weight:700;text-shadow:0 2px 20px rgba(0,0,0,.75),0 0 30px rgba(0,0,0,.5);pointer-events:none;min-height:2.3em;z-index:15;transition:opacity .6s ease,font-size .6s ease;}' +
       '.jjch-cap.big{text-align:center;font-size:clamp(34px,5vw,86px);left:0;right:0;bottom:9vh;}' +
       '@media(max-width:900px){.jjch-cap{left:30%;right:6%;bottom:14vh;}}' +
       '.pick-work .jjch-cap,.pick-story .jjch-cap{opacity:0;}' +
@@ -2516,6 +2700,9 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       '.jjch-cap b{font-weight:inherit;display:inline-block;width:.08em;height:1em;background:#fff;vertical-align:-.15em;margin-left:.08em;animation:jjchCaret 1s steps(1) infinite;}' +
       '@keyframes jjchCaret{50%{opacity:0;}}' +
       /* Back (the picker) */
+      '.jjch-ret{position:absolute;left:var(--lx,32px);top:16vh;z-index:30;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;font:700 15px/1 ' + FONT + ';cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s ease .6s;overflow:hidden;}' +
+      '.jjch-ret svg{width:18px;height:18px;position:relative;}.jjch-ret span{position:relative;}.jjch-ret::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.5);transform:translateX(-101%);transition:transform .35s ease;}.jjch-ret:hover::before,.jjch-ret:focus-visible::before{transform:none;}.jjch-ret:active{background:#ff00f5;border-color:#ff00f5;}' +
+      '#jj-choose.on:not(.pick-work):not(.pick-story) .jjch-ret{opacity:1;pointer-events:auto;}' +
       '.jjch-back{position:absolute;left:var(--lx,32px);top:16vh;z-index:30;display:inline-flex;align-items:center;gap:10px;height:49px;padding:0 24px 0 18px;border:0;background:transparent;color:#fff;font:700 15px/1 ' + FONT + ';letter-spacing:.14em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s ease;}' +
       '.jjch-back svg{position:relative;z-index:1;width:22px;height:22px;display:block;}' +
       '.jjch-back span{position:relative;z-index:1;}.pick-work .jjch-back{opacity:1;pointer-events:auto;transition-delay:.9s;}' +
@@ -2591,6 +2778,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   }
   function showLast(cap) { cap.classList.add('big'); cap.innerHTML = LAST.split(' ').map(function (w) { var o = '<span class="w">'; for (var i = 0; i < w.length; i++) o += '<i class="on">' + w[i] + '</i>'; return o + '</span>'; }).join(' '); }
   function exitTo(href) {
+    try { sessionStorage.setItem('jj-home-return', 'work'); } catch (x) {}
     var ov = document.getElementById('jj-choose-exit'); if (!ov) { ov = document.createElement('div'); ov.id = 'jj-choose-exit'; document.body.appendChild(ov); }
     var amb = window.jjAudio && window.jjAudio.ambient; if (amb) { try { amb.fade(amb.volume(), 0, 450); } catch (e) {} }
     var say = !!window.jjSay && !muted(); if (say) window.jjSay('great-choice', { again: true });   // 'Great choice!' over the fade, then the case study
@@ -2599,24 +2787,26 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   }
 
   function pick(side, instant) {                                             // a side is chosen: the other sinks and blurs, the wizard casts, the picked one spreads
-    if (picked || busy) return; picked = side; root.classList.remove('hot'); root.querySelectorAll('.lit').forEach(function (h) { h.classList.remove('lit'); });
+    if (picked || busy) return; if (side === 'work' && !instant) histPush('work'); picked = side; root.classList.remove('hot'); root.querySelectorAll('.lit').forEach(function (h) { h.classList.remove('lit'); });
     var go = function () {
       root.classList.add('pick-' + side);
       root.querySelectorAll('.jjch-half').forEach(function (h) { h.setAttribute('data-cursor', h.classList.contains(side) ? 'none' : 'hover'); });   // the picked side is no longer a choice: no orb; the strip is a plain hover
-      if (side === 'story') timers.push(setTimeout(function () { root.classList.add('black'); timers.push(setTimeout(function () { window.location.href = '/storytime'; }, 1150)); }, 1400));
+      if (side === 'story') timers.push(setTimeout(function () { try { sessionStorage.setItem('jj-home-return', 'choice'); } catch (x) {} root.classList.add('black'); timers.push(setTimeout(function () { window.location.href = '/storytime'; }, 1150)); }, 1400));
     };
     if (instant) { go(); return; }
     timers.push(setTimeout(go, 700));                                        // the spread starts while he casts
     wizSpark(null);
   }
-  function unpick() {                                                        // Back, or the strip: the choice again
-    if (!picked || picked === 'story') return; root.classList.remove('pick-work', 'pick-story'); picked = null; showLast(root.querySelector('.jjch-cap'));
+  function unpick(force) {                                                   // Back, or the strip: the choice again (force: 'Not yet' on the Storytime card)
+    if (!picked || (picked === 'story' && !force)) return; root.classList.remove('pick-work', 'pick-story'); picked = null; showLast(root.querySelector('.jjch-cap'));
     root.querySelectorAll('.jjch-half').forEach(function (h) { h.setAttribute('data-cursor', h.classList.contains('story') ? 'story' : 'work'); });
   }
 
   function build() {
     if (root) return root; style();
     root = document.createElement('div'); root.id = 'jj-choose'; root.setAttribute('aria-label', 'What next: Story Time or Work');
+    var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'jjch-ret'; rb.setAttribute('data-cursor', 'hover'); rb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to the story</span>';
+    rb.addEventListener('click', function (e) { e.stopPropagation(); backToStory(); }); root.appendChild(rb);
     function half(kind, bg, title) {
       var h = document.createElement('div'); h.className = 'jjch-half ' + kind; h.setAttribute('data-cursor', 'page');
       h.innerHTML = '<div class="jjch-clip"><div class="jjch-bg" style="background-image:url(' + GB + bg + ')"></div><div class="jjch-dim"></div><div class="jjch-glow"></div><div class="jjch-dream"></div><div class="jjch-sparks"></div></div><div class="jjch-title">' + title + '</div>';
@@ -2682,8 +2872,31 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     heldVids.forEach(play); heldVids = [];
     if (window.jjBB && window.jjBB.resume) window.jjBB.resume();
   }
+  /* h-1128h (Joe: 'it's going to the Story Time vs Work picker after my way auto on scroll ... make the user clear they are about to go to a new area'):
+     the end of the scroll no longer drops you into the chooser: a prompt says the story so far is done and offers the choice; scrolling back takes it away. */
+  var promptEl = null;
+  function promptCss() { if (document.getElementById('jj-next-css')) return; var st = document.createElement('style'); st.id = 'jj-next-css';
+    st.textContent = '#jj-next{position:fixed;left:50%;bottom:16vh;z-index:9990;translate:-50% 12px;width:min(440px,calc(100vw - 32px));padding:24px 26px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;text-align:center;font-family:' + FONT + ';box-shadow:0 24px 60px -20px rgba(0,0,0,.8);opacity:0;pointer-events:none;transition:opacity .4s ease,translate .4s ease;}' +
+      '#jj-next.on{opacity:1;translate:-50% 0;pointer-events:auto;}#jj-next h3{margin:0 0 8px;font:700 clamp(22px,2.1vw,30px)/1.1 ' + FONT + ';}#jj-next p{margin:0 0 18px;font-size:clamp(14px,1vw,17px);line-height:1.45;opacity:.85;}' +
+      '#jj-next .go{position:relative;overflow:hidden;height:50px;padding:0 28px;border-radius:999px;border:1px solid #ff00f5;background:#ff00f5;color:#fff;font:700 16px/1 ' + FONT + ';cursor:pointer;}#jj-next .go span{position:relative;}' +
+      '#jj-next .go::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35);transform:translateX(-101%);transition:transform .35s ease;}#jj-next .go:hover::before,#jj-next .go:focus-visible::before{transform:none;}#jj-next small{display:block;margin-top:12px;font-size:13px;opacity:.6;}';
+    document.head.appendChild(st); }
+  function showPrompt() { promptCss(); if (!promptEl) { promptEl = document.createElement('div'); promptEl.id = 'jj-next'; promptEl.setAttribute('role', 'dialog'); promptEl.setAttribute('aria-label', 'What next');
+      promptEl.innerHTML = '<h3>That\u2019s my way, so far</h3><p>Next: hear the story told properly, or see the work I\u2019ve done.</p><button type="button" class="go" data-cursor="hover"><span>Take your pick</span></button><small>Or scroll back to keep exploring</small>';
+      document.body.appendChild(promptEl); promptEl.querySelector('.go').addEventListener('click', function (e) { e.stopPropagation(); hidePrompt(); open({ direct: true }); }); }
+    promptEl.style.display = ''; requestAnimationFrame(function () { promptEl.classList.add('on'); }); }
+  function hidePrompt(now) { if (!promptEl) return; promptEl.classList.remove('on'); if (now) promptEl.style.display = 'none'; }   /* now: the chooser freezes every animation behind it, so the prompt goes at once */
+  function backToStory() {   /* h-1128h (Joe: 'we should probably have a back button on Story Time vs Work'): close, scroll back a screen into the story, scrolling on again */
+    close(); var L = window.lenis || window.__lenis;
+    try { if (L) { L.start(); L.scrollTo(Math.max(0, (window.scrollY || 0) - innerHeight * 1.1), { duration: 1.1 }); } else window.scrollBy(0, -innerHeight); } catch (e) {}
+    try { if (window.gsap) { gsap.to('.next-section-button', { opacity: 1, duration: .5 }); gsap.to('.fly-rive, #jj-flyer', { opacity: 1, duration: .5 }); } } catch (e) {} }
+  /* h-1201c (UX audit H3: Back from the Work view left the site): opening the picker and picking Work each add a history step; Back walks them back */
+  var histOn = false;
+  function histPush(tag) { try { history.pushState({ jjc: tag }, ''); histOn = true; } catch (e) {} }
+  window.addEventListener('popstate', function () { if (!histOn) return; if (isOpen && picked === 'work') { unpick(); return; } if (isOpen) { histOn = false; backToStory(); } });
   function open(opts) {
-    opts = opts || {}; if (isOpen) { if (opts.pick && !picked) pick(opts.pick, true); return; } build(); isOpen = true; picked = null; busy = false; document.body.classList.add('jj-choose-open'); holdBehind(); clearTimeout(coverT); coverT = setTimeout(coverOn, 1900);
+    if (!opts) { if (!isOpen) showPrompt(); return; }   /* intro.js at the end of the scroll: the prompt first */
+    opts = opts || {}; hidePrompt(true); if (isOpen) { if (opts.pick && !picked) pick(opts.pick, true); return; } build(); isOpen = true; picked = null; busy = false; document.body.classList.add('jj-choose-open'); holdBehind(); clearTimeout(coverT); coverT = setTimeout(coverOn, 1900);
     root.classList.remove('pick-work', 'pick-story', 'black', 'spark', 'hot');
     var cap = root.querySelector('.jjch-cap'); cap.innerHTML = ''; cap.classList.remove('big');
     root.querySelectorAll('video').forEach(play);
@@ -2693,9 +2906,10 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     ivals.push(setInterval(function () { if (paused) return; worldIx = (worldIx + 1) % ws.length; ws.forEach(function (w, i) { w.classList.toggle('on', i === worldIx); }); }, 2600));
     ivals.push(setInterval(function () { document.querySelectorAll('video').forEach(function (v) { if (!v.closest('#jj-choose') && !v.paused) { heldVids.push(v); v.pause(); } }); }, 1000));   // clips that start up behind us later (the companion, a peeking alien) are held too — hidden video still decodes
     if (opts.pick) { showLast(cap); pick(opts.pick, true); } else typeLines(cap);
+    if (opts.direct) histPush('choice');
   }
   function close() {
-    if (!isOpen) return; isOpen = false; clearAll(); coverOff(); document.body.classList.remove('jj-choose-open'); releaseBehind();
+    hidePrompt(); if (!isOpen) return; isOpen = false; clearAll(); coverOff(); document.body.classList.remove('jj-choose-open'); releaseBehind();
     root.classList.remove('on', 'hot', 'pick-work', 'pick-story', 'spark', 'black'); picked = null; busy = false; root.querySelectorAll('.lit').forEach(function (h) { h.classList.remove('lit'); });
     root.querySelectorAll('video').forEach(function (v) { try { v.pause(); } catch (e) {} });
   }
@@ -2820,7 +3034,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   /* h-1012c: the four looping backgrounds of the horizontal scroll (waves, roads, code rain, rocket) are rebuilt as pictures the browser moves (rv-scenes.js, made from
      the Rive files themselves: see experiments/rive-rebuild). It takes each wrapper over once its pictures are in (el._jjNoRive: that Rive file then stays asleep, above);
      if it does not load, Rive carries on as before. /?rive=1 keeps Rive, to compare. */
-  if (!/[?&]rive=1\b/.test(location.search)) { var rvGo = function () { var sc = document.createElement('script'); sc.src = (window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/') + 'rv-scenes.js?v=1'; sc.async = true; document.head.appendChild(sc); };
+  if (!/[?&]rive=1\b/.test(location.search)) { var rvGo = function () { var sc = document.createElement('script'); sc.src = (window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/') + 'rv-scenes.js?v=1'; sc.async = true; document.head.appendChild(sc); };
     if (document.readyState === 'complete') setTimeout(rvGo, 1200); else window.addEventListener('load', function () { setTimeout(rvGo, 1200); }); }
 })();
 

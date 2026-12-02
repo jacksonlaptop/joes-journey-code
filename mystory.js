@@ -1,4 +1,4 @@
-window.jjQL = window.jjQL || function () { var Q = window.jjQuality; return Q ? Q.level : ((window.jjLite && window.jjLite.on) ? 1 : 3); };   /* m-1110a: Grandad is 'the wizard' (Storytime's narrator is someone else). m-1107a: the site's picture level, 0 Ultra lite .. 3 Full power (site-footer f-1107a) */
+window.jjQL = window.jjQL || function () { var Q = window.jjQuality; return Q ? Q.level : ((window.jjLite && window.jjLite.on) ? 1 : 3); };   /* m-1126c: a closed case no longer stays standing in the middle of the wall · m-1126b: the case made mystical (Joe: 'a bit more mystical'): a turning aura, light rays that burst as it opens, motes rising off the disc, a holographic sheen, a starry dusk behind · m-1126a: the games slide opens a game CASE (it lifts out of the wall, swings open: note + like/dislike on the sleeve, the disc turning in its tray), replacing JJ TV (Joe, 26 Nov) · m-1110a: Grandad is 'the wizard' (Storytime's narrator is someone else). m-1107a: the site's picture level, 0 Ultra lite .. 3 Full power (site-footer f-1107a) */
 /* jjClipSrc(base[, query]): ONE <source> per clip, the format this browser should use (Safari: the HEVC-alpha .mov; everyone else: the VP9-alpha .webm), so nothing downloads or probes the other */
 if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return function (b, q) { if (hevc === null) { try { hevc = !window.chrome && !!document.createElement('video').canPlayType('video/mp4; codecs="hvc1"'); } catch (e) { hevc = false; } } q = q || ''; return hevc ? '<source src="' + b + '.mov' + q + '" type=\'video/mp4; codecs="hvc1"\'>' : '<source src="' + b + '.webm' + q + '" type="video/webm">'; }; })();
 /* ============================================================================
@@ -10,15 +10,15 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
    the NEXT ↓ button, and the bottom era anchor nav (click = scroll to era).
 
    WEBFLOW: load before </body> on the Storytime page (after storytime.js):
-     <script src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/mystory.js?v=1"></script>
+     <script src="https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/mystory.js?v=1"></script>
    It appends itself to <body> (or to #jj-mystory-mount if that div exists).
    All copy/eras/years live in the CONFIG below.
    ============================================================================ */
 (function () {
-  window.JJ_MYSTORY_BUILD = 'm-1107a the four picture levels: Lite and Ultra lite skip far slides and far sky (the skipfar switch), still sky layers (no parallax), era scenery as stills; Ultra lite holds the sky\'s twinkle; fewer finale specks; the sound bars rest when muted · m-1008b "Let there be Joe" is spoken as the light lands, after the tale\'s last line · m-1008a the sleep rule finished: steps and the finale animate only on screen, eras only while showing, clips play only on screen and loops far away give their decoder back, the map canvas is drawn on approach; a score card or panel no longer re-styles the story; BEHIND A SWITCH, off by default (?skipfar=1, or =steps / =sky for one half): steps and eras more than a screen away are not rendered, and the sky hides what is far; m-1007a dormant until the hand-over: nothing is built under the tale (jjTale / jj:mystory-prefetch, -wake, -ready, -lift, -sleep), sleepable after a replay, the opacity polls are gone; m-1002a the sound moon: quiet (sound on, nothing playing) keeps the light moon with resting bars, only muted goes dark; m-1001b the octopus is a story layer in front of the photos and comes back after his ink jet; the J rocket rises at under half speed; the homepage Jupiter + Mars in the Information Age sky · m-1001 the modern map is drawn in code (dot-matrix world, pins from real lat/long, trails, scanlines); old-map projection config ready · m-0930d the coral octopus is the Precambrian award (no flip; the purple one retired), Joe\u2019s rocket flies with flames, the UFO hovers on thrusters · m-0930c Joe\u2019s octopus swims the Precambrian sea (ms-octopus-swim), no easel, Mars + Jupiter for the ringed planet, a narrower Figma middle pane · m-0930b volcano eruption (click, Blender one-shot + code fallback, Prehistoric achievement), creatures back to their stepped frames, themed film skip buttons, Figma page list back (one column, Wanda first, prompts), exam CTA as the Replay Storytime banner, finale settles on a return · m-0930 Blender volcano + campfire, crossfaded creature frames, J banner cloth, cinema hover in the dark + themed X, no Canada on map one, Super Reel flatter window + bigger phones, scroll fades, captions · m-0928 drag hint (fire + post-it), fire drag no longer freezes the cursor, slower shadows, Taiwan pill between slides, dream room never upscales Joe, BIMA statues, Super Reel even spacing + phones fade · m-0917 perf governor + block captions + one games slide + header on the nav line · M111 - Big Bang and quiz achievements wired';
+  window.JJ_MYSTORY_BUILD = 'm-1201b the overlaps (UX audit): the birth-year card stays on its own slide and clear of the words, pictures and Hire Joe fade under the HUD, Next steps aside for a caption · m-1128i the History Exam track fills with liquid as you answer (a splash per right answer, a sad drip on a wrong one) · m-1128h the hunt: a gem over each era on the bar lights up when that era\'s secret is found; all six pay Treasure Hunter · m-1128g film series (Toy Story 1, 2 and 4 behind 3) stacked on the cinema wall (LOTR, Star Wars, How to Train Your Dragon, Toy Story, Paddington) and listed in the pop-up · m-1128f only a series opens its booklet (Fable, FIFA 10 to 15), to the other covers; series sit stacked on the wall; the found pill on the cover · m-1128e pop-ups wait until Let there be Joe has landed · m-1128d the booklet\'s Open pill and page corner are still (no blur, no constant motion; Joe: nothing that adds to memory or graphics) · m-1128c the game case: the disc sits centred in its half (wide Game Boy Advance cases too), Joe\'s quote on the booklet cover, Did you play it? above the disc · m-1128b the era nav is liquid: the current era sits on a goo pill that flows to the next (pinch-off blobs, jelly landing, splash) and a bead follows your hover; the looping glow is gone · m-1128a every game case has its own instruction booklet under the clips (the machine\'s band, the box art, Instruction booklet; it lifts once by itself and opens to Joe\'s notes on page 2) · m-1127c the game case opens like a black DVD case (disc well and hub on the right, clips holding the booklet on the left) · m-1127b far slides and far sky skipped for everyone (the lag audit) · m-1127a your timeline next to mine (the birth-year question on the games slide, your ages in the era header, You on the year ruler) · m-1107a the four picture levels: Lite and Ultra lite skip far slides and far sky (the skipfar switch), still sky layers (no parallax), era scenery as stills; Ultra lite holds the sky\'s twinkle; fewer finale specks; the sound bars rest when muted · m-1008b "Let there be Joe" is spoken as the light lands, after the tale\'s last line · m-1008a the sleep rule finished: steps and the finale animate only on screen, eras only while showing, clips play only on screen and loops far away give their decoder back, the map canvas is drawn on approach; a score card or panel no longer re-styles the story; BEHIND A SWITCH, off by default (?skipfar=1, or =steps / =sky for one half): steps and eras more than a screen away are not rendered, and the sky hides what is far; m-1007a dormant until the hand-over: nothing is built under the tale (jjTale / jj:mystory-prefetch, -wake, -ready, -lift, -sleep), sleepable after a replay, the opacity polls are gone; m-1002a the sound moon: quiet (sound on, nothing playing) keeps the light moon with resting bars, only muted goes dark; m-1001b the octopus is a story layer in front of the photos and comes back after his ink jet; the J rocket rises at under half speed; the homepage Jupiter + Mars in the Information Age sky · m-1001 the modern map is drawn in code (dot-matrix world, pins from real lat/long, trails, scanlines); old-map projection config ready · m-0930d the coral octopus is the Precambrian award (no flip; the purple one retired), Joe\u2019s rocket flies with flames, the UFO hovers on thrusters · m-0930c Joe\u2019s octopus swims the Precambrian sea (ms-octopus-swim), no easel, Mars + Jupiter for the ringed planet, a narrower Figma middle pane · m-0930b volcano eruption (click, Blender one-shot + code fallback, Prehistoric achievement), creatures back to their stepped frames, themed film skip buttons, Figma page list back (one column, Wanda first, prompts), exam CTA as the Replay Storytime banner, finale settles on a return · m-0930 Blender volcano + campfire, crossfaded creature frames, J banner cloth, cinema hover in the dark + themed X, no Canada on map one, Super Reel flatter window + bigger phones, scroll fades, captions · m-0928 drag hint (fire + post-it), fire drag no longer freezes the cursor, slower shadows, Taiwan pill between slides, dream room never upscales Joe, BIMA statues, Super Reel even spacing + phones fade · m-0917 perf governor + block captions + one games slide + header on the nav line · M111 - Big Bang and quiz achievements wired';
   try { console.log('%c[JJ] mystory.js build: ' + window.JJ_MYSTORY_BUILD, 'color:#FF00F5;font-weight:bold'); } catch (e) {}
 
-  var GB = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';
+  var GB = 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';
   /* demo pages can point at local copies via window.JJ_SPRITE_BASE */
   var SB = window.JJ_SPRITE_BASE || GB;
 
@@ -478,29 +478,31 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     /* step 1 — the games, all on one slide, ringed round the caption like the film posters. Every one blows up like a film:
        `cap` is the headline, `stars` my IGN-style score out of 5 (PLACEHOLDER scores + captions until Joe sets them),
        `note` a line under it, `extra` more covers shown in the card (Fable I-III), `party` the confetti find.
-       game-ph-*.jpg are PLACEHOLDER covers (Quake II, PES 5, Virtua Tennis, Mario Party 8, Fable II + III). */
+       game-ph-*.jpg are PLACEHOLDER covers (Quake II, PES 5, Virtua Tennis, Mario Party 8, Fable II + III).
+       `plat` = the machine on the instruction booklet's band (m-1128a; my GUESSES, Joe to correct): gb gba n64 wii pc ps2 ps3 xbox x360 dc. */
     1: [
-      { src: 'game1-00.jpg', x: 3.0,  y: 27.0, w: 10.0, rot: -6.0, game: 1, stars: 4.5, hoverCap: false, cap: 'Pokémon Red', note: 'Where the obsession started' },
-      { src: 'game1-04.jpg', x: 17.0, y: 13.0, w: 8.0,  rot: 5.0,  game: 1, stars: 4,   hoverCap: false, cap: 'SimCity 2000', note: 'My first taste of designing systems (and deleting them with a tornado)' },
-      { src: 'game1-05.jpg', x: 27.6, y: 11.5, w: 7.4,  rot: -4.0, game: 1, stars: 5,   hoverCap: false, cap: 'Super Mario 64', note: 'Still the best feeling jump in games' },
-      { src: 'game-fifa10.jpg', x: 38.2, y: 12.0, w: 7.2, rot: -3.0, game: 1, stars: 4.5, hoverCap: false, cap: 'FIFA 10', note: 'Spent a lot of time on these games, this was the best (or 12)' },   /* moved from the small-town slide (Joe, 2026-09-24); PLACEHOLDER stars */
-      { src: 'game-ph-quake2.jpg', x: 48.6, y: 13.0, w: 7.4, rot: 4.0, game: 1, stars: 4, hoverCap: false, cap: 'Quake II', note: 'Far too young for this one' },
-      { src: 'game2-04.jpg', x: 59.2, y: 11.0, w: 8.4,  rot: 6.0,  game: 1, stars: 5,   hoverCap: false, cap: 'World of Warcraft', party: true, found: '★ You found my most played game ★', award: 'mostplayed', jig: 1,
+      { src: 'game1-00.jpg', x: 3.0,  y: 27.0, w: 10.0, rot: -6.0, game: 1, plat: 'gb', stars: 4.5, hoverCap: false, cap: 'Pokémon Red', note: 'Where the obsession started' },
+      { src: 'game1-04.jpg', x: 17.0, y: 13.0, w: 8.0,  rot: 5.0,  game: 1, plat: 'pc', stars: 4,   hoverCap: false, cap: 'SimCity 2000', note: 'My first taste of designing systems (and deleting them with a tornado)' },
+      { src: 'game1-05.jpg', x: 27.6, y: 11.5, w: 7.4,  rot: -4.0, game: 1, plat: 'n64', stars: 5,   hoverCap: false, cap: 'Super Mario 64', note: 'Still the best feeling jump in games' },
+      { src: 'game-fifa10.jpg', x: 38.2, y: 12.0, w: 7.2, rot: -3.0, game: 1, plat: 'x360', stars: 4.5, hoverCap: false, cap: 'FIFA 10 to 15', note: 'Spent a lot of time on these games, this was the best (or 12)',
+        extra: 'game-ph-fifa11.jpg|FIFA 11|game-ph-fifa12.jpg|FIFA 12|game-ph-fifa13.jpg|FIFA 13|game-ph-fifa14.jpg|FIFA 14|game-ph-fifa15.jpg|FIFA 15' },   /* m-1128f (Joe): the series; FIFA 11-15 covers are PLACEHOLDERS */   /* moved from the small-town slide (Joe, 2026-09-24); PLACEHOLDER stars */
+      { src: 'game-ph-quake2.jpg', x: 48.6, y: 13.0, w: 7.4, rot: 4.0, game: 1, plat: 'pc', stars: 4, hoverCap: false, cap: 'Quake II', note: 'Far too young for this one' },
+      { src: 'game2-04.jpg', x: 59.2, y: 11.0, w: 8.4,  rot: 6.0,  game: 1, plat: 'pc', stars: 5,   hoverCap: false, cap: 'World of Warcraft', party: true, found: '★ You found my most played game ★', award: 'mostplayed', jig: 1,
         note: 'I spent many a year playing this with my Dad and Brother...not time wasted in my eyes! (kinda)' },
-      { src: 'game2-03.jpg', x: 71.0, y: 13.5, w: 7.6,  rot: -7.0, game: 1, stars: 4.5, hoverCap: false, cap: 'Dark Age of Camelot', note: 'Leading raids at 7, building guilds at 8', jig: 1 },
-      { src: 'game-ph-pes5.jpg', x: 82.2, y: 12.0, w: 7.6, rot: 6.0, game: 1, stars: 4.5, hoverCap: false, cap: 'Pro Evolution Soccer 5', note: 'Master League, every summer' },
-      { src: 'game2-05.jpg', x: 88.8, y: 49.5, w: 8.0,  rot: 8.0,  game: 1, stars: 4.5, hoverCap: false, cap: 'The Sims 2', note: 'Mostly built houses. Rarely played the people', jig: 1 },
-      { src: 'game-ph-virtuatennis.jpg', x: 4.0, y: 52.0, w: 8.0, rot: -5.0, game: 1, stars: 4, hoverCap: false, cap: 'Virtua Tennis', note: 'The arcade one. Unbeatable with a mate' },
-      { src: 'game1-06.jpg', x: 13.6, y: 70.0, w: 7.4,  rot: -6.0, game: 1, stars: 4.5, hoverCap: false, cap: 'RollerCoaster Tycoon', note: 'UX lesson one: people will queue for anything if the path is clear' },
-      { src: 'game2-06.jpg', x: 24.9, y: 71.0, w: 7.4,  rot: 5.0,  game: 1, stars: 4,   hoverCap: false, cap: 'Counter-Strike', note: 'LAN cafes and dust2' },
-      { src: 'game-mw2.jpg', x: 36.2, y: 70.5, w: 7.4, rot: -4.0, game: 1, stars: 4.5, hoverCap: false, cap: 'Call of Duty: Modern Warfare 2', note: 'Spent even longer on this one, an embarrassing amount...' },   /* moved from the small-town slide (Joe, 2026-09-24); PLACEHOLDER stars */
-      { src: 'game1-07.jpg', x: 47.8, y: 66.5, w: 7.4,  rot: -7.0, game: 1, stars: 4.5, hoverCap: false, cap: 'Mario Kart: Super Circuit', note: 'Blue shells taught me about fairness in design', jig: 1 },
-      { src: 'game2-07.jpg', x: 59.0, y: 70.0, w: 7.4,  rot: 8.0,  game: 1, stars: 5,   hoverCap: false, cap: 'Fable, Fable II & Fable III', jig: 1,
+      { src: 'game2-03.jpg', x: 71.0, y: 13.5, w: 7.6,  rot: -7.0, game: 1, plat: 'pc', stars: 4.5, hoverCap: false, cap: 'Dark Age of Camelot', note: 'Leading raids at 7, building guilds at 8', jig: 1 },
+      { src: 'game-ph-pes5.jpg', x: 82.2, y: 12.0, w: 7.6, rot: 6.0, game: 1, plat: 'ps2', stars: 4.5, hoverCap: false, cap: 'Pro Evolution Soccer 5', note: 'Master League, every summer' },
+      { src: 'game2-05.jpg', x: 88.8, y: 49.5, w: 8.0,  rot: 8.0,  game: 1, plat: 'pc', stars: 4.5, hoverCap: false, cap: 'The Sims 2', note: 'Mostly built houses. Rarely played the people', jig: 1 },
+      { src: 'game-ph-virtuatennis.jpg', x: 4.0, y: 52.0, w: 8.0, rot: -5.0, game: 1, plat: 'dc', stars: 4, hoverCap: false, cap: 'Virtua Tennis', note: 'The arcade one. Unbeatable with a mate' },
+      { src: 'game1-06.jpg', x: 13.6, y: 70.0, w: 7.4,  rot: -6.0, game: 1, plat: 'pc', stars: 4.5, hoverCap: false, cap: 'RollerCoaster Tycoon', note: 'UX lesson one: people will queue for anything if the path is clear' },
+      { src: 'game2-06.jpg', x: 24.9, y: 71.0, w: 7.4,  rot: 5.0,  game: 1, plat: 'pc', stars: 4,   hoverCap: false, cap: 'Counter-Strike', note: 'LAN cafes and dust2' },
+      { src: 'game-mw2.jpg', x: 36.2, y: 70.5, w: 7.4, rot: -4.0, game: 1, plat: 'x360', stars: 4.5, hoverCap: false, cap: 'Call of Duty: Modern Warfare 2', note: 'Spent even longer on this one, an embarrassing amount...' },   /* moved from the small-town slide (Joe, 2026-09-24); PLACEHOLDER stars */
+      { src: 'game1-07.jpg', x: 47.8, y: 66.5, w: 7.4,  rot: -7.0, game: 1, plat: 'gba', stars: 4.5, hoverCap: false, cap: 'Mario Kart: Super Circuit', note: 'Blue shells taught me about fairness in design', jig: 1 },
+      { src: 'game2-07.jpg', x: 59.0, y: 70.0, w: 7.4,  rot: 8.0,  game: 1, plat: 'xbox', stars: 5,   hoverCap: false, cap: 'Fable, Fable II & Fable III', jig: 1,
         extra: 'game-ph-fable2.jpg|Fable II|game-ph-fable3.jpg|Fable III',
         note: 'The storybook worlds, the humour, the choices…these shaped how I design. And if the Storytime voiceover felt familiar, this is what I was going for…' },
-      { src: 'game-ph-marioparty8.jpg', x: 70.2, y: 71.0, w: 7.4, rot: -5.0, game: 1, stars: 4, hoverCap: false, cap: 'Mario Party 8', note: 'This still holds up very well' },
-      { src: 'game-ph-swg.jpg', x: 79.6, y: 71.0, w: 7.4, rot: 6.0, game: 1, stars: 4.5, hoverCap: false, cap: 'Star Wars Galaxies', note: 'PLACEHOLDER note' },
-      { src: 'game-ph-lbp.jpg', x: 91.4, y: 31.0, w: 5.8, rot: -4.0, game: 1, stars: 4.5, hoverCap: false, cap: 'LittleBigPlanet', note: 'PLACEHOLDER note' }   /* PLACEHOLDER cover, score + note (Joe, 2026-09-24): right column, between PES and The Sims */   /* PLACEHOLDER cover (Joe, 2026-09-24) */
+      { src: 'game-ph-marioparty8.jpg', x: 70.2, y: 71.0, w: 7.4, rot: -5.0, game: 1, plat: 'wii', stars: 4, hoverCap: false, cap: 'Mario Party 8', note: 'This still holds up very well' },
+      { src: 'game-ph-swg.jpg', x: 79.6, y: 71.0, w: 7.4, rot: 6.0, game: 1, plat: 'pc', stars: 4.5, hoverCap: false, cap: 'Star Wars Galaxies', note: 'PLACEHOLDER note' },
+      { src: 'game-ph-lbp.jpg', x: 91.4, y: 31.0, w: 5.8, rot: -4.0, game: 1, plat: 'ps3', stars: 4.5, hoverCap: false, cap: 'LittleBigPlanet', note: 'PLACEHOLDER note' }   /* PLACEHOLDER cover, score + note (Joe, 2026-09-24): right column, between PES and The Sims */   /* PLACEHOLDER cover (Joe, 2026-09-24) */
     ],
     /* step 3 — the first animation. `vid` makes the card a video: poster + play badge, and clicking it
        opens the player lightbox (same chrome as the films). */
@@ -514,7 +516,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     ],
     /* step 5 — favourite films. Captions live in the blown-up card only, never on hover. */
     3: [
-      { jig: 1, src: 'film-02.jpg', title: 'The Lord of the Rings', x: 11.96, y: 48.82, w: 8.28, rot: 5.61, cap: 'Best trilogy', hoverCap: false },
+      { jig: 1, src: 'film-02.jpg', series: 'film-ph-lotr2.jpg|The Two Towers|film-ph-lotr3.jpg|The Return of the King', title: 'The Lord of the Rings', x: 11.96, y: 48.82, w: 8.28, rot: 5.61, cap: 'Best trilogy', hoverCap: false },
       { jig: 1, src: 'film-03.jpg', title: 'Stardust', x: 81.37, y: 50.84, w: 8.29, rot: 7.99, cap: 'Most magical', hoverCap: false },
       /* the favourite — finding it sets off a Day of the Dead burst + a little marimba flourish */
       { jig: 1, src: 'film-04.jpg', title: 'The Book of Life', x: 74.19, y: 18, w: 9.22, rot: 8.11, cap: 'Probably my favourite?', hoverCap: false, pin: true,
@@ -525,21 +527,21 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       { src: 'film-07.jpg', title: 'Cloud Atlas', x: 61.06, y: 59.95, w: 7.17, rot: 11.12, cap: 'Most underrated', hoverCap: false },
       { jig: 1, src: 'film-08.jpg', title: 'Oldboy', x: 49.63, y: 17.74, w: 8.2, rot: 10.53, cap: 'Favourite foreign film', hoverCap: false },
       { src: 'film-09.jpg', title: 'Shutter Island', x: 89.98, y: 64.1, w: 4.15, rot: -10.82, cap: 'The film that got me into films', hoverCap: false },
-      { src: 'film-10.jpg', title: 'Star Wars: A New Hope', x: 73.54, y: 68.47, w: 4.02, rot: 8.3, cap: 'Most nostalgic', hoverCap: false },
+      { src: 'film-10.jpg', series: 'film-ph-sw5.jpg|The Empire Strikes Back|film-ph-sw6.jpg|Return of the Jedi', title: 'Star Wars: A New Hope', x: 73.54, y: 68.47, w: 4.02, rot: 8.3, cap: 'Most nostalgic', hoverCap: false },
       { src: 'film-11.jpg', title: 'The Matrix', x: 21.82, y: 83.88, w: 4.09, rot: -6.12, cap: 'Coolest film (shoutout Neo)', hoverCap: false },
       { src: 'film-12.jpg', title: 'The Lion King', x: 7.28, y: 72.12, w: 4.1, rot: -16.02, cap: 'Best Disney', hoverCap: false },
       { src: 'film-13.jpg', title: 'Princess Mononoke', x: 6.8, y: 31.89, w: 4.1, rot: -7.02, cap: 'First Studio Ghibli', hoverCap: false },
-      { jig: 1, src: 'film-14.jpg', title: 'Paddington', x: 46.02, y: 56.29, w: 6.4, rot: 6.81, cap: 'Best Sunday film', hoverCap: false },
+      { jig: 1, src: 'film-14.jpg', series: 'film-ph-pad2.jpg|Paddington 2', title: 'Paddington', x: 46.02, y: 56.29, w: 6.4, rot: 6.81, cap: 'Best Sunday film', hoverCap: false },
       { src: 'film-15.jpg', title: '10 Things I Hate About You', x: 91.92, y: 41.44, w: 4.61, rot: 9.2, cap: 'Best teen film', hoverCap: false },
       { src: 'film-16.jpg', title: 'About Time', x: 87.67, y: 21.45, w: 4.12, rot: -11.85, cap: 'Most beautiful', hoverCap: false },
       { src: 'film-17.jpg', title: '300', x: 80.18, y: 8.1, w: 4.18, rot: 12.43, cap: 'Coolest style', hoverCap: false },
-      { src: 'film-18.jpg', title: 'How to Train Your Dragon 2', x: 62.86, y: 11.26, w: 4.61, rot: -10.1, cap: 'Most I’ve cried at the cinema :(', hoverCap: false },
+      { src: 'film-18.jpg', series: 'film-ph-httyd1.jpg|How to Train Your Dragon|film-ph-httyd3.jpg|The Hidden World', title: 'How to Train Your Dragon 2', x: 62.86, y: 11.26, w: 4.61, rot: -10.1, cap: 'Most I’ve cried at the cinema :(', hoverCap: false },
       { src: 'film-19.jpg', title: 'Lion', x: 37.41, y: 8.53, w: 4.18, rot: -7.7, cap: 'Best true story', hoverCap: false },
       { src: 'film-20.jpg', title: 'Parasite', x: 70.99, y: 50.17, w: 4.12, rot: 0.0, cap: 'Great twist', hoverCap: false },
       { src: 'film-21.jpg', title: 'Puss in Boots: The Last Wish', x: 83.07, y: 76.59, w: 4.06, rot: -13.1, cap: 'Shouldn’t be this good', hoverCap: false },
       { src: 'film-22.jpg', title: 'The Notebook', x: 38.11, y: 70.78, w: 4.12, rot: 0.0, cap: 'Favourite romance', hoverCap: false },
       { src: 'film-23.jpg', title: 'Superbad', x: 15.62, y: 25.42, w: 4.12, rot: 6.99, cap: 'Best sleepover film', hoverCap: false },
-      { src: 'film-24.jpg', title: 'Toy Story 3', x: 72.58, y: 86.15, w: 4.43, rot: -8.69, cap: 'Best sequel', hoverCap: false },
+      { src: 'film-24.jpg', series: 'film-ph-ts1.jpg|Toy Story|film-ph-ts2.jpg|Toy Story 2|film-ph-ts4.jpg|Toy Story 4', title: 'Toy Story 3', x: 72.58, y: 86.15, w: 4.43, rot: -8.69, cap: 'Best sequel', hoverCap: false },
       /* the twist: it's invisible on the page — you only find it by clicking, and then it appears */
       { src: 'film-25.jpg', title: 'The Prestige', x: 59.03, y: 89.27, w: 4.12, rot: 10.05, cap: 'Best twist', hoverCap: false, secret: true },
       { src: 'film-26.jpg', title: 'Into the Wild', x: 13.3, y: 87.6, w: 4.36, rot: 13.31, cap: 'Great true story adventure', hoverCap: false },
@@ -1540,6 +1542,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   '#jjms-quiz .qtrack::before{content:"";position:absolute;left:2%;right:2%;bottom:13px;height:2px;border-radius:2px;' +
     'background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,0,245,.4));}' +
   '#jjms-quiz .qtick{position:absolute;bottom:9px;width:2px;height:10px;background:rgba(255,255,255,.3);transform:translateX(-50%);}' +
+  '#jjms-quiz .qfill{position:absolute;left:2%;bottom:12px;height:4px;border-radius:0 999px 999px 0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),linear-gradient(90deg,#8f5cff,#ff00f5);box-shadow:0 0 8px rgba(255,0,245,.5);transition:width .7s cubic-bezier(.55,0,.25,1.15);}' +   /* m-1128i (the liquid list: the exam track) */
   '#jjms-quiz .qspr{position:absolute;bottom:17px;height:48px;transform:translateX(-50%);' +
     'transition:left .6s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));' +
     'animation:jjqBob 3.2s ease-in-out infinite;}' +
@@ -1735,7 +1738,9 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     'padding:14px 22px;cursor:pointer;display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none;transition:opacity .5s ease;}' +
   '#jjms-next>*{position:relative;z-index:1;}' +
   '.jjms-eraghost{display:none !important;}' +   /* just the NEXT button now: no previous/next era pills beside it (Joe, 2026-09-25) */
-  '#jjms-next.on{opacity:1;pointer-events:auto;}#jjms-next:hover::before{filter:brightness(1.25);}' +
+  '#jjms .trav[style*="--chO"] > *{opacity:var(--chO,1)!important;}' +   /* m-1201b: a stacked set fades under the HUD too (clearChrome sets --chO on it; its own opacity belongs to the slide's choreography) */
+  '#jjms-next.on{opacity:1;pointer-events:auto;}#jjms-next.on.dodge{opacity:0;pointer-events:none;transition:opacity .2s ease;}' +   /* m-1201b: a caption passing under it wins; Next comes back once the words have gone by */
+  '#jjms-next:hover::before{filter:brightness(1.25);}' +
   '#jjms-next .ar{display:inline-block;animation:jjmsA 1.6s ease-in-out infinite;}' +
   '@keyframes jjmsA{0%,100%{transform:translateY(-2px);}50%{transform:translateY(3px);}}' +
   /* the Taiwan cut-scene */
@@ -1866,19 +1871,20 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   '#jjms-nav.on{opacity:1;pointer-events:auto;}' +
   /* isolate so the current item can hold its glow BEHIND the text without sinking under the nav bg */
   '#jjms-nav a{position:relative;isolation:isolate;color:rgba(238,242,248,.72);text-decoration:none;font-size:19px;font-weight:700;' +
-    'letter-spacing:.02em;padding:6px 14px;border-radius:8px;transition:color .25s,font-size .25s,text-shadow .25s;white-space:nowrap;}' +
+    'letter-spacing:.02em;padding:6px 14px;border-radius:8px;transition:color .25s,scale .35s cubic-bezier(.3,1.4,.5,1),text-shadow .25s;white-space:nowrap;z-index:1;}' +
   '#jjms-nav a:hover{color:#fff;}' +
-  '#jjms-nav a.cur{color:#fff;font-size:23px;text-shadow:0 0 14px rgba(255,255,255,.5),0 0 30px rgba(255,0,245,.6);}' +
+  '#jjms-nav a.cur{color:#fff;scale:1.21;text-shadow:0 0 14px rgba(255,255,255,.5),0 0 30px rgba(255,0,245,.6);}' +   /* m-1128b: it grows by scale (the words beside it stay put, so the liquid knows where to go) */
   /* every era carries a soft white halo behind it (like the design); the current one glows magenta */
   '#jjms-nav a::before{content:"";position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;' +
     'width:150%;height:290%;border-radius:50%;filter:blur(7px);opacity:.5;transition:opacity .3s ease;' +
     'background:radial-gradient(ellipse at center,rgba(255,255,255,.26) 0%,rgba(255,255,255,.10) 42%,transparent 70%);}' +
   '#jjms-nav a:hover::before{opacity:.85;}' +
   /* the distinct radial glow behind the current era — and it breathes */
-  '#jjms-nav a.cur::before{width:172%;height:360%;opacity:1;' +
-    'background:radial-gradient(ellipse at center,rgba(255,0,245,.55) 0%,rgba(150,70,255,.36) 34%,rgba(90,90,255,.15) 56%,transparent 74%);' +
-    'animation:jjmsNavGlow 2.6s ease-in-out infinite;}' +
-  '@keyframes jjmsNavGlow{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(.9);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}}' +
+  '#jjms-nav a.cur::before{opacity:0;}' +   /* m-1128b (Joe: 'the liquid'): the looping glow is gone; a liquid pill flows from era to era instead */
+  '#jjms-nav .lqw{position:absolute;inset:0;z-index:0;pointer-events:none;filter:url(#jjms-goo-f);opacity:.78;}#jjms-nav .lqg{position:absolute;z-index:0;pointer-events:none;border-radius:999px;background:radial-gradient(ellipse at center,rgba(255,0,245,.5),rgba(150,70,255,.28) 45%,transparent 72%);scale:1.5 2.2;opacity:.9;}' +
+  '#jjms-nav .lqw .pl{position:absolute;border-radius:999px;background:linear-gradient(90deg,#ff00f5,#b45cff);}#jjms-nav .lqw b{position:absolute;width:12px;height:12px;border-radius:50%;background:#e23cff;}' +
+  '#jjms-nav .lqw .hv{position:absolute;height:8px;border-radius:999px;background:#c64cff;opacity:0;transition:left .45s cubic-bezier(.3,1.3,.5,1),width .45s ease,top .3s ease,opacity .3s ease;}#jjms-nav .lqw .hv.on{opacity:1;}' +
+  'html.jj-ultra #jjms-nav .lqw{filter:none;}@media (prefers-reduced-motion:reduce){#jjms-nav .lqw .pl,#jjms-nav .lqg{transition:none!important;}#jjms-nav .lqw b{display:none;}}' +
   '#jjms-nav .dash{color:rgba(238,242,248,.3);font-size:16px;}';
   /* ---- scroll-driven parallax, run by the compositor ----
      Where the browser supports scroll timelines, the photos and words are animated against their
@@ -2628,7 +2634,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         'width:' + w + 'px;height:' + h + 'px;background:' + col + '"></span>';
     }
     var dests = '';
-    var MB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/f08d0cf8afdb608d6c2268ff6da768d3315c5b89/';   /* the menu's art lives with the score files */
+    var MB = window.JJ_SCORE_BASE || 'https://rawcdn.githack.com/jacksonlaptop/joes-journey-code/572f181e382a1c39b9ca5eeb4438794076bd8ead/';   /* the menu's art lives with the score files */
     for (var l = 0; l < LINKS.length; l++)
       dests += '<a href="' + LINKS[l].href + '" class="door" data-key="' + LINKS[l].key + '" data-cursor="hover" style="--hue:' + LINKS[l].hue + '" aria-label="' + LINKS[l].label + '">' +
         '<img alt="" loading="lazy" src="' + MB + LINKS[l].img + '"><span class="dsub">' + LINKS[l].sub + '</span><span class="dcta">' + LINKS[l].cta + '</span>' +
@@ -2875,6 +2881,47 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       nh += '<a href="#" data-era="' + e + '">' + ERAS[e].nav + '</a>';
     }
     nav.innerHTML = nh; document.body.appendChild(nav);
+    /* m-1128b (Joe, 28 Nov: 'the liquid'): the current era sits on a liquid pill (a goo filter on a layer behind the words, never on the nav itself).
+       On a new era its leading edge runs ahead and the tail catches up, blobs pinch off the tail, it lands with a jelly wobble and a splash.
+       Hovering another era sends a small bead under it, which melts into the pill when they meet. */
+    if (!document.getElementById('jjms-goo')) document.body.insertAdjacentHTML('beforeend', '<svg id="jjms-goo" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="jjms-goo-f"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8"/></filter></svg>');
+    nav.insertAdjacentHTML('afterbegin', '<i class="lqg"></i><div class="lqw"><i class="pl"></i><i class="hv"></i></div>');
+    var lqW = nav.querySelector('.lqw'), lqP = lqW.querySelector('.pl'), lqH = lqW.querySelector('.hv'), lqG = nav.querySelector('.lqg'), lqCur = -1, LQEZ = 'cubic-bezier(.55,0,.25,1)';
+    function lqBox(a) { var w = a.offsetWidth * 1.21, c = a.offsetLeft + a.offsetWidth / 2, h = a.offsetHeight; return { l: c - w / 2 + 6, r: nav.clientWidth - (c + w / 2 - 6), t: a.offsetTop + h * .12, h: h * .76, c: c }; }
+    function lqTo(era, cold) { var a = navEls[era]; if (!a || !nav.clientWidth) return; var b = lqBox(a), from = lqCur, fwd = era >= from, moving = !cold && from >= 0 && from !== era;
+      var tr = !moving ? 'none' : fwd ? 'right .34s ' + LQEZ + ',left .72s ' + LQEZ + ' .14s' : 'left .34s ' + LQEZ + ',right .72s ' + LQEZ + ' .14s';
+      [lqP, lqG].forEach(function (el) { el.style.transition = tr === 'none' ? 'none' : tr + ',top .3s ease,height .3s ease'; el.style.left = b.l + 'px'; el.style.right = b.r + 'px'; el.style.top = b.t + 'px'; el.style.height = b.h + 'px'; });
+      lqCur = era; if (!moving) return;
+      var a0 = navEls[from], b0 = a0 ? lqBox(a0) : b, dir = fwd ? 1 : -1;
+      if (lqW.animate) for (var g = 0; g < 3 + Math.round(Math.random() * 2); g++) (function (g) { var bl = document.createElement('b'), gx = b0.c + (b.c - b0.c) * (.08 + g * .2) - 6;   /* blobs pinch off the tail inside the goo */
+        bl.style.left = gx + 'px'; bl.style.top = (b.t + b.h / 2 - 6) + 'px'; lqW.appendChild(bl); var gy = (Math.random() < .5 ? -1 : 1) * (8 + Math.random() * 10);
+        var an = bl.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(' + (-dir * 4) + 'px,' + (gy * .45) + 'px) scale(.85)', offset: .45 }, { transform: 'translate(' + (-dir * 8) + 'px,' + gy + 'px) scale(0)' }], { duration: 600 + Math.random() * 260, delay: 100 + g * 90, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'both' });
+        an.onfinish = function () { bl.remove(); }; })(g);
+      setTimeout(function () { if (lqCur !== era) return; if (window.jjFx) { window.jjFx.jelly(lqP, 1.2); var r = nav.getBoundingClientRect(); window.jjFx.drops(r.left + b.c + dir * (b.c - b.l) * .6, r.top + b.t + b.h * .3, { n: 9, sp: 170, z: 2.4, spread: 1.6, dir: -Math.PI / 2 + dir * .5 }); } }, 640); }
+    function lqHover(a) { if (!a || +a.getAttribute('data-era') === lqCur) { lqH.classList.remove('on'); return; } var b = lqBox(a), w = Math.max(18, (nav.clientWidth - b.r - b.l) * .35);
+      lqH.style.width = w + 'px'; lqH.style.left = (b.c - w / 2) + 'px'; lqH.style.top = (b.t + b.h - 6) + 'px'; lqH.classList.add('on'); }
+    /* m-1128h (Joe, My Story five: the hunt): a gem over each era on the bar, hollow until that era's secret is found (the octopus, the volcano, a galley,
+       Taipei 101's lights, the Figma canvas, the rocket), then filled, with a wobble and a splash. The first find explains the hunt; all six pay Treasure Hunter
+       (jj-score k83). Still CSS, no animation at rest. */
+    var HUNT = ['octopus', 'cat', 'ship', 'tower', 'easel', 'rocket'], GEMC = ['#6be3ff', '#ff9a3c', '#9dffcb', '#ffd45a', '#ff7df4', '#b47cff'];
+    if (!document.getElementById('jjms-gem-css')) { var gcs = document.createElement('style'); gcs.id = 'jjms-gem-css'; gcs.textContent =
+      '#jjms-nav a .gem{position:absolute;left:50%;top:-2px;width:9px;height:9px;translate:-50% -100%;rotate:45deg;border-radius:2px;border:1.5px solid rgba(255,255,255,.42);box-sizing:border-box;pointer-events:none;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;}' +
+      '#jjms-nav a .gem.got{border-color:#fff;background:linear-gradient(135deg,#fff 0 18%,var(--gc) 45%,var(--gc));box-shadow:0 0 8px var(--gc);}' +
+      '#jjms-hunt{position:fixed;left:50%;bottom:150px;translate:-50% 10px;z-index:941;padding:.6em 1.1em;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.6);color:#fff;font:700 clamp(13px,1vw,16px) "Joes Journey Headline",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s ease,translate .35s ease;}#jjms-hunt.on{opacity:1;translate:-50% 0;}';
+      document.head.appendChild(gcs); }
+    var gems = [];
+    for (var gi = 0; gi < Math.min(HUNT.length, ERAS.length); gi++) { var a0 = nav.querySelector('a[data-era="' + gi + '"]'); if (!a0) continue; var gm = document.createElement('i'); gm.className = 'gem'; gm.style.setProperty('--gc', GEMC[gi]); a0.appendChild(gm); gems[gi] = gm;
+      var got0 = window.jjScore && window.jjScore.has && window.jjScore.has(HUNT[gi]); gm.classList.toggle('got', !!got0); a0.title = got0 ? 'Found!' : 'Something’s hidden in this era'; }
+    function huntSay(t) { var h = document.getElementById('jjms-hunt'); if (!h) { h = document.createElement('div'); h.id = 'jjms-hunt'; document.body.appendChild(h); } h.textContent = t; h.classList.add('on'); clearTimeout(h._t); h._t = setTimeout(function () { h.classList.remove('on'); }, 4200); }
+    window.addEventListener('jj:score', function (e) { var id = e.detail && e.detail.id, k = HUNT.indexOf(id); if (k < 0 || !gems[k] || gems[k].classList.contains('got')) return;
+      gems[k].classList.add('got'); gems[k].parentNode.title = 'Found!';
+      if (window.jjFx) { window.jjFx.jelly(gems[k], 1.6); var r = gems[k].getBoundingClientRect(); window.jjFx.drops(r.left + r.width / 2, r.top + r.height / 2, { n: 10, c: [GEMC[k], '#ffffff'], sp: 160, z: 2.4, spread: 2.4 }); }
+      var n = gems.filter(function (g) { return g && g.classList.contains('got'); }).length;
+      if (n === 1) huntSay('Ooh, you found one. There’s one hidden in every era.');   /* Joe's line ms-vo-17 goes here when it is recorded */
+      else if (n < HUNT.length) huntSay(n + ' of ' + HUNT.length + ' found. Keep looking!'); });
+    nav.addEventListener('pointerover', function (e) { lqHover(e.target.closest && e.target.closest('a')); });
+    nav.addEventListener('pointerleave', function () { lqH.classList.remove('on'); });
+    window.addEventListener('resize', function () { if (lqCur >= 0) lqTo(lqCur, true); });
 
     var ruler = tl.querySelector('.ruler');
     var ylEls = Array.prototype.slice.call(tl.querySelectorAll('.yl'));
@@ -4124,7 +4171,9 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
           var c = document.createElement('button'); c.type = 'button'; c.className = 'jjg-card'; c.setAttribute('data-cursor', 'hover'); c.setAttribute('aria-label', g.cap || 'Game');
           if (g.jig) c.setAttribute('data-jig', '1');
           c.style.cssText = 'left:' + g.x + '%;top:' + g.y + '%;width:' + g.w + 'vw;--dx:' + (.25 + (i * 37 % 10) / 25).toFixed(2) + 'vw;--dy:' + (.5 + (i * 53 % 10) / 20).toFixed(2) + 'vh;--dr:' + ((i % 2 ? 1 : -1) * (1 + (i * 29 % 10) / 10)).toFixed(1) + 'deg;--bd:' + (10 + (i * 71 % 7)) + 's;--bdl:-' + ((i * 2.3) % 9).toFixed(1) + 's';
-          c.innerHTML = '<span class="in"><span class="f"><img data-src="' + SB + g.src + '" alt="" decoding="async"></span><span class="b"></span></span>';
+          var exS = (g.extra || '').split('|').filter(function (x, k) { return k % 2 === 0 && x; }), stk = exS.length ? '<span class="stk">' + exS.slice(-2).map(function (x) { return '<img data-src="' + SB + x + '" alt="" decoding="async">'; }).join('') + '</span>' : '';   /* m-1128f (Joe): a series sits stacked on the wall (two covers peek out behind) */
+          if (stk) c.classList.add('series');
+          c.innerHTML = '<span class="in"><span class="f">' + stk + '<img data-src="' + SB + g.src + '" alt="" decoding="async"></span><span class="b"></span></span>';
           c.addEventListener('click', function (e) { e.stopPropagation(); if (!started) { start(); return; } openTV(i, c); });
           box.appendChild(c);
         });
@@ -4148,37 +4197,132 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
            itself and stays put if you scroll away and back (Joe, 2026-09-24); scrolling past it is never blocked (it's just a button in the slide). */
         jjOn(document, 'keydown', function (e) { if (started || !isCur(st) || modalBusy() || e.metaKey || e.ctrlKey || e.altKey) return;
           if (e.key === 'Enter' || e.key === ' ' || e.code === 'Space') { e.preventDefault(); start(); } });
-        /* the telly */
-        var tv = document.createElement('div'); tv.id = 'jjms-crt';
-        /* JJ TV: the game on Joe's own channel — the J bug, the HUD star + coin, the cover glowing, the headline font, the IGN score as a small badge */
-        var ERA = ERAS[STEPS[idx].era] || {}, SCB = window.JJ_SCORE_BASE || SB;
-        tv.innerHTML = '<div class="tvset"><span class="ant"></span><div class="tvbody"><div class="scr"><div class="glow">' +
-          '<span class="bug"><span class="jm"></span><b>JJ TV</b><i>LIVE</i></span>' +
-          '<span class="hud"><img alt="" src="' + SCB + 'score-star.webp"><b class="hst"></b><img alt="" src="' + SCB + 'score-coin.webp"><b>LV 1</b></span>' +
-          '<div class="cv"><img alt=""></div><div class="txt">' +
-          '<p class="jjd-found"></p><p class="kick">Now playing</p><p class="jjd-title"></p><p class="jjd-note"></p><div class="jjd-extra"></div>' +
-          '<span class="jjd-ign"><span class="jjd-ignb">IGN</span><span class="jjd-igns"><i></i></span><b class="jjd-ignn"></b><span class="jjd-out">/5</span></span></div>' +
-          '<span class="lower">Joe\u2019s Journey \u00b7 ' + esc(ERA.title || '') + ' \u00b7 ' + esc(ERA.ages || '') + '</span></div></div>' +
-          '<div class="panel"><i></i><i></i><b></b></div></div><button type="button" class="x" aria-label="Close">×</button></div>';
-        wrap.appendChild(tv);
-        var tvOpen = false;
+        /* the game case (m-1126a; Joe, 26 Nov: 'this is smart'. It replaces JJ TV): the cover you press lifts out of the wall, grows to the middle and
+           opens like a real case, the front swinging on its hinge: Joe's note on the inside of the front (left), the disc in its tray (right), turning,
+           with the IGN score under it, and 'Did you play it?' with a like / dislike (kept for the visitor; counted on GoatCounter on the live site).
+           Closing swings it shut and it slides back into its place in the wall. */
+        if (!document.getElementById('jjms-case-css')) { var ccs = document.createElement('style'); ccs.id = 'jjms-case-css'; ccs.textContent =
+          '#jjms-case{position:fixed;inset:0;z-index:420;pointer-events:none;font-family:"Joes Journey Headline",Georgia,serif;}#jjms-case::before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(52,18,84,.62),rgba(10,8,30,.9) 60%,rgba(2,3,10,.96));opacity:0;transition:opacity .45s ease;}' +
+          '#jjms-case.on{pointer-events:auto;}#jjms-case.on::before{opacity:1;}#jjms-case:not(.on) .cbox,#jjms-case:not(.on) .motes{visibility:hidden;}' +   /* m-1126c: closed = gone (the case was left standing in the middle of the wall) */
+          '#jjms-case .cbox{position:absolute;left:0;top:0;perspective:2200px;transition:translate .65s cubic-bezier(.3,1.2,.4,1);}#jjms-case.open .cbox{translate:calc(var(--w) / 2) 0;}' +
+          '#jjms-case .tray{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,#030304 0,#1e1e23 1.6%,#08080a 3.4%,#16161a 5%,transparent 7%),radial-gradient(ellipse 90% 70% at 60% 35%,#1c1c21,#0c0c0f 75%);box-shadow:0 30px 70px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 9px #0a0a0c,inset 0 0 0 10px rgba(255,255,255,.05),inset 0 0 30px rgba(0,0,0,.7);}' +   /* m-1127c (Joe: 'the CD case open should look like this'): a black DVD case, the disc in its well on the right */
+          '#jjms-case .tray::before{content:"";position:absolute;left:calc(50% - var(--dd,250px) * .53);top:calc(50% - var(--dd,250px) * .53);width:calc(var(--dd,250px) * 1.06);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#050506 0 66%,#0f0f12 69%,#26262c 70.5%,#0b0b0d 72%);box-shadow:inset 0 6px 16px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06);}' +
+          '#jjms-case .hub{position:absolute;left:calc(50% - var(--dd,250px) / 2);top:calc(50% - var(--dd,250px) / 2);width:var(--dd,250px);aspect-ratio:1;display:grid;place-items:center;pointer-events:none;}#jjms-case .hub::before{content:"";width:17%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#060607 0 22%,transparent 23%),repeating-conic-gradient(#3a3a42 0 16deg,#121215 16deg 45deg);-webkit-mask:radial-gradient(circle,#000 0 70%,transparent 72%);mask:radial-gradient(circle,#000 0 70%,transparent 72%);box-shadow:0 0 0 2px #0b0b0d;}' +
+          '#jjms-case .disc{position:absolute;left:calc(50% - var(--dd,250px) / 2);top:calc(50% - var(--dd,250px) / 2);width:var(--dd,250px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,#d8dde6,#8a93a3,#f4f6fa,#a7b0bf,#e6e9ef,#7f889a,#d8dde6);box-shadow:0 6px 18px rgba(0,0,0,.6);animation:jjcSpin 6s linear infinite;animation-play-state:paused;}' +
+          '#jjms-case.open .disc{animation-play-state:running;}#jjms-case .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 9%,rgba(255,255,255,.55) 9.5% 10.5%,transparent 11%),conic-gradient(from 0deg,transparent 0 40deg,rgba(255,255,255,.35) 60deg,transparent 80deg 220deg,rgba(255,255,255,.25) 240deg,transparent 260deg);mix-blend-mode:screen;}' +
+          '#jjms-case .lab{position:absolute;inset:17%;border-radius:50%;overflow:hidden;-webkit-mask:radial-gradient(circle,transparent 0 16%,#000 16.5%);mask:radial-gradient(circle,transparent 0 16%,#000 16.5%);}#jjms-case .lab img{width:100%;height:100%;object-fit:cover;}' +
+          '@keyframes jjcSpin{to{rotate:360deg;}}' +
+          '#jjms-case .ign{position:absolute;left:50%;bottom:6%;translate:-50% 0;display:flex;align-items:center;gap:.5em;padding:.3em .8em .3em .3em;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:clamp(11px,1.05vw,16px);white-space:nowrap;}' +
+          '#jjms-case .ign b{background:#e2211c;border-radius:999px;padding:.15em .6em;font-weight:800;}#jjms-case .ign .st{position:relative;display:inline-block;color:rgba(255,255,255,.25);letter-spacing:.06em;}#jjms-case .ign .st::before{content:"\\2605\\2605\\2605\\2605\\2605";}' +
+          '#jjms-case .ign .st i{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#ff4a3d;}#jjms-case .ign .st i::before{content:"\\2605\\2605\\2605\\2605\\2605";}#jjms-case .ign em{font-style:normal;font-weight:800;}' +
+          '#jjms-case .front{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.45,0,.2,1);}#jjms-case.open .front{transform:rotateY(-178deg);}' +
+          '#jjms-case .fc,#jjms-case .fi{position:absolute;inset:0;border-radius:12px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;}' +
+          '#jjms-case .fc{box-shadow:0 30px 70px rgba(0,0,0,.6);border:clamp(5px,.55vw,8px) solid #0d0d10;box-sizing:border-box;border-radius:10px;}#jjms-case .fc img{width:100%;height:100%;object-fit:cover;display:block;}#jjms-case .fc::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 32%,transparent 70%,rgba(255,255,255,.12));box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);}' +
+          '#jjms-case .fi{transform:rotateY(180deg);border-radius:10px;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.07),transparent 45%),linear-gradient(90deg,#141418,#0b0b0e 60%,#040405 97%,#1c1c21);color:#2b2238;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset -14px 0 24px -12px rgba(0,0,0,.5);text-align:left;}' +   /* m-1128a (Joe: 'can you replicate a manual for each one?'): an instruction booklet sits under the clips; its cover opens to Joe's notes */
+          '#jjms-case .fi::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 20%27%3E%3Cpath d=%27M30 4H11a6 6 0 0 0 0 12h19%27 fill=%27none%27 stroke=%27%23d9dde4%27 stroke-width=%273.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 20%27%3E%3Cpath d=%27M30 4H11a6 6 0 0 0 0 12h19%27 fill=%27none%27 stroke=%27%23d9dde4%27 stroke-width=%273.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:clamp(26px,2.6vw,38px) auto;background-position:2px 13%,2px 87%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45));}' +
+          '#jjms-case .bk{position:absolute;top:clamp(10px,1.1vw,16px);right:clamp(10px,1.1vw,16px);bottom:clamp(10px,1.1vw,16px);left:clamp(22px,2.2vw,32px);perspective:1500px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));}' +
+          '#jjms-case .pg{position:absolute;inset:0;z-index:1;isolation:isolate;border-radius:2px 5px 5px 2px;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.6),transparent 45%),repeating-linear-gradient(180deg,transparent 0 1.9em,rgba(70,60,110,.08) 1.9em 2em),#f3e9d2;box-shadow:inset 10px 0 14px -10px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center;padding:9% 9% 11%;box-sizing:border-box;overflow:auto;}' +
+          '#jjms-case .pg .hd{margin:0 0 .6em;font-size:clamp(10px,.8vw,13px);font-weight:800;color:var(--pb,#2b2238);display:flex;align-items:center;gap:.5em;}#jjms-case .pg .hd::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--pb,#2b2238),transparent);opacity:.5;}#jjms-case .pg .pno{position:absolute;right:7%;bottom:4%;font-size:clamp(9px,.7vw,12px);opacity:.45;}' +
+          '#jjms-case .cv{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:0;border:0;margin:0;border-radius:2px 5px 5px 2px;background:linear-gradient(160deg,#fbfaf6,#ece8df);color:#1d1a24;font:inherit;text-align:left;cursor:pointer;overflow:hidden;transform-origin:0 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:inset 10px 0 14px -10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .45s cubic-bezier(.3,1.3,.5,1),box-shadow .3s ease;}' +
+          '#jjms-case .cv:hover,#jjms-case .cv:focus-visible{transform:rotateY(-16deg);box-shadow:inset 10px 0 14px -10px rgba(0,0,0,.35),18px 8px 24px -8px rgba(0,0,0,.55);outline:none;}#jjms-case .cv:active{transform:rotateY(-26deg) scale(.99);}' +
+          '#jjms-case .fi.peek .cv{animation:jjbPeek 1.1s cubic-bezier(.3,1.2,.5,1);}@keyframes jjbPeek{35%{transform:rotateY(-24deg);}60%{transform:rotateY(-6deg);}78%{transform:rotateY(-12deg);}}' +
+          '#jjms-case .fi.turned .cv{transform:rotateY(-180deg);visibility:hidden;transition:transform .9s cubic-bezier(.55,0,.25,1),visibility 0s linear .9s;}#jjms-case .fi.flat .cv{transition:none!important;}' +
+          '#jjms-case .cv .band{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.75em 7%;background:var(--pb,#222);color:var(--pt,#fff);box-shadow:inset 0 -3px 0 var(--pt,#fff),0 2px 6px rgba(0,0,0,.12);font-size:clamp(10px,.85vw,14px);font-weight:800;}#jjms-case .cv .band i{font-style:normal;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font-size:.8em;}' +
+          '#jjms-case .cv .art{position:relative;flex:1;margin:6% 7% 0;border-radius:3px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.3);}#jjms-case .cv .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}' +
+          '#jjms-case .cv .bt{display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:5% 7% 7%;}#jjms-case .cv .ib{font-size:clamp(12px,1.05vw,17px);font-weight:800;line-height:1.1;}#jjms-case .cv .ib small{display:block;font-size:.62em;font-weight:600;opacity:.6;margin-top:.25em;}#jjms-case .cv .ib{min-width:0;}#jjms-case .cv .qt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;}' +
+          '#jjms-case .tray .vote{position:absolute;left:50%;top:5%;translate:-50% 0;z-index:3;margin:0;display:flex;align-items:center;gap:8px;padding:.3em .35em .3em 1em;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.55);color:#fff;white-space:nowrap;}' +   /* m-1128c (Joe): 'Did you play it?' above the disc */
+          '#jjms-case .tray .vote .q{flex:none;font-size:clamp(11px,1vw,15px);}#jjms-case .tray .vb{width:clamp(28px,2.3vw,36px);border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.1);color:#fff;}#jjms-case .tray .vb.dn.on{background:#fff;border-color:#fff;color:#2b2238;}' +
+          '#jjms-case .cv .rt{flex:0 0 auto;width:2.3em;height:2.3em;border-radius:7px;background:#1d1a24;color:#fff;display:grid;place-items:center;font-size:clamp(10px,.85vw,14px);font-weight:800;line-height:1;}' +
+          '#jjms-case .cv .opn{position:absolute;left:50%;bottom:22%;translate:-50% 0;display:flex;align-items:center;gap:.45em;padding:.5em 1em;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.62);color:#fff;font-size:clamp(11px,.9vw,15px);font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background .25s ease;}#jjms-case .cv:hover .opn{background:rgba(255,0,245,.75);}' +
+          '#jjms-case .cv .opn svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}' +
+          '#jjms-case .cv .curl{position:absolute;right:0;bottom:0;width:15%;aspect-ratio:1;background:linear-gradient(135deg,transparent 49%,rgba(0,0,0,.18) 50%,#d9d3c6 56%,#fffdf8 78%,#e2dccf);border-top-left-radius:40% 6%;box-shadow:-3px -3px 6px -2px rgba(0,0,0,.25);transform-origin:100% 100%;transition:scale .3s ease;}#jjms-case .cv:hover .curl,#jjms-case .fi.peek .curl{scale:1.5;}' +
+          '#jjms .jjg-card.series .f{isolation:isolate;}#jjms .jjg-card .stk{position:absolute;inset:0;z-index:-1;pointer-events:none;}#jjms .jjg-card .stk img{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;box-shadow:0 8px 18px rgba(0,0,0,.5)!important;}#jjms .jjg-card .stk img:first-child{transform:translate(-12%,-4%) rotate(-8deg);}#jjms .jjg-card .stk img:nth-child(2){transform:translate(11%,-2%) rotate(7deg);}' +   /* m-1128f */
+          '#jjms-case .fi.noex .cv{cursor:default;pointer-events:none;}#jjms-case .fi.noex .opn,#jjms-case .fi.noex .curl{display:none;}#jjms-case .pg .note,#jjms-case .pg .jjd-found{display:none!important;}#jjms-case .fi .pg .ex{gap:clamp(8px,4cqw,16px);justify-content:center;}#jjms-case .fi .pg .ex img{height:clamp(70px,30cqw,150px);box-shadow:0 6px 14px rgba(0,0,0,.35);}#jjms-case .fi .pg .ex span{font-size:clamp(9px,3.2cqw,13px);}#jjms-case .fi .pg .ttl{text-align:center;}#jjms-case .fi .pg .hd{justify-content:center;}' +   /* m-1128f (Joe: no extra click unless there is more): only a series opens; its inside is the other covers */
+          '#jjms-case .cv .cfound{position:absolute;left:50%;top:5%;translate:-50% 0;display:none;padding:.3em .8em;border-radius:999px;background:#ffd45a;color:#3a2a12;font-size:clamp(9px,3.2cqw,13px);font-weight:800;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3);}#jjms-case .cv .cfound.on{display:block;}' +
+          '#jjms-case .cv,#jjms-case .pg{container-type:inline-size;}#jjms-case .cv .band{font-size:clamp(8px,3.6cqw,14px);}#jjms-case .cv .ib{font-size:clamp(9px,4.4cqw,17px);}#jjms-case .cv .rt{font-size:clamp(8px,3.6cqw,14px);}#jjms-case .cv .opn{font-size:clamp(9px,3.9cqw,15px);padding:.5em .9em;}' +   /* m-1128a the booklet's type follows the booklet (small cases on phones) */
+          '#jjms-case .pg .hd{font-size:clamp(8px,3.3cqw,13px);}#jjms-case .pg .ttl{font-size:clamp(13px,8.7cqw,34px);}#jjms-case .pg .note{font-size:clamp(10px,4.6cqw,18px);}#jjms-case .pg .vote .q{font-size:clamp(9px,4.1cqw,16px);}#jjms-case .pg .pno{font-size:clamp(8px,3cqw,12px);}#jjms-case .pg .vb{width:clamp(24px,11cqw,50px);border-width:1.5px;}#jjms-case .pg .vote{gap:clamp(4px,2.5cqw,10px);}@container (max-width:200px){#jjms-case .pg .vote{flex-wrap:wrap;}#jjms-case .pg .vote .q{flex:1 1 100%;}}' +
+          '@media (prefers-reduced-motion:reduce){#jjms-case .fi.peek .cv{animation:none;}}' +
+          '#jjms-case .fi .ttl{margin:0 0 .5em;font-size:clamp(20px,2.1vw,34px);font-weight:800;line-height:1.05;}#jjms-case .fi .note{margin:0 0 1em;font-size:clamp(13px,1.1vw,18px);line-height:1.45;}' +
+          '#jjms-case .fi .jjd-found{display:none;width:max-content;max-width:100%;margin:0 0 .8em;padding:.3em .9em;border-radius:999px;background:#ffd45a;color:#3a2a12;font-size:clamp(10px,.8vw,13px);font-weight:800;}#jjms-case .fi .jjd-found.on{display:block;}' +
+          '#jjms-case .fi .ex{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 1em;}#jjms-case .fi .ex:empty{display:none;}#jjms-case .fi .ex span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;}#jjms-case .fi .ex img{height:56px;border-radius:6px;}#jjms-case .fi .ex em{font-style:normal;}' +
+          '#jjms-case .vote{margin-top:1.4em;padding-top:1.1em;border-top:2px dashed rgba(43,34,56,.18);display:flex;align-items:center;gap:10px;}#jjms-case .vote .q{flex:1;font-size:clamp(12px,1vw,16px);font-weight:700;}' +
+          '#jjms-case .vb{position:relative;width:clamp(38px,3.2vw,50px);aspect-ratio:1;border-radius:50%;border:2px solid #2b2238;background:rgba(255,255,255,.55);color:#2b2238;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .18s ease,background .2s ease,color .2s ease;}' +
+          '#jjms-case .vb:hover{transform:translateY(-2px) scale(1.06);}#jjms-case .vb svg{width:52%;height:52%;fill:currentColor;}#jjms-case .vb.dn svg{transform:rotate(180deg);}' +
+          '#jjms-case .vb.on{background:#ff00f5;border-color:#ff00f5;color:#fff;}#jjms-case .vb.dn.on{background:#2b2238;border-color:#2b2238;}#jjms-case .vb.pop{animation:jjcPop .5s cubic-bezier(.3,1.6,.5,1);}@keyframes jjcPop{40%{transform:scale(1.25);}}' +
+          '#jjms-case .x{position:absolute;right:max(16px,3vw);top:max(16px,3vh);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:24px;line-height:1;cursor:pointer;opacity:0;transition:opacity .3s ease;}#jjms-case.open .x{opacity:1;}' +
+          '#jjms-case .stars{position:absolute;inset:0;opacity:0;transition:opacity .8s ease .2s;background-image:radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 28% 72%,#e6d4ff 0 1px,transparent 2px),radial-gradient(circle at 44% 12%,#fff 0 1.2px,transparent 2.4px),radial-gradient(circle at 63% 84%,#cfefff 0 1px,transparent 2px),radial-gradient(circle at 79% 22%,#fff 0 1.3px,transparent 2.5px),radial-gradient(circle at 88% 64%,#ffd9f6 0 1px,transparent 2px),radial-gradient(circle at 7% 52%,#fff 0 1px,transparent 2px),radial-gradient(circle at 54% 44%,#fff 0 .8px,transparent 1.8px),radial-gradient(circle at 36% 38%,#fff 0 .8px,transparent 1.8px),radial-gradient(circle at 93% 90%,#fff 0 1px,transparent 2px);animation:jjcTw 3.6s ease-in-out infinite alternate;animation-play-state:paused;}' +
+          '#jjms-case.on .stars{opacity:1;animation-play-state:running;}@keyframes jjcTw{from{filter:brightness(.6);}to{filter:brightness(1.4);}}' +
+          '#jjms-case .aura{position:absolute;left:50%;top:50%;width:calc(var(--w,300px) * 3.1);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:conic-gradient(rgba(255,0,245,.42),rgba(107,227,255,.34),rgba(180,124,255,.44),rgba(255,212,90,.26),rgba(255,0,245,.42));filter:blur(64px);opacity:0;scale:.55;will-change:transform;transition:opacity .9s ease,scale 1.3s cubic-bezier(.2,1,.3,1);animation:jjcTurn 16s linear infinite;animation-play-state:paused;}' +
+          '#jjms-case.open .aura{opacity:.8;scale:1;animation-play-state:running;}@keyframes jjcTurn{to{rotate:360deg;}}' +
+          '#jjms-case .rays{position:absolute;left:50%;top:50%;width:calc(var(--w,300px) * 4.6);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(rgba(255,236,255,.34) 0deg,rgba(255,236,255,0) 7deg,rgba(255,236,255,.34) 14deg);-webkit-mask:radial-gradient(circle,#000 0 22%,transparent 70%);mask:radial-gradient(circle,#000 0 22%,transparent 70%);mix-blend-mode:screen;opacity:0;will-change:transform;}' +
+          '#jjms-case.open .rays{animation:jjcBurst 1.5s cubic-bezier(.2,1,.3,1) both,jjcTurn 70s linear infinite;}@keyframes jjcBurst{0%{opacity:0;scale:.25;}28%{opacity:1;}100%{opacity:.7;scale:1;}}' +
+          '#jjms-case .motes{position:absolute;left:50%;top:50%;width:calc(var(--w,300px) * 2);height:var(--h,420px);translate:-50% -50%;pointer-events:none;}#jjms-case .motes i{position:absolute;bottom:34%;width:var(--z);height:var(--z);border-radius:50%;background:var(--c);box-shadow:0 0 10px 3px var(--c),0 0 2px 1px #fff;opacity:0;animation:jjcMote var(--d) linear var(--l) infinite;animation-play-state:paused;}' +
+          '#jjms-case.open .motes i{animation-play-state:running;}@keyframes jjcMote{0%{opacity:0;translate:0 0;}15%{opacity:.95;}70%{opacity:.6;}100%{opacity:0;translate:var(--dx) calc(var(--h,420px) * -1.05);}}' +
+          '#jjms-case .holo{position:absolute;left:calc(50% - var(--dd,250px) / 2);top:calc(50% - var(--dd,250px) / 2);width:var(--dd,250px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 30deg,#ff6bd6,#ffd45a,#7dffb0,#6be3ff,#b47cff,#ff6bd6,#ffd45a,#6be3ff,#ff6bd6);mix-blend-mode:overlay;opacity:.75;-webkit-mask:radial-gradient(circle,transparent 0 33%,#000 34% 96%,transparent 98%);mask:radial-gradient(circle,transparent 0 33%,#000 34% 96%,transparent 98%);pointer-events:none;animation:jjcTurn 9s linear infinite reverse;animation-play-state:paused;}#jjms-case.open .holo{animation-play-state:running;}' +
+          '#jjms-case.open .tray{box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 60px rgba(180,124,255,.45),inset 0 0 0 2px rgba(255,255,255,.08),inset 0 0 30px rgba(0,0,0,.7);transition:box-shadow .8s ease;}#jjms-case.open .fi{box-shadow:0 0 60px rgba(255,0,245,.35),inset 0 0 0 2px rgba(0,0,0,.06),inset -14px 0 24px -12px rgba(0,0,0,.25),inset 0 0 50px rgba(255,214,140,.35);}' +
+          'html.jj-lite #jjms-case .aura{animation:none;filter:blur(40px);}html.jj-lite #jjms-case .motes{display:none;}' +
+          '@media (prefers-reduced-motion:reduce){#jjms-case .aura,#jjms-case .rays,#jjms-case .holo,#jjms-case .stars{animation:none!important;}#jjms-case .motes{display:none;}#jjms-case .disc{animation:none;}#jjms-case .front,#jjms-case .cbox{transition-duration:.01s;}}';
+          document.head.appendChild(ccs); }
+        var cs = document.createElement('div'); cs.id = 'jjms-case'; cs.setAttribute('role', 'dialog'); cs.setAttribute('aria-modal', 'true');
+        var thumb = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h3.5V10H2v11zm19.6-9.4a2 2 0 0 0-1.9-2.6h-5.6l.9-4.3.03-.3a1.5 1.5 0 0 0-.44-1.06L13.5 2.5 7.9 8.1c-.3.3-.4.7-.4 1.1V19a2 2 0 0 0 2 2h8a2 2 0 0 0 1.84-1.2l2.27-6.8z"/></svg>';
+        var bookIc = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.2 7.6 4.6 4 4.8v13.6c3.6-.2 6.3.4 8 1.7 1.7-1.3 4.4-1.9 8-1.7V4.8c-3.6-.2-6.3.4-8 1.7zM12 6.5v13.6"/></svg>';
+        var MC = ['#ffd45a', '#ff9cfb', '#6be3ff', '#ffffff', '#b47cff'], motes = ''; for (var mi = 0; mi < 26; mi++) motes += '<i style="left:' + (4 + (mi * 37 % 92)) + '%;bottom:' + (8 + (mi * 23 % 40)) + '%;--z:' + (3 + mi % 5) + 'px;--c:' + MC[mi % MC.length] + ';--d:' + (3.6 + (mi * 7 % 10) * .3).toFixed(2) + 's;--l:-' + ((mi * 1.7) % 5.5).toFixed(2) + 's;--dx:' + ((mi % 2 ? 1 : -1) * (6 + mi * 5 % 26)) + 'px"></i>';
+        cs.innerHTML = '<div class="stars"></div><div class="aura"></div><div class="rays"></div><div class="cbox"><div class="tray"><div class="disc"><div class="lab"><img alt=""></div></div><div class="holo"></div><div class="hub"></div><span class="ign"><b>IGN</b><span class="st"><i></i></span><em></em></span>' +
+          '<div class="vote"><span class="q">Did you play it?</span><button type="button" class="vb up" data-v="1" data-cursor="hover" aria-label="I liked it">' + thumb + '</button><button type="button" class="vb dn" data-v="-1" data-cursor="hover" aria-label="Not for me">' + thumb + '</button></div></div>' +
+          '' +
+          '<div class="front"><div class="fc"><img alt=""></div><div class="fi"><div class="bk"><div class="pg"><p class="hd">The whole series</p><p class="jjd-found"></p><p class="ttl"></p><p class="note"></p><div class="ex"></div>' +
+          '<span class="pno">2</span></div>' +
+          '<button type="button" class="cv" data-cursor="hover" aria-label="See the whole series"><span class="band"><span class="pn"></span><i>JJ</i></span><span class="art"><img alt=""><b class="cfound"></b></span><span class="bt"><span class="ib"><span class="qt"></span><small>Joe</small></span><span class="rt">J</span></span><span class="opn">' + bookIc + 'See the whole series</span><span class="curl"></span></button></div></div></div></div>' +
+          '<div class="motes">' + motes + '</div><button type="button" class="x" aria-label="Close" data-cursor="hover">×</button>';
+        wrap.appendChild(cs);
+        /* m-1128a the booklet's band per machine: name, band colour, text colour (no logos, only the names) */
+        var PLAT = { gb: ['Game Boy', '#8d8f99', '#fff'], gba: ['Game Boy Advance', '#4a3fa0', '#fff'], n64: ['Nintendo 64', '#b3121f', '#fff'], wii: ['Wii', '#eef1f4', '#2a9fd6'],
+          pc: ['PC CD-ROM', '#1f5fae', '#fff'], ps2: ['PlayStation 2', '#101318', '#6f9bff'], ps3: ['PlayStation 3', '#0b0b0d', '#e9e9ee'], xbox: ['Xbox', '#2f8f1f', '#fff'], x360: ['Xbox 360', '#eef0f2', '#3a9a1f'], dc: ['Dreamcast', '#f1f1f1', '#e8641b'] };
+        var fiEl = cs.querySelector('.fi'), cvEl = cs.querySelector('.cv');
+        function bookOpen(e) { if (e) e.stopPropagation(); if (fiEl.classList.contains('turned') || fiEl.classList.contains('noex')) return; fiEl.classList.remove('peek'); fiEl.classList.add('turned');
+          later2(function () { var b = fiEl.getBoundingClientRect(); if (window.jjSparkle) window.jjSparkle(b.left + b.width * .55, b.top + b.height * .45); }, 520); }
+        cvEl.addEventListener('click', bookOpen);
+        var cbox = cs.querySelector('.cbox'), caseOpen = false, cur = null, busyT = [], VK = 'jj-game-votes';
+        var votes = function () { try { return JSON.parse(localStorage.getItem(VK) || '{}'); } catch (e) { return {}; } };
+        var slug = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+        var gcLive = !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+        var showVote = function () { var v = votes()[slug(cur && cur.g.cap)] || 0; cs.querySelectorAll('.vb').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === v); }); };
+        cs.querySelectorAll('.vb').forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); if (!cur) return; var k = slug(cur.g.cap), all = votes(), v = +b.getAttribute('data-v'), was = all[k] || 0;
+          if (was === v) delete all[k]; else all[k] = v; try { localStorage.setItem(VK, JSON.stringify(all)); } catch (x) {} showVote();
+          b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (v > 0 && was !== v && window.jjSparkle) { var br = b.getBoundingClientRect(); window.jjSparkle(br.left + br.width / 2, br.top + br.height / 2); }
+          if (was !== v && gcLive) { try { var im = new Image(); im.src = 'https://joes-journey.goatcounter.com/count?e=true&p=' + encodeURIComponent('/games/' + k + '/' + (v > 0 ? 'like' : 'dislike')) + '&t=' + encodeURIComponent('Games vote') + '&rnd=' + Math.random().toString(36).slice(2); } catch (x) {} } }); });
+        var size = function () { var asp = cur && cur.asp || .71, W = Math.min(innerWidth * .42, innerHeight * .74 * asp, 440), H = W / asp;
+          cbox.style.width = W + 'px'; cbox.style.height = H + 'px'; cbox.style.setProperty('--w', W + 'px'); cbox.style.setProperty('--dd', Math.round(Math.min(W * .8, H * .6)) + 'px');   /* m-1128c (Joe): the disc centred in the half, wide cases too */ cs.style.setProperty('--w', W + 'px'); cs.style.setProperty('--h', H + 'px'); cbox.style.left = ((innerWidth - W) / 2) + 'px'; cbox.style.top = ((innerHeight - H) / 2) + 'px'; return { W: W, H: H }; };
+        var fromCard = function (c, g) { var r = c.getBoundingClientRect(), b = cbox.getBoundingClientRect(); return 'translate(' + (r.left + r.width / 2 - (b.left + b.width / 2)).toFixed(1) + 'px,' + (r.top + r.height / 2 - (b.top + b.height / 2)).toFixed(1) + 'px) rotate(' + (g.rot || 0) + 'deg) scale(' + (r.width / b.width).toFixed(4) + ')'; };
+        var later2 = function (f, ms) { busyT.push(setTimeout(f, ms)); };
         function openTV(i, c) {
-          var g = G[i]; closeAny();
-          tv.querySelector('.cv img').src = SB + g.src;
-          tv.querySelector('.jjd-title').textContent = g.cap || '';
-          tv.querySelector('.jjd-note').textContent = g.note || '';
-          var fd = tv.querySelector('.jjd-found'); fd.textContent = g.found || ''; fd.classList.toggle('on', !!g.found);
-          var ex = (g.extra || '').split('|'), exh = ''; for (var q = 0; q + 1 < ex.length; q += 2) exh += '<span><img src="' + SB + ex[q] + '" alt=""><em>' + esc(ex[q + 1]) + '</em></span>';
-          tv.querySelector('.jjd-extra').innerHTML = exh;
-          var stv = g.stars || 4; tv.querySelector('.jjd-igns i').style.width = (stv / 5 * 100) + '%'; tv.querySelector('.jjd-ignn').textContent = stv.toFixed(1); tv.querySelector('.hst').textContent = stv.toFixed(1);
-          var jm = tv.querySelector('.jm'); if (!jm.firstChild) { var lg = document.querySelector('.nav-logo'); jm.innerHTML = lg && (lg.currentSrc || lg.src) ? '<img alt="" src="' + (lg.currentSrc || lg.src) + '">' : '<em>J</em>'; }   /* the site's own J mark */
-          tv.classList.remove('on'); void tv.offsetWidth; tv.classList.add('on'); tvOpen = true; lightbox(true);
+          var g = G[i]; closeAny(); busyT.forEach(clearTimeout); busyT = [];
+          var im0 = c.querySelector('.f img'), src = SB + g.src, asp = im0 && im0.naturalWidth ? im0.naturalWidth / im0.naturalHeight : .71;
+          cur = { g: g, c: c, asp: asp };
+          cs.querySelector('.fc img').src = src; cs.querySelector('.lab img').src = src;
+          cs.querySelector('.ttl').textContent = g.cap || ''; cs.querySelector('.note').textContent = g.note || '';
+          var fd = cs.querySelector('.jjd-found'); fd.textContent = g.found || ''; fd.classList.toggle('on', !!g.found);
+          var ex = (g.extra || '').split('|'), exh = g.extra ? '<span><img src="' + src + '" alt=""><em>' + esc(String(g.cap || '').split(/,| to /)[0]) + '</em></span>' : ''; for (var q = 0; q + 1 < ex.length; q += 2) exh += '<span><img src="' + SB + ex[q] + '" alt=""><em>' + esc(ex[q + 1]) + '</em></span>';
+          cs.querySelector('.ex').innerHTML = exh;
+          var stv = g.stars || 4; cs.querySelector('.ign .st i').style.width = (stv / 5 * 100) + '%'; cs.querySelector('.ign em').textContent = stv.toFixed(1) + ' / 5';
+          var pl = PLAT[g.plat] || PLAT.pc; fiEl.style.setProperty('--pb', pl[1]); fiEl.style.setProperty('--pt', pl[2]); cs.querySelector('.cv .pn').textContent = pl[0]; cs.querySelector('.cv .qt').textContent = g.note ? '\u201C' + g.note + '\u201D' : (g.cap || ''); cs.querySelector('.cv .art img').src = src;
+          var cf = cs.querySelector('.cv .cfound'); cf.textContent = g.found || ''; cf.classList.toggle('on', !!g.found); fiEl.classList.toggle('noex', !g.extra);
+          fiEl.classList.add('flat'); fiEl.classList.remove('turned', 'peek'); void fiEl.offsetWidth; fiEl.classList.remove('flat');   /* m-1128a every case opens on the booklet's cover */
+          if (g.extra) later2(function () { if (!fiEl.classList.contains('turned')) fiEl.classList.add('peek'); }, 1350);   /* the cover lifts once by itself: it opens */
+          showVote(); size(); cs.classList.remove('open'); cs.classList.add('on'); caseOpen = true; lightbox(true); c.style.visibility = 'hidden';
+          if (cbox.animate) cbox.animate([{ transform: fromCard(c, g) }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.3,1.25,.45,1)' });
+          later2(function () { cs.classList.add('open'); }, 420);
+          later2(function () { var b = cbox.getBoundingClientRect(); if (window.jjSparkle) window.jjSparkle(b.left, b.top + b.height / 2); }, 820);
           if (g.award && window.jjScore) window.jjScore.award(g.award);
-          if (g.party) setTimeout(function () { try { party(tv.querySelector('.cv'), { sound: false, glyphs: ['⚔️', '🛡️', '✨', '🐉'] }); } catch (eP) {} }, 450);   /* the WoW find: confetti, no sound */
+          if (g.party) later2(function () { try { party(cs.querySelector('.disc'), { sound: false, glyphs: ['⚔️', '🛡️', '✨', '🐉'] }); } catch (eP) {} }, 900);   /* the WoW find: confetti, no sound */
         }
-        function closeTV() { if (!tvOpen) return; tvOpen = false; tv.classList.remove('on'); lightbox(false); var pb = document.getElementById('jjms-party'); if (pb) pb.remove(); }
+        function closeTV() { if (!caseOpen) return; caseOpen = false; busyT.forEach(clearTimeout); busyT = []; var k = cur; cs.classList.remove('open'); lightbox(false); var pb = document.getElementById('jjms-party'); if (pb) pb.remove();
+          later2(function () { var done = function () { cs.classList.remove('on'); if (k && k.c) k.c.style.visibility = ''; };
+            if (k && cbox.animate) { var a = cbox.animate([{ transform: 'none', opacity: 1 }, { transform: fromCard(k.c, k.g), opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }); a.onfinish = function () { done(); a.cancel(); }; } else done(); }, 520); }
         closers.push(closeTV);
-        tv.addEventListener('click', function (e) { e.stopPropagation(); if (!e.target.closest('.tvbody') || e.target.closest('.x')) closeTV(); });
+        cs.addEventListener('click', function (e) { e.stopPropagation(); if (!e.target.closest('.cbox') || e.target.closest('.x')) closeTV(); });
+        cs.querySelector('.x').addEventListener('click', function (e) { e.stopPropagation(); closeTV(); });
+        jjOn(window, 'resize', function () { if (caseOpen) size(); });
       })();
 
       /* ---------------- CINEMA ---------------- */
@@ -4189,7 +4333,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         if (bl) { var h = '', nb = 44; for (var i = 0; i < nb; i++) { var p = i / nb * 152, x, y; if (p < 60) { x = p / 60 * 100; y = 0; } else if (p < 76) { x = 100; y = (p - 60) / 16 * 100; } else if (p < 136) { x = 100 - (p - 76) / 60 * 100; y = 100; } else { x = 0; y = 100 - (p - 136) / 16 * 100; }
           h += '<i style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;animation-delay:' + (i % 2 ? -.6 : 0) + 's"></i>'; } bl.innerHTML = h; }
         /* the favourite is a surprise: nothing on the wall (no badge, no tooltip, no board text) gives it away — only its title shows on hover */
-        wall.innerHTML = F.map(function (f, i) { return '<button type="button" class="jjc-post' + (f.secret ? ' secret' : '') + '" data-i="' + i + '" data-cursor="hover" aria-label="' + (f.secret ? 'A hidden film' : esc(f.title || f.cap || 'Film')) + '"><span class="fr"><img data-src="' + SB + f.src + '" alt="" decoding="async"></span></button>'; }).join('');
+        wall.innerHTML = F.map(function (f, i) { return '<button type="button" class="jjc-post' + (f.secret ? ' secret' : '') + '" data-i="' + i + '" data-cursor="hover" aria-label="' + (f.secret ? 'A hidden film' : esc(f.title || f.cap || 'Film')) + '">' + (f.series ? '<span class="stk">' + f.series.split('|').filter(function (x, k) { return k % 2 === 0; }).slice(0, 2).map(function (x) { return '<span class="fr"><img data-src="' + SB + x + '" alt="" decoding="async"></span>'; }).join('') + '</span>' : '') + '<span class="fr fr0"><img data-src="' + SB + f.src + '" alt="" decoding="async"></span></button>'; }).join('');   /* m-1128g (Joe): a series sits stacked, the one he picked in front */
         /* the wall waits in the dark until the lights go on (like the games' PRESS START); then the posters come up row by row (Joe, 2026-09-25) */
         var wallw = document.createElement('div'); wallw.className = 'jjc-wallw'; wall.parentNode.insertBefore(wallw, wall); wallw.appendChild(wall); wall.classList.add('dark');
         var lb = document.createElement('button'); lb.type = 'button'; lb.className = 'jjc-lights'; lb.setAttribute('data-cursor', 'hover'); lb.innerHTML = '<span class="bulb"></span>Lights on'; wallw.appendChild(lb);
@@ -4205,8 +4349,12 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         wall.addEventListener('mouseover', function (e) { var p = e.target.closest('.jjc-post'); if (!p || p === onPost) return; onPost = p; var f = F[+p.getAttribute('data-i')];
           clearTimeout(bT); bT = setTimeout(function () { if (f.secret && !p.classList.contains('found')) { spell('?'); } else spell(f.title || ''); marq.classList.add('swap'); }, 140); });
         wall.addEventListener('mouseleave', function () { onPost = null; clearTimeout(bT); bT = setTimeout(function () { marq.classList.remove('swap'); }, 300); });
+        if (!document.getElementById('jjms-ser-css')) { var sc = document.createElement('style'); sc.id = 'jjms-ser-css'; sc.textContent =   /* m-1128g: series stacks on the wall + the row in the pop-up (static) */
+          '#jjms .jjc-post .stk{position:absolute;inset:0;z-index:0;pointer-events:none;}#jjms .jjc-post .fr0{z-index:1;}#jjms .jjc-post .stk .fr:first-child{transform:translate(-15%,-3%) rotate(-7deg);}#jjms .jjc-post .stk .fr:nth-child(2){transform:translate(14%,-2%) rotate(6deg);}' +
+          '#jjms-cine .ser:empty{display:none;}#jjms-cine .ser{margin:.2em 0 .9em;}#jjms-cine .ser .row{display:flex;gap:10px;flex-wrap:wrap;}#jjms-cine .info .ser .row{justify-content:inherit;}#jjms-cine .ser span{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:6.5em;font-size:clamp(10px,.8vw,13px);line-height:1.2;text-align:center;}#jjms-cine .ser img{height:clamp(56px,6.5vw,96px);border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.5);}#jjms-cine .ser em{font-style:normal;opacity:.85;}';
+          document.head.appendChild(sc); }
         var cine = document.createElement('div'); cine.id = 'jjms-cine';
-        cine.innerHTML = '<div class="house"></div><div class="theatre"><div class="screen"><img alt=""><div class="info"><p class="jjd-found">★ You found my favourite ★</p><div class="k">Now showing</div><h2></h2><p class="cq"></p><p class="note"></p>' +
+        cine.innerHTML = '<div class="house"></div><div class="theatre"><div class="screen"><img alt=""><div class="info"><p class="jjd-found">★ You found my favourite ★</p><div class="k">Now showing</div><h2></h2><p class="cq"></p><p class="note"></p><div class="ser"></div>' +
           '<div class="score"><b></b><span>Joe’s score / 10</span></div><div class="k" style="margin-bottom:.5em">Rate it yourself</div><div class="rate"></div><div class="rated"></div></div></div>' +
           '<div class="curtain l"></div><div class="curtain r"></div><div class="pelmet"></div><button type="button" class="x" aria-label="Close" data-cursor="hover"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>';
         wrap.appendChild(cine);
@@ -4224,6 +4372,8 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
           cine.querySelector('h2').textContent = f.title || f.cap || '';
           cine.querySelector('.cq').textContent = f.title && f.cap ? '“' + f.cap + '”' : '';
           cine.querySelector('.note').textContent = f.note || '';
+          var sp = (f.series || '').split('|'), sh = ''; for (var q = 0; q + 1 < sp.length; q += 2) sh += '<span><img src="' + SB + sp[q] + '" alt=""><em>' + esc(sp[q + 1]) + '</em></span>';   /* m-1128g: the rest of the series */
+          cine.querySelector('.ser').innerHTML = sh ? '<div class="k">Also in the series</div><div class="row">' + sh + '</div>' : '';
           cine.querySelector('.score b').textContent = (parseFloat(f.rating || '8.8')).toFixed(1);
           cine.querySelector('.jjd-found').classList.toggle('on', !!f.party);
           cine.classList.remove('open'); cine.classList.add('on'); cOpen = true; lightbox(true);
@@ -5059,6 +5209,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         }
       }
 
+      clearChrome(idx);
       var era = STEPS[idx].era;
       /* the active sprite ADVANCES WITHIN the era, step by step (design frames 1 vs 3) */
       var E = ERAS[era];
@@ -5077,6 +5228,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         nu.innerHTML = '<h2 class="t">' + E.title + '</h2><p class="a">' + E.ages + '</p><div class="ic">' + ic + '</div>';
         hd.appendChild(nu);
         for (var n = 0; n < navEls.length; n++) navEls[n].classList.toggle('cur', n === era);
+        lqTo(era, lqCur < 0 || !nav.classList.contains('on'));   /* m-1128b: the liquid flows to the new era */
       } else if (actK !== lastAct) {                             /* same era, next step: hand the life to the next sprite */
         lastAct = actK;
         var imgs = hd.querySelectorAll('.hin .ic img');
@@ -5093,6 +5245,26 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
         for (var jm = 0; jm < jobEls.length; jm++) jobEls[jm].classList.toggle('cur', +jobEls[jm].getAttribute('data-y') === big);
       }
     }
+    /* m-1201b · KEEP THE CHROME CLEAR (UX audit, Joe 1 Dec). Runs inside render, so only while the story scrolls (nothing at rest).
+       1) A picture (or the Figma slide's Hire Joe) that slides up under the era title, the HUD or Menu fades out as it goes under them,
+          and is back as it comes clear: on a short screen the collages pass right under the top row.
+       2) Next steps aside (fades) while a caption's letters pass under it, and comes back when they have gone by. */
+    var CHZ = null;
+    jjOn(window, 'resize', function () { CHZ = null; });
+    function chromeZones() { var t = performance.now(); if (CHZ && t - CHZ.t < 1000) return CHZ; var z = [];
+      ['#jj-sc-hud', '.menu-container', '#jjms-hd .hin', '.nav-logo-link'].forEach(function (sel) { var e = document.querySelector(sel); if (!e) return; var q = e.getBoundingClientRect(); if (q.width > 4 && q.height > 4 && q.top < 200) z.push({ l: q.left - 12, r: q.right + 12, b: q.bottom + 10 }); });
+      var nq = nx.getBoundingClientRect(); CHZ = { t: t, z: z, nx: { l: nq.left - 6, r: nq.right + 6, t: nq.top - 6, b: nq.bottom + 6 } }; return CHZ; }
+    var chRg = document.createRange();
+    function clearChrome(idx) { var Z = chromeZones(), dodge = false, nv = nx.classList.contains('on'), N = Z.nx;
+      for (var ci = Math.max(0, idx - 1); ci <= Math.min(steps.length - 1, idx + 1); ci++) { var sE = steps[ci];
+        var L = sE._chEls || (sE._chEls = [].slice.call(sE.querySelectorAll('.phw > .phs > .phd, .fgm-btn, .fgm-sticky, .fgm-bar, .trav')));
+        for (var k = 0; k < L.length; k++) { var el = L[k], q = el.getBoundingClientRect(), o = 1;
+          if (q.width > 8 && q.bottom > 0 && q.top < 200) for (var zi = 0; zi < Z.z.length; zi++) { var zz = Z.z[zi]; if (q.right > zz.l && q.left < zz.r && q.top < zz.b) o = Math.min(o, 1 - Math.min(1, (zz.b - q.top) / Math.max(40, q.height * .45))); }
+          var v = o > .98 ? '' : Math.max(0, o).toFixed(2); if (el._chO !== v) { el._chO = v; if (el.classList.contains('trav')) { if (v) el.style.setProperty('--chO', v); else el.style.removeProperty('--chO'); continue; } if (!el._chT && /fgm-/.test(el.className)) { el._chT = 1; el.style.transition = el.classList.contains('fgm-sticky') ? 'opacity .2s ease,scale .5s cubic-bezier(.3,1.5,.5,1) .5s,translate .22s ease,rotate .22s ease,box-shadow .22s ease' : 'opacity .2s ease'; } el.style.opacity = v; } }
+        if (nv && !dodge) [].forEach.call(sE.querySelectorAll('.cap, .sub'), function (c) { if (dodge) return; var cq = c.getBoundingClientRect(); if (cq.width < 5 || cq.bottom < N.t || cq.top > N.b) return; if (+getComputedStyle(c).opacity < .2) return;
+          chRg.selectNodeContents(c); var rs = chRg.getClientRects(); for (var ri = 0; ri < rs.length; ri++) { var x = rs[ri]; if (x.width > 2 && x.right > N.l && x.left < N.r && x.bottom > N.t && x.top < N.b) { dodge = true; break; } } }); }
+      if (nx._dg !== dodge) { nx._dg = dodge; nx.classList.toggle('dodge', dodge); }
+      if (!clearChrome._late) { clearTimeout(clearChrome._t); clearChrome._t = setTimeout(function () { clearChrome._late = 1; try { var i2 = curStep(); if (i2 >= 0) clearChrome(i2); } catch (e) {} clearChrome._late = 0; }, 350); } }   /* once more as the scroll settles (a slide's words are styled a frame after it arrives) */
     function onScroll() { if (!raf) raf = requestAnimationFrame(render); }
     window.jjmsRender = onScroll;
     jjOn(window, 'scroll', onScroll, { passive: true });
@@ -5123,6 +5295,14 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
        black is still lifting we wait for it to go before striking. */
     /* KEEP THE WORDS CLEAR (Joe, 2026-09-24: 'images overlapping or behind text'): when a slide settles, any picture sitting on the
        caption or its sub-line drifts aside, up or down, whichever is the shorter move that keeps it on the stage. Once per slide per size. */
+    /* m-1201b · where a picture will REST (its slide's stage at the top of the screen, no parallax): if that is under the era title, the HUD or
+       Menu, it comes down (a margin, eased like the words' move) as far as clears them without landing on the words or leaving the stage */
+    function hudClear(el, r, sr, zones) { var Z = chromeZones().z; if (!Z.length) return r; var ty = 0; try { var tr = getComputedStyle(el).translate; if (tr && tr !== 'none') ty = parseFloat(tr.split(' ')[1]) || 0; } catch (e) {}
+      var dy = -sr.top - ty, t = r.top + dy, b = r.bottom + dy, need = 0;
+      Z.forEach(function (z) { if (r.right > z.l && r.left < z.r && t < z.b + 4) need = Math.max(need, z.b + 4 - t); }); if (need <= 0) return r;
+      zones.forEach(function (q) { var qt = q.t - sr.top; if (r.right > q.l && r.left < q.r && qt >= b - 2) need = Math.min(need, qt - b); });   /* never down onto the words below it */
+      need = Math.min(need, sr.height - b + 8); if (need < 4) return r;
+      el.style.transition = (el.style.transition ? el.style.transition + ',' : '') + 'margin .7s cubic-bezier(.3,.7,.3,1)'; el.style.marginTop = ((parseFloat(el.style.marginTop) || 0) + need).toFixed(0) + 'px'; return { left: r.left, right: r.right, top: r.top + need, bottom: r.bottom + need, width: r.width, height: r.height }; }
     function keepTextClear(stepEl) {
       var stg = stepEl.querySelector('.stage') || stepEl, key = window.innerWidth + 'x' + window.innerHeight; if (stepEl._ktc === key) return; stepEl._ktc = key;
       var zones = []; stg.querySelectorAll(':scope > .cap, :scope > .sub').forEach(function (t) { var rg = document.createRange(); rg.selectNodeContents(t);
@@ -5131,6 +5311,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       var sr = stg.getBoundingClientRect();
       [].slice.call(stg.children).forEach(function (el) { if (/(^| )(cap|sub|gdim|flare|gring|stag|jjrewatch|ffly|dfield|dust|seed|jjcab-back|jjcab-doors|bima|fgm|jjg|jja|jjc-marq|jjc-strip|jjc-wall|jjc-wallw|jja-rib|jjl-card|myhint|jjcave-wall|srmon|srphones)( |$)/.test(el.className) || el.tagName === 'SCRIPT') return;
         var r = el.getBoundingClientRect(); if (r.width < 20 || r.height < 20 || r.width > sr.width * .8) return;
+        if (/(^| )phw( |$)/.test(el.className)) r = hudClear(el, r, sr, zones);   /* m-1201b: out of the top row (era title, HUD, Menu) where it will rest */
         var hz = zones.filter(function (q) { return r.right > q.l && r.left < q.r && r.bottom > q.t && r.top < q.b; }); if (!hz.length) return;
         var Z = hz.reduce(function (a, q) { return { l: Math.min(a.l, q.l), r: Math.max(a.r, q.r), t: Math.min(a.t, q.t), b: Math.max(a.b, q.b) }; });   /* only the lines it actually covers */
         var slackW = r.width * .15, slackH = r.height * .15, opts = [];                             /* up, down, left or right: the shortest move that stays (mostly) on the stage */
@@ -5297,7 +5478,8 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
     function genesis() {
       if (steps[0].classList.contains('gen')) return;
       steps[0].classList.add('gen'); steps[0].classList.add('live');
-      if (window.jjSay) window.jjSay('let-there-be-joe', { wait: true });   /* m-1008b: spoken as the light lands (it queues behind the tale's last line if that is still being said; said once) */
+      if (window.jjSay) window.jjSay('let-there-be-joe', { wait: true });
+      setTimeout(function () { document.documentElement.classList.remove('jj-hold-pop'); }, 6500);   /* m-1128e: the theme pop-up comes after the line (storytime.js holds it from the hand-over) */   /* m-1008b: spoken as the light lands (it queues behind the tale's last line if that is still being said; said once) */
       setTimeout(function () { steps[0]._ktc = null; keepTextClear(steps[0]); }, 2800);   /* once the photos have landed from the flash, nudge any that sit on the words */
       bg.classList.add('genesis');
       setTimeout(function () { bg.classList.remove('genesis'); }, 2600);
@@ -5585,7 +5767,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       var t = '';
       for (var i = 0; i <= QUIZ_N; i++)
         t += '<i class="qtick" style="left:' + (2 + i * 96 / QUIZ_N).toFixed(2) + '%"></i>';
-      return '<div class="qtrack">' + t +
+      return '<div class="qtrack">' + t + '<i class="qfill" style="width:' + (qScore * 96 / QUIZ_N).toFixed(2) + '%"></i>' +
         '<img class="qspr" src="' + qSprite(qScore) + '" alt="" ' +
         'style="left:' + (2 + qScore * 96 / QUIZ_N).toFixed(2) + '%"></div>';
     }
@@ -5594,6 +5776,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
       var img = quiz.querySelector('.qspr'); if (!img) return;
       img.style.left = (2 + qScore * 96 / QUIZ_N).toFixed(2) + '%';
       img.classList.add('hop');
+      var qf = quiz.querySelector('.qfill'); if (qf) { qf.style.width = (qScore * 96 / QUIZ_N).toFixed(2) + '%'; var lq = window.jjFx && window.jjFx.liquid ? window.jjFx.liquid(qf, { size: 10 }) : null; if (lq) { lq.move(900); setTimeout(function () { lq.bump(); }, 650); } }   /* m-1128i: the liquid flows on a notch */
       setTimeout(function () { img.src = qSprite(qScore); }, 270);
       setTimeout(function () { img.classList.remove('hop'); }, 620);
     }
@@ -5647,7 +5830,8 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
               var fl = document.createElement('span'); fl.className = 'qflash';
               quiz.appendChild(fl); setTimeout(function () { fl.remove(); }, 600);
               var spr = quiz.querySelector('.qspr');
-              if (spr) { spr.classList.add('sad'); setTimeout(function () { spr.classList.remove('sad'); }, 650); }
+              if (spr) { spr.classList.add('sad'); setTimeout(function () { spr.classList.remove('sad'); }, 650);
+                if (window.jjFx) { var sr = spr.getBoundingClientRect(); window.jjFx.drops(sr.left + sr.width * .7, sr.top + sr.height * .35, { n: 1, c: ['#9fe7ff'], dir: Math.PI / 2, spread: .1, sp: 30, z: 3.6, gr: 600, life: 800 }); } }   /* m-1128i: one sad drip */
             }
             setTimeout(function () {
               qIdx++;
@@ -6152,7 +6336,7 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
        A skipped step still answers measurements (the browser lays it out when asked), so nothing in init needed to change. That is tested
        once, with a 7 px probe in the first step that is skipped; only a browser that answers 0 gets the belt and braces: a step that wakes
        for the first time since a RESIZE re-runs init's own resize handlers once (the same re-measure the hand-over's wake does). */
-    var SKF = (location.search.match(/[?&]skipfar=(1|steps|sky)\b/) || [])[1] || (window.JJ_MS_SKIPFAR === true ? '1' : (window.JJ_MS_SKIPFAR === 'steps' || window.JJ_MS_SKIPFAR === 'sky') ? window.JJ_MS_SKIPFAR : (/[?&]skipfar=0\b/.test(location.search) || window.JJ_MS_SKIPFAR === false ? '' : window.jjQL() <= 1 ? '1' : ''));   /* m-1107a: on by default in Lite and Ultra lite; ?skipfar=0 keeps it off */
+    var SKF = (location.search.match(/[?&]skipfar=(1|steps|sky)\b/) || [])[1] || (window.JJ_MS_SKIPFAR === true ? '1' : (window.JJ_MS_SKIPFAR === 'steps' || window.JJ_MS_SKIPFAR === 'sky') ? window.JJ_MS_SKIPFAR : (/[?&]skipfar=0\b/.test(location.search) || window.JJ_MS_SKIPFAR === false ? '' : '1'));   /* m-1127b (whole-site lag audit, 27 Nov): on for everyone (934 layers down to 270, 22 to 33 fps on the weak-laptop profile); ?skipfar=0 keeps it off */
     if (SKF === '1' || SKF === 'sky') (function skyFar() {   /* THE SKY, same switch (the class is read by governSky() and dodgeStars(), which start later) */
       var skyEl = document.getElementById('jjms-sky'); if (!skyEl || !slayers.length) return; document.documentElement.classList.add('jjms-skyfar');
       var items = []; slayers.forEach(function (sl) { var k = SKY_PARALLAX ? 1 - (+sl.getAttribute('data-f')) : 0;
@@ -6244,6 +6428,89 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   window.jjmsDormancy = MSD;                                     /* for the console and the tests */
   var FIRST_ART = ['era-0-far.webp', 'era-0-mid.webp', 'era-0-near.webp', 'era-0-edge.webp', 'era-0-mask.webp', 'era-0-fish-strip.webp', 'ms-octopus-swim-poster.webp', 'storytime-bg.svg', 'sky-star.svg', 'sky-dot.svg', 'story-sprite-01-amoeba.webp',
     'story-photo-01-cap.jpg', 'story-photo-02-tiger.jpg', 'story-photo-03-bench.jpg', 'story-photo-04-archery.jpg', 'story-photo-05.jpg', 'story-photo-06.jpg'];   /* the first screen's files (relative to the story base): the seed for a first visit's prefetch. A visit that has built My Story once keeps its own measured list (localStorage); jjMyStory.firstArt() prints the current one */
+  /* ===== m-1127a · YOUR TIMELINE NEXT TO MINE (Joe, 27 Nov: 'can we do all of this'). One question on the games slide: the year you were
+     born. Then the era header adds your ages beside mine, the year ruler gets a 'You' mark and a small 'you N' under each year, and a line
+     answers (older, younger, the same year). Text only: no images, no timers once it is answered. Stored per browser ('jj-born'); ?born=reset asks again. */
+  function youTimeline() {
+    var KEY = 'jj-born', born = null, card = null, asked = false;
+    try { if (/[?&]born=reset/.test(location.search)) localStorage.removeItem(KEY); var v = localStorage.getItem(KEY); if (v === 'skip') asked = true; else if (+v > 1900) born = +v; } catch (e) {}
+    if (!document.getElementById('jjms-you-css')) { var cs = document.createElement('style'); cs.id = 'jjms-you-css';
+      cs.textContent = '#jjms-hd .a .you{display:block;margin-top:4px;color:#ff8cf9;opacity:1;text-shadow:0 0 10px rgba(255,0,245,.45);animation:jjmsYouIn .7s cubic-bezier(.34,1.56,.64,1) both;}' +
+        '@keyframes jjmsYouIn{0%{opacity:0;transform:translateY(-6px) scale(.8);filter:blur(3px);}100%{opacity:1;transform:none;filter:none;}}' +
+        '#jjms-tl .yl .ya{position:absolute;left:0;top:100%;margin-top:1px;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.02em;color:#ff8cf9;opacity:.8;white-space:nowrap;}#jjms-tl .yl.big .ya{opacity:1;text-shadow:0 0 8px rgba(255,0,245,.7);}' +
+        '#jjms-tl .ev.you{color:#ffe9fe;}#jjms-tl .ev.you:before{background:linear-gradient(90deg,#7d9bff,#5ff2ff);box-shadow:0 0 10px rgba(95,242,255,.9);}' +
+        '#jjms-you{position:fixed;z-index:941;font-family:"Joes Journey Headline",Georgia,serif;color:#fff;width:min(330px,calc(100vw - 32px));padding:14px 16px 14px;border-radius:22px;' +
+          'background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.5);box-shadow:0 10px 40px rgba(0,0,0,.35);' +
+          'opacity:0;transform:translateY(-8px) scale(.6);transform-origin:20% 0;transition:opacity .35s ease;pointer-events:none;}' +
+        '#jjms-you.on{opacity:1;pointer-events:auto;animation:jjmsYouJelly .9s cubic-bezier(.34,1.56,.64,1) both;}' +
+        '#jjms-you.out{opacity:0;pointer-events:none;transform:translateY(-6px) scale(.85);filter:blur(4px);transition:opacity .45s ease,transform .45s ease,filter .45s ease;}' +
+        '#jjms-you.on.away{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s;}#jjms-you.on:not(.out){transition:opacity .4s ease,visibility 0s;}' +   /* m-1201b: off its own slide it steps away (and is not drawn at all); back on the slide, it comes back */
+        '@keyframes jjmsYouJelly{0%{transform:translateY(-8px) scale(.6,.5);}45%{transform:translateY(0) scale(1.06,.95);}70%{transform:scale(.97,1.03);}100%{transform:none;}}' +
+        '#jjms-you p{margin:0 26px 10px 0;font-size:15px;font-weight:800;line-height:1.25;}#jjms-you .row{display:flex;gap:8px;}' +
+        '#jjms-you input{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:800;letter-spacing:.08em;text-align:center;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:8px 10px;outline:none;transition:border-color .2s,box-shadow .2s;}' +
+        '#jjms-you input:focus{border-color:#ff8cf9;box-shadow:0 0 0 3px rgba(255,0,245,.25);}#jjms-you input::placeholder{color:rgba(255,255,255,.35);}' +
+        '#jjms-you input.bad{animation:jjmsYouNo .4s ease;border-color:#ff6b8a;}@keyframes jjmsYouNo{20%,60%{translate:-6px 0;}40%,80%{translate:6px 0;}}' +
+        '#jjms-you .go{position:relative;overflow:hidden;isolation:isolate;font:inherit;font-size:15px;font-weight:800;color:#fff;background:rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.5);border-radius:14px;padding:8px 16px;cursor:pointer;}' +
+        '#jjms-you .go::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.5);transform:translateX(-101%);transition:transform .35s cubic-bezier(.22,1,.36,1);border-radius:inherit;}#jjms-you .go:hover::before{transform:none;}#jjms-you .go:active{background:#FF00F5;}' +
+        '#jjms-you .x{position:absolute;top:8px;right:9px;width:26px;height:26px;border-radius:50%;border:0;background:transparent;color:rgba(255,255,255,.7);font-size:18px;line-height:26px;cursor:pointer;}#jjms-you .x:hover{color:#fff;background:rgba(255,255,255,.15);}' +
+        '#jjms-you .said{font-size:17px;font-weight:800;line-height:1.3;margin:2px 26px 2px 0;}' +
+        'html.jjms-lb #jjms-you,html.jjms-suck #jjms-you{opacity:0!important;pointer-events:none!important;}' +
+        '@media (prefers-reduced-motion:reduce){#jjms-you.on,#jjms-hd .a .you{animation:none;}}';
+      document.head.appendChild(cs); }
+    var eraOf = function (hin) { var t = hin && hin.querySelector('.t'); t = t ? t.textContent : ''; for (var i = 0; i < ERAS.length; i++) if (ERAS[i].title === t) return i; return -1; };
+    var line = function (e) { var E = ERAS[e], a = Math.floor(E.years[0]), b = Math.floor(E.years[1]), va = a - born, vb = b - born;
+      if (vb < 0) return 'You: not born yet'; if (va < 0) return vb ? 'You: born ' + born + ', up to ' + vb : 'You: born ' + born;
+      return va === vb ? 'You: ' + va : 'You: ' + va + ' – ' + vb; };
+    var dressHd = function () { var hin = document.querySelector('#jjms-hd .hin'); if (!hin || born == null) return; var a = hin.querySelector('.a'); if (!a || a.querySelector('.you')) return; var e = eraOf(hin); if (e < 0) return;
+      var s = document.createElement('span'); s.className = 'you'; s.textContent = line(e); a.appendChild(s); };
+    var dressRuler = function () { var ru = document.querySelector('#jjms-tl .ruler'); if (!ru || born == null || ru._you === born) return; ru._you = born;
+      [].forEach.call(ru.querySelectorAll('.ya,.ev.you'), function (x) { x.remove(); });
+      [].forEach.call(ru.querySelectorAll('.yl'), function (yl) { var y = +yl.getAttribute('data-y'), n = y - born; if (n < 1) return; var i = document.createElement('i'); i.className = 'ya'; i.textContent = 'you ' + n; yl.appendChild(i); });
+      if (born >= Y0 - 18 && born <= Y1) { var ev = document.createElement('div'); ev.className = 'ev you'; ev.style.top = ((born + .5 - Y0) * PX_PER_YEAR).toFixed(1) + 'px'; ev.textContent = 'You'; ru.appendChild(ev); } };
+    var apply = function () { dressRuler(); [].forEach.call(document.querySelectorAll('#jjms-hd .a .you'), function (x) { x.remove(); }); dressHd(); };
+    /* m-1201b · the card never sits on the slide's words (UX audit): under the era title if that is clear, else low on the left above the era bar,
+       else top right under the HUD; else wherever covers the least. It stays put while it is clear (it never jumps about under someone typing). */
+    var keep = function () { var o = []; var add = function (e, pad, wt) { if (!e) return; var cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .2) return; var q = e.getBoundingClientRect(); if (q.width > 4 && q.height > 4 && q.bottom > 0 && q.top < innerHeight) o.push({ l: q.left - pad, t: q.top - pad, r: q.right + pad, b: q.bottom + pad, w: wt || 1, tx: !wt }); };
+      [].forEach.call(document.querySelectorAll('#jjms .step.near .jjg-card'), function (e) { add(e, 6, .3); });   /* the game covers: better clear of them too, but the words come first */
+      [].forEach.call(document.querySelectorAll('#jjms .step.near .cap, #jjms .step.near .sub, #jjms .step.near .jjg .t, #jjms .step.near .jjg .p1'), function (e) { add(e, 12); });
+      add(document.getElementById('jjms-next'), 10); add(document.getElementById('jjms-nav'), 10); add(document.getElementById('jj-sc-hud'), 10); add(document.querySelector('.menu-container'), 10); return o; };
+    var cover = function (x, y, w, h, o) { var a = 0; o.forEach(function (q) { var ix = Math.min(x + w, q.r) - Math.max(x, q.l), iy = Math.min(y + h, q.b) - Math.max(y, q.t); if (ix > 0 && iy > 0) a += ix * iy * q.w; }); return a; };
+    var place = function (force) { if (!card) return; var hd = document.getElementById('jjms-hd'), r = hd && hd.getBoundingClientRect(); if (!r || !r.width) return;
+      var w = card.offsetWidth, h = card.offsetHeight, W = innerWidth, H = innerHeight, o = keep(), cx = parseFloat(card.style.left), cy = parseFloat(card.style.top);
+      if (!force && !isNaN(cx) && cover(cx, cy, w, h, o) === 0) return;
+      var nv = document.getElementById('jjms-nav'), nq = nv && nv.getBoundingClientRect(), foot = nq && nq.height && nq.top > H * .6 ? nq.top - 16 : H - 16, hud = document.getElementById('jj-sc-hud'), hq = hud && hud.getBoundingClientRect();
+      var cl = function (x, y) { return [Math.round(Math.max(16, Math.min(W - w - 16, x))), Math.round(Math.max(16, Math.min(H - h - 16, y)))]; };
+      var C = [cl(r.left, r.bottom + 14), cl(r.left, foot - h), cl(W - w - 16, (hq && hq.height ? hq.bottom : r.bottom) + 14), cl(r.left, (r.bottom + foot - h) / 2)], best = C[0], ba = Infinity;
+      var tx = o.filter(function (q) { return q.tx && q.b < foot - 20 && q.t > r.bottom; }); if (tx.length) { var tt = Math.min.apply(null, tx.map(function (q) { return q.t; })), tb = Math.max.apply(null, tx.map(function (q) { return q.b; }));   /* just above or below the slide's words, centred */
+        C.push(cl((W - w) / 2, tt - h - 6)); C.push(cl((W - w) / 2, tb + 6)); }
+      for (var i = 0; i < C.length; i++) { var a = cover(C[i][0], C[i][1], w, h, o); if (a < ba) { ba = a; best = C[i]; } if (a === 0) break; }
+      card.style.left = best[0] + 'px'; card.style.top = best[1] + 'px'; };
+    var home = false, askT = 0, sync = function () { if (!card) return; card.classList.toggle('away', !home); if (home) place(); };
+    var close = function (ms) { var c = card; if (!c) return; setTimeout(function () { c.classList.add('out'); setTimeout(function () { if (c.parentNode) c.remove(); if (card === c) card = null; }, 500); }, ms || 0); };
+    var ask = function () { if (card || asked || born != null || !home) return; var hd = document.getElementById('jjms-hd'); if (!hd || !hd.classList.contains('on') || document.documentElement.classList.contains('jjms-lb')) { setTimeout(ask, 1500); return; }
+      asked = true; card = document.createElement('div'); card.id = 'jjms-you'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Line up our timelines');
+      card.innerHTML = '<button type="button" class="x" aria-label="No thanks" data-cursor="hover">×</button><p>Quick one: what year were you born? Let’s see where we line up.</p>' +
+        '<form class="row"><input type="text" inputmode="numeric" maxlength="4" placeholder="1999" aria-label="Year you were born" autocomplete="off"><button type="submit" class="go" data-cursor="hover"><span>Line us up</span></button></form>';
+      document.body.appendChild(card); place(true); requestAnimationFrame(function () { if (card) card.classList.add('on'); });
+      var inp = card.querySelector('input'), thisYear = new Date().getFullYear();
+      card.querySelector('.x').addEventListener('click', function (e) { e.stopPropagation(); try { localStorage.setItem(KEY, 'skip'); } catch (er) {} close(); });
+      card.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); e.stopPropagation(); var y = parseInt(inp.value, 10);
+        if (!(y >= 1900 && y <= thisYear)) { inp.classList.remove('bad'); void inp.offsetWidth; inp.classList.add('bad'); inp.focus(); return; }
+        born = y; try { localStorage.setItem(KEY, String(y)); } catch (er) {} apply();
+        var b = card.querySelector('.go').getBoundingClientRect(); if (window.jjSparkle) window.jjSparkle(b.left + b.width / 2, b.top + b.height / 2);
+        var said = y < 1995 ? 'Ah, so you were here first.' : y > 1995 ? (y - 1995 > 12 ? 'You weren’t even born yet for most of this!' : 'You weren’t even born yet!') : 'Same year as me? Good year.';
+        card.querySelector('p').remove(); card.querySelector('form').outerHTML = '<p class="said">' + said + '</p>'; place(true); close(3600); });
+      card.addEventListener('keydown', function (e) { e.stopPropagation(); });   /* typing a year never scrolls the story */
+      setTimeout(function () { if (card && document.activeElement === document.body) try { inp.focus({ preventScroll: true }); } catch (er) {} }, 700); };
+    var boot = function () { var hd = document.getElementById('jjms-hd'), steps = document.querySelectorAll('#jjms .step'); if (!hd || steps.length < 2) { setTimeout(boot, 800); return; }
+      new MutationObserver(dressHd).observe(hd, { childList: true }); apply(); window.addEventListener('resize', function () { place(true); }); setInterval(function () { if (card && home) place(); }, 1000);
+      /* m-1201b: the question belongs to its slide (the games). Most of that slide on screen = home: it is asked (after a beat) and shown;
+         scrolled on past it (or back above it), it steps away by itself and comes back with the slide. Answered or dismissed, it is gone for good. */
+      if (born == null && !asked && 'IntersectionObserver' in window) { var th = []; for (var k = 0; k <= 20; k++) th.push(k / 20);
+        var io = new IntersectionObserver(function (es) { var en = es[es.length - 1], now = en.intersectionRect.height >= innerHeight * .5; if (born != null || (asked && !card)) { io.disconnect(); return; }
+          if (now === home) return; home = now; clearTimeout(askT); if (home && !card) askT = setTimeout(ask, 1400); sync(); }, { threshold: th }); io.observe(steps[1]); } };
+    boot();
+  }
   function msSay(n) { try { window.dispatchEvent(new CustomEvent(n)); } catch (e) {} }
   function artKey() { return 'jjmsFirstArt:' + (window.innerWidth >= window.innerHeight ? 'l' : 'p') + (window.innerWidth < 700 ? 's' : 'w'); }
   function prefetch() { if (MSD.pre.length || MSD.built) return; var list = null;
@@ -6272,10 +6539,11 @@ if (!window.jjClipSrc) window.jjClipSrc = (function () { var hevc = null; return
   function boot() {
     var tale = false; try { MSD.contract = !!window.jjTale; tale = !!(window.jjTale && window.jjTale.active); } catch (e) {}
     if (MSD.contract) { window.addEventListener('jj:mystory-prefetch', prefetch); window.addEventListener('jj:mystory-wake', wake); window.addEventListener('jj:mystory-lift', lift); window.addEventListener('jj:mystory-sleep', sleep); }
-    if (!tale) { MSD.lifted = true; init(); MSD.built = true; if (window.jjMyStory) { window.jjMyStory.dormant = false; window.jjMyStory.firstArt = function () { return MSD.api.firstArt(false).urls; }; } return; }
+    if (!tale) { MSD.lifted = true; init(); MSD.built = true; window.jjMyStory = window.jjMyStory || {}; if (window.jjMyStory) { window.jjMyStory.dormant = false; window.jjMyStory.firstArt = function () { return MSD.api.firstArt(false).urls; }; } return; }
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   }
   /* registered as this file is evaluated, so the tale can ask "is anyone asleep?" from its very first frame */
   try { if (window.jjTale && window.jjTale.active) window.jjMyStory = { dormant: true, land: function () {}, genesis: function () {}, stepTop: function () { return 0; }, firstArt: function () { return MSD.api ? MSD.api.firstArt(false).urls : []; } }; } catch (e) {}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  try { youTimeline(); } catch (e) { if (window.console) console.warn('[ms] you', e); }
 })();
